@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security & Trust — Kindo Apps Help Center</title>
+<meta name="description" content="Security and trust documentation for the Kindo apps: app security policies, vulnerability disclosure, incident response and privacy.">
+<meta name="kindo-page" content="nav:security">
+<!-- chrome:head -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314212B'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='monospace' font-size='17' fill='%23F0A92B'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../styles/main.css">
+<script>try{var t=localStorage.getItem("kindo-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<!-- /chrome:head -->
+</head>
+<body>
+<!-- chrome:header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="site-header__logo" href="../index.html"><span class="logo-mark">K</span>Kindo Apps <span class="logo-sub">Help Center</span></a>
+    <nav aria-label="Main"><ul class="site-nav" id="site-nav"><li><a href="../index.html#apps">Apps</a></li><li><a href="../index.html#ecosystem">Ecosystem</a></li><li><a href="../security/index.html" class="active" aria-current="page">Security</a></li><li><a href="../index.html#support">Support</a></li></ul></nav>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch between light and dark theme" title="Switch theme"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<!-- /chrome:header -->
+<main id="main">
+  <div class="page-intro"><div class="container">
+    <ul class="breadcrumbs"><li><a href="../index.html">Help Center</a></li><li>Security &amp; trust</li></ul>
+    <span class="placard">Trust center</span>
+    <h1>Security &amp; trust</h1>
+    <p>How the Kindo apps protect your data, and what to do if you find a security issue. Every app runs on Atlassian Forge with no external servers, and its data stays in your Atlassian site.</p>
+  </div></div>
+  <section class="band band--tight"><div class="container">
+    <div class="trust-facts" style="--band-2:var(--panel);--band-line:var(--line);--band-text:var(--ink);--band-muted:var(--muted)">
+      <div><b>Built on Forge</b><span>Hosted and run by Atlassian</span></div>
+      <div><b>No external servers</b><span>No Forge Remote, no outbound calls</span></div>
+      <div><b>Encrypted</b><span>AES-256 at rest, TLS 1.2+ in transit</span></div>
+      <div><b>Audit trail in Jira</b><span>Every agent action is a Jira comment</span></div>
+    </div>
+    <h2>Shared policies</h2>
+    <div class="card-grid" style="margin-bottom:48px">
+      <a class="card card--accent" href="vulnerability-disclosure-policy.html"><span class="mono-label mono-label--amber">Disclosure</span><h3>Vulnerability disclosure policy</h3><p>How to report a security vulnerability, our response timelines and safe harbor.</p></a>
+      <a class="card card--accent" href="incident-response-plan.html"><span class="mono-label mono-label--amber">Response</span><h3>Incident response plan</h3><p>How we detect, respond to and recover from security incidents, with severity levels and timelines.</p></a>
+      <a class="card card--accent" href="customer-vulnerability-notification-template.html"><span class="mono-label mono-label--amber">Notification</span><h3>Customer notification template</h3><p>The format we use to tell customers about a vulnerability and its fix.</p></a>
+    </div>
+    <h2>App security policies</h2>
+    <div class="card-grid" style="margin-bottom:48px">
+      <a class="card" href="../change-setup/security-policy.html"><span class="mono-label">Kindo/Change</span><h3>Change security policy</h3><p>Data inventory, access model, encryption and Forge permissions for Kindo/Change.</p></a>
+      <a class="card" href="../waldo-setup/security-policy.html"><span class="mono-label">Kindo/Governance</span><h3>Governance security policy</h3><p>Data inventory, access model, encryption and Forge permissions for Kindo/Governance.</p></a>
+      <a class="card" href="../mentor-setup/security-policy.html"><span class="mono-label">Kindo/Mentor</span><h3>Mentor security policy</h3><p>Data inventory, access model, encryption and Forge permissions for Kindo/Mentor.</p></a>
+      <a class="card" href="../hr-setup/security-policy.html"><span class="mono-label">Kindo/HR</span><h3>HR security policy</h3><p>Data inventory, access model, encryption and Forge permissions for Kindo/HR.</p></a>
+      <a class="card" href="../compliance-setup/security-policy.html"><span class="mono-label">Kindo/Compliance</span><h3>Compliance security policy</h3><p>Data inventory, access model, encryption and Forge permissions for Kindo/Compliance.</p></a>
+      <a class="card" href="../legal-setup/security-policy.html"><span class="mono-label">Kindo/Legal</span><h3>Legal security policy</h3><p>Data inventory, access model, encryption and Forge permissions for Kindo/Legal.</p></a>
+    </div>
+    <div class="help-box">
+      <p><strong>Found a security issue?</strong> Email <a href="mailto:security@kindo.ai">security@kindo.ai</a>. Please don't post it publicly. See also our <a href="https://www.kindo.ai/legal/privacy-policy" rel="noopener">privacy policy</a>.</p>
+      <a class="button button--primary button--small" href="vulnerability-disclosure-policy.html">How to report</a>
+    </div>
+  </div></section>
+</main>
+<!-- chrome:footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div>
+        <div class="site-footer__logo"><span class="logo-mark">K</span>Kindo Apps Help Center</div>
+        <p>Setup guides, user guides and security documentation for Kindo's apps for Jira and Rovo on the Atlassian Marketplace.</p>
+      </div>
+      <div><h4>Apps</h4><ul><li><a href="../change-setup/">Kindo/Change</a></li><li><a href="../waldo-setup/">Kindo/Governance</a></li><li><a href="../mentor-setup/">Kindo/Mentor</a></li><li><a href="../hr-setup/">Kindo/HR</a></li><li><a href="../compliance-setup/">Kindo/Compliance</a></li><li><a href="../legal-setup/">Kindo/Legal</a></li></ul></div>
+      <div><h4>Trust</h4><ul>
+        <li><a href="../security/index.html">Security &amp; trust</a></li>
+        <li><a href="../security/vulnerability-disclosure-policy.html">Report a vulnerability</a></li>
+        <li><a href="../security/incident-response-plan.html">Incident response</a></li>
+        <li><a href="https://www.kindo.ai/legal/privacy-policy" rel="noopener">Privacy policy</a></li>
+      </ul></div>
+      <div><h4>Support</h4><ul>
+        <li><a href="mailto:support@kindo.ai">support@kindo.ai</a></li>
+        <li><a href="mailto:security@kindo.ai">security@kindo.ai</a></li>
+        <li><a href="https://www.kindo.ai" rel="noopener">kindo.ai</a></li>
+      </ul></div>
+    </div>
+    <div class="site-footer__bottom">
+      <span>&copy; 2026 Kindo. All rights reserved.</span>
+      <span>Atlassian, Jira and Rovo are trademarks of Atlassian.</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<!-- /chrome:footer -->
+</body>
+</html>
