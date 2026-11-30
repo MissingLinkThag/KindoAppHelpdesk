@@ -20,7 +20,7 @@ export const APPS = [
     blurb: 'ITIL change management in Jira: intake, impact analysis, CAB approval and post-implementation review.',
   },
   {
-    id: 'governance', name: 'Kindo/Governance', alt: 'WALDO', short: 'Governance', dir: 'waldo-setup', key: 'GOV', status: 'live',
+    id: 'governance', name: 'Kindo/Governance', alt: 'WALDO', short: 'Governance', dir: 'governance-setup', key: 'GOV', status: 'live',
     agents: ['CENSUS', 'EMBER', 'DECREE', 'VISTA', 'WALDO'], icon: 'shield',
     blurb: 'AI and application governance: a component registry, risk tiers, trust scoring, policies and access rules.',
   },
