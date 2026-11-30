@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kindo/Change User Guide — Kindo Apps Help Center</title>
+<meta name="description" content="How to set up and use Kindo/Change: install, configure, the dashboard, each agent, workflows, connecting other Kindo apps and troubleshooting.">
+<meta name="kindo-page" content="app:change tab:guide">
+<!-- chrome:head -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314212B'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='monospace' font-size='17' fill='%23F0A92B'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../styles/main.css">
+<script>try{var t=localStorage.getItem("kindo-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<!-- /chrome:head -->
+</head>
+<body>
+<!-- chrome:header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="site-header__logo" href="../index.html"><span class="logo-mark">K</span>Kindo Apps <span class="logo-sub">Help Center</span></a>
+    <nav aria-label="Main"><ul class="site-nav" id="site-nav"><li><a href="../index.html#apps" class="active" aria-current="page">Apps</a></li><li><a href="../index.html#ecosystem">Ecosystem</a></li><li><a href="../security/index.html">Security</a></li><li><a href="../index.html#support">Support</a></li></ul></nav>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch between light and dark theme" title="Switch theme"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="app-bar">
+  <div class="container">
+    <div class="app-bar__top">
+      <a class="app-bar__crumb" href="../index.html#apps">All apps /</a>
+      <p class="app-bar__name">Kindo/Change</p>
+      <div class="app-bar__meta"><span class="pill pill--live">Published</span><span class="app-bar__agents">5 agents · KCM project</span></div>
+    </div>
+    <ul class="app-tabs"><li><a href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>Setup &amp; Videos</a></li><li><a href="guide.html" class="active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>User Guide</a></li><li><a href="security-policy.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Security Policy</a></li></ul>
+  </div>
+</div>
+<!-- /chrome:header -->
+<main id="main">
+  <div class="guide-hero">
+    <div class="container">
+      <span class="placard">User Guide</span>
+      <h1>Kindo/Change User Guide</h1>
+      <p class="lede">ITIL change management in Jira: intake, impact analysis, CAB approval and post-implementation review.</p>
+      <div class="guide-meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>8 sections</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>12 min read</span>
+        <span>Updated November 2026</span>
+      </div>
+    </div>
+  </div>
+  <div class="container guide-layout">
+    <aside class="guide-toc" aria-label="On this page">
+      <button class="toc-toggle" type="button" aria-expanded="false">On this page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <span class="guide-toc__title">On this page</span>
+      <nav><ol><li><a href="#overview">Overview</a></li><li><a href="#getting-started">Getting Started</a></li><li><a href="#configure">Configure</a><ol><li><a href="#team">Team</a></li><li><a href="#windows-freezes">Windows &amp; Freezes</a></li><li><a href="#approval-matrix">Approval Matrix</a></li><li><a href="#classification">Classification</a></li><li><a href="#pir">PIR</a></li><li><a href="#discovery">Discovery</a></li><li><a href="#ecosystem">Ecosystem</a></li><li><a href="#configure-and-knot-stay-in-sync">Configure and KNOT stay in sync</a></li></ol></li><li><a href="#dashboard">Dashboard</a></li><li><a href="#agents">Agents</a><ol><li><a href="#marshal-change-lifecycle">MARSHAL — change lifecycle</a></li><li><a href="#blast-impact-analysis">BLAST — impact analysis</a></li><li><a href="#quorum-approvals">QUORUM — approvals</a></li><li><a href="#rewind-post-implementation-review">REWIND — post-implementation review</a></li><li><a href="#knot-setup-guide">KNOT — setup guide</a></li></ol></li><li><a href="#workflows">Workflows</a><ol><li><a href="#happy-path-a-standard-change">Happy path: a Standard change</a></li><li><a href="#secondary-path-rejection-a-normal-change">Secondary path: rejection (a Normal change)</a></li><li><a href="#secondary-path-a-freeze">Secondary path: a freeze</a></li><li><a href="#when-something-goes-wrong">When something goes wrong</a></li></ol></li><li><a href="#ecosystem-integration">Ecosystem Integration</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ol></nav>
+      <div class="toc-aside">
+        <a href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg> Setup videos</a><br>
+        <a href="security-policy.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Security policy</a>
+      </div>
+    </aside>
+    <article class="guide-body">
+<p>Kindo Change runs IT change management inside Jira. Five Rovo agents take a change from request to closure: MARSHAL records it, BLAST assesses impact, QUORUM routes it for approval, REWIND reviews it afterwards, and KNOT helps you set the app up. Every change is one Jira issue in the <strong>KCM</strong> project, and every agent action is added to that issue as a comment, so the issue is the audit trail.</p>
+<h2 id="overview"><span class="num">01</span>Overview</h2>
+<p class="q"><strong>What you get</strong></p>
+<ul><li>A Jira project, <strong>Kindo Change Management</strong> (key <strong>KCM</strong>). Each change is a Jira <em>Task</em> whose summary starts with its type (<code>[Emergency] …</code>). Reporter: <strong>Kindo/Change</strong>; assignee: the requester.</li><li>Labels on each change: <code>change-type-&lt;type&gt;</code> and <code>risk-&lt;level&gt;</code> (for example <code>change-type-standard</code>, <code>risk-medium</code>).</li><li>Jira priority set from the change's risk level (Medium risk → priority Medium).</li><li>Three admin pages under <strong>Jira settings → Apps</strong>: <strong>Get Started</strong>, <strong>Configure</strong> and the <strong>Dashboard</strong>.</li><li>The five agents above in Rovo (KNOT is listed as &quot;Kindo KNOT&quot;).</li></ul>
+<p class="q"><strong>The change lifecycle</strong></p>
+<pre><code>Draft → Submitted → Impact Review → Pending Approval → Approved → Scheduled → In Progress → Implemented → PIR → Closed</code></pre>
+<p>A change can also be <strong>Rejected</strong> (from Pending Approval) and then sent back to <strong>Draft</strong>. Steps cannot be skipped. Emergency changes are expedited but follow the same steps.</p>
+<p><strong>Important:</strong> Kindo Change keeps its own lifecycle status; the Jira workflow status does not move. A Closed change still shows <strong>To Do</strong> in Jira. To see where a change really is, ask MARSHAL (&quot;Get Change Details&quot;) or read the latest <code>[MARSHAL] Status changed</code> comment.</p>
+<h2 id="getting-started"><span class="num">02</span>Getting Started</h2>
+<p>Open <strong>Jira settings → Apps → Get Started</strong> (Kindo Change). The page shows &quot;Setup Progress: <em>n</em> of 7 complete&quot; and seven checks. Click the arrow on any row to see what it is, why it matters and what to do.</p>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>What a green result looks like</th><th>How to make it green</th></tr></thead><tbody><tr><td>Change project created</td><td><code>Project: KCM</code></td><td>Created at install.</td></tr><tr><td>ITIL framework applied</td><td><code>Framework: ITIL</code></td><td>Applied at install.</td></tr><tr><td>Discovery scan complete</td><td><code>5 change-relevant items found</code></td><td>Runs at install; see <strong>Configure → Discovery</strong>.</td></tr><tr><td>Change management team assigned</td><td>—</td><td>Starts as <strong>Action needed — No team assigned</strong>. Add people on <strong>Configure → Team</strong>, or ask KNOT to help set up the team.</td></tr><tr><td>Change windows configured</td><td><code>3 windows configured</code></td><td>Default windows are seeded at install.</td></tr><tr><td>Approval matrix configured</td><td><code>7 tiers defined</code></td><td>Seeded at install.</td></tr><tr><td>Peer apps connected</td><td><code>Standalone mode</code></td><td>Shows connected Kindo apps, or Standalone mode when there are none.</td></tr></tbody></table></div>
+<p>Use <strong>Refresh Checks</strong> after you change something, and <strong>Configure App</strong> to jump to the Configure page.</p>
+<p>On a fresh install, six of seven checks are green; only the team check needs you. Without a team the agents still work and you can route and approve changes yourself, but emergency authorization needs emergency approvers (see Troubleshooting).</p>
+<h2 id="configure"><span class="num">03</span>Configure</h2>
+<p>Open <strong>Jira settings → Apps → Configure</strong>. There are seven tabs. Each tab has its own save; a successful save shows a message such as &quot;Windows settings saved successfully.&quot;</p>
+<h3 id="team">Team</h3>
+<p>Default: empty — &quot;No team members / Add at least one team member to enable approval routing.&quot;</p>
+<p>Each member has a Display Name, Email, Role and a CAB Member tick box. Roles: <strong>Change Manager</strong>, <strong>CAB Chair</strong>, <strong>CAB Member</strong>, <strong>Technical Lead</strong>, <strong>Requestor</strong>.</p>
+<p>What to change: add your change manager, CAB chair and CAB members. Only Change Managers and CAB Chairs may authorize an emergency change.</p>
+<h3 id="windows-freezes">Windows &amp; Freezes</h3>
+<p>Defaults: three maintenance windows named &quot;Default maintenance window&quot; — Tuesday, Wednesday and Thursday, 02:00–06:00 (UTC). No freeze periods.</p>
+<p>The tab also shows <strong>Emergency Override Rules</strong>: &quot;Justification required: Yes&quot; and &quot;Authorized roles: Change Manager, CAB Chair&quot;.</p>
+<p>What to change: set windows to your real maintenance slots, and add freeze periods (for example a year-end freeze). Freezes are enforced: MARSHAL reports a window as not clear if it falls in a freeze, and refuses to schedule a change into one.</p>
+<p>Tip: time fields come pre-filled. Clear the field before typing, and check the row before you save.</p>
+<h3 id="approval-matrix">Approval Matrix</h3>
+<p>Approvers are set per change type <strong>and</strong> risk level, under &quot;Required approvers by risk level&quot;. QUORUM routes with exactly these counts. Use 0 for pre-approved and &quot;all&quot; for every CAB member.</p>
+<div class="table-wrap"><table><thead><tr><th>Change type</th><th>Risk level: approvers</th><th>Timeout</th><th>On timeout</th></tr></thead><tbody><tr><td>Standard</td><td>Low 0, Medium 1</td><td>24 h</td><td>Auto-approve (Max Risk Score 30)</td></tr><tr><td>Normal</td><td>Low 1, Medium 2, High 3, Critical all</td><td>48 h</td><td>Escalate</td></tr><tr><td>Emergency</td><td>All risk levels 1</td><td>4 h</td><td>Escalate</td></tr></tbody></table></div>
+<p>A Standard Medium change routes to a single approver; a Normal Medium change goes to CAB Review with a quorum of 2.</p>
+<p>Tip: there are no Standard/High or Standard/Critical rows by default. A change with no matching row goes to 1 approver, and QUORUM notes this on the routing comment. Add rows for any combination you use.</p>
+<h3 id="classification">Classification</h3>
+<p>Defaults:</p>
+<ul><li>Categories: Infrastructure, Application, Database, Network, Security, Process. You can add your own.</li><li>Risk weights: Impact 0.4, Likelihood 0.3, Complexity 0.2, Urgency 0.1. Weights must sum to 1.0; they drive BLAST's risk calculation.</li><li>BLAST Assessment Threshold: 70. A risk score above this requires mandatory impact review.</li><li>Service registry: empty until you run a discovery scan or add services.</li></ul>
+<h3 id="pir"><span class="agent-name">PIR</span></h3>
+<p>This tab is marked <strong>Reference settings</strong>. Kindo Change always requires a PIR before an Emergency change can be closed, and REWIND always anonymizes its analysis, whatever is set here.</p>
+<p>Defaults: PIR triggers Emergency ON, Failed ON, Successful OFF; Anonymization ON; Metrics Retention 24 months. Use the tab to record your PIR policy.</p>
+<h3 id="discovery">Discovery</h3>
+<p>Defaults: Source Type <strong>None</strong> (options: None, Jira Project, Confluence Space, JSM Assets). The tab lists your Jira projects, flags the ones that look change-relevant, and shows when the last scan ran.</p>
+<p>Confluence spaces are not scanned; that needs an additional Confluence scope.</p>
+<h3 id="ecosystem">Ecosystem</h3>
+<p>Shows which other Kindo apps are connected, any cross-app rules, and the Governance Integration switch (<strong>Disabled</strong> by default). See section 7.</p>
+<h3 id="configure-and-knot-stay-in-sync">Configure and KNOT stay in sync</h3>
+<p>You can change settings on the Configure page or by asking KNOT, and both see the same values:</p>
+<ul><li>A freeze added on the Configure page is visible to KNOT.</li><li>A maintenance window added through KNOT appears on the Windows &amp; Freezes tab after a reload.</li></ul>
+<p>A KNOT config edit also creates a record in KCM, for example &quot;[CONFIG] change windows&quot; (labels <code>config-change</code>, <code>kindo-change</code>), noting the setting, who changed it and when. Saves on the Configure page do not create such an issue.</p>
+<h2 id="dashboard"><span class="num">04</span>Dashboard</h2>
+<p>Open <strong>Jira settings → Apps → Kindo Change</strong> (the main admin page). Use <strong>Refresh</strong> to reload and <strong>Configure</strong> to jump to settings.</p>
+<div class="table-wrap"><table><thead><tr><th>Panel</th><th>What it shows</th></tr></thead><tbody><tr><td>Changes This Month</td><td>Changes raised this calendar month</td></tr><tr><td>Success Rate</td><td>Share of implemented changes that succeeded</td></tr><tr><td>Active Changes</td><td>Changes currently in progress, for example &quot;3 In Progress&quot;</td></tr><tr><td>Emergency Count</td><td>Emergency changes this month</td></tr><tr><td>Agent Status</td><td>MARSHAL, BLAST, QUORUM, REWIND and KNOT, each &quot;Active&quot; with when it last ran</td></tr><tr><td>Recent Activity</td><td>Config edits and changes waiting on someone, for example &quot;Awaiting approval — 28h remaining&quot;</td></tr><tr><td>Freeze Windows</td><td>The next freeze, for example &quot;Next freeze: 12/14/2026&quot; — appears only when a freeze exists</td></tr></tbody></table></div>
+<p>Agent Status shows when each agent last ran an action (&quot;2 min ago&quot;, &quot;Just now&quot;). An agent shows &quot;Never&quot; until it runs its first action after an upgrade.</p>
+<h2 id="agents"><span class="num">05</span>Agents</h2>
+<p>Open <strong>Ask Rovo</strong>, then pick the agent with the switcher at the top of the chat panel. Search for &quot;Kindo MARSHAL&quot;, &quot;Kindo BLAST&quot; and so on. Typing an @mention in the message does not switch agents. If you have several Kindo apps, there will be several KNOT agents; the Kindo Change one introduces itself as &quot;Your guide to Kindo Change&quot;.</p>
+<p>Actions that change something show a <strong>Please review</strong> card first. Read the card and click <strong>Confirm selected</strong> or <strong>Cancel</strong>. Cancel creates nothing. Read-only actions run straight away.</p>
+<p>To see which action an agent ran, use <strong>Debug response</strong> under its reply; it lists the tools used by name.</p>
+<h3 id="marshal-change-lifecycle"><span class="agent-name">MARSHAL</span> — change lifecycle</h3>
+<p>Actions: <strong>Create Change Request</strong>, <strong>Update Change Request</strong>, <strong>Get Change Details</strong>, <strong>Get Change Board</strong>, <strong>Check Implementation Window</strong>.</p>
+<p>MARSHAL creates the change, moves it through the lifecycle and schedules it. It cannot set Pending Approval, Approved or Rejected; those belong to QUORUM, and MARSHAL says so if asked.</p>
+<p>Example: asked to check a window, MARSHAL replies &quot;CLEAR&quot;, Conflicts 0, &quot;Maintenance Window: Within window.&quot; Each status change posts a comment such as:</p>
+<blockquote><p>[MARSHAL] Status changed: Approved → Scheduled</p></blockquote>
+<p>with the window, any notes and the next allowed status.</p>
+<p>Tips:</p>
+<ul><li><strong>A rollback plan is required to create a change.</strong> Without one, MARSHAL replies &quot;I need a rollback plan before I can proceed&quot; and creates nothing. MARSHAL will not draft the rollback plan for you; it has to come from the person who owns the change.</li><li>Business justification is optional. Without one, the issue shows &quot;Business Justification: Not provided&quot;.</li><li><strong>Get Change Board</strong> gives counts by status plus alerts: Upcoming Scheduled, Overdue Implementations, Active Freezes, Awaiting PIR.</li></ul>
+<h3 id="blast-impact-analysis"><span class="agent-name">BLAST</span> — impact analysis</h3>
+<p>Actions: <strong>Assess Change Impact</strong>, <strong>Get Change History</strong>, <strong>Map Dependencies</strong>.</p>
+<p>BLAST recommends a risk level; it never decides. The assessment is posted as a <code>[BLAST Impact Assessment]</code> comment with a factor table (Blast Radius, Reversibility, Service Criticality, Historical Failure Rate) and the line &quot;Risk acceptance is a human decision.&quot;</p>
+<p>Example: &quot;BLAST recommends a risk level of LOW (currently set to Medium)&quot;.</p>
+<p>Tips:</p>
+<ul><li>QUORUM will not route a change until BLAST has assessed it.</li><li><strong>Map Dependencies</strong> needs services in the service registry. With none, it replies that the service &quot;was not found in the service catalog&quot;.</li><li><strong>Get Change History</strong> lists each change's scheduled window separately from the date it was raised. For a change's current status, ask MARSHAL.</li><li>BLAST may propose an <strong>Assess Change Impact</strong> card even for questions that only need an answer. Cancel it if you don't want an assessment.</li></ul>
+<h3 id="quorum-approvals"><span class="agent-name">QUORUM</span> — approvals</h3>
+<p>Actions: <strong>Route for approval</strong>, <strong>Record Approval Decision</strong>, <strong>Get Approval Status</strong>, <strong>Get CAB Agenda</strong>, <strong>Emergency Authorization</strong>.</p>
+<p>QUORUM routes and tracks approvals; it never approves on its own. Routing moves the change to Pending Approval and @-mentions the approvers, and a recorded decision moves it to Approved or Rejected.</p>
+<p>Example: &quot;1 of 3 required approvals received (Quorum not yet met)&quot;. The change stays at Pending Approval until quorum is reached.</p>
+<p>Tips:</p>
+<ul><li><strong>Get CAB Agenda</strong> lists every change at Pending Approval or Approved, with its status.</li><li><strong>Emergency Authorization</strong> needs emergency approvers on the Team tab (see Troubleshooting).</li></ul>
+<h3 id="rewind-post-implementation-review"><span class="agent-name">REWIND</span> — post-implementation review</h3>
+<p>Actions: <strong>Create Post-Implementation Review</strong>, <strong>Get Change Metrics</strong>, <strong>Get Change Trends</strong>, <strong>Get Lessons Learned</strong>, <strong>Analyze Failed Change</strong>.</p>
+<p>REWIND creates the PIR for an implemented change and moves it to PIR. It does not close changes; close with MARSHAL. Its analysis never names or blames individuals.</p>
+<p>Example: <strong>Analyze Failed Change</strong> works on successful changes too. It returns the outcome, whether BLAST's prediction was accurate (for example Predicted Risk Low, Accurate: true), and a timestamped timeline from Draft to Closed.</p>
+<p><strong>Get Change Metrics</strong> counts changes raised and changes implemented (now at Implemented, PIR or Closed) separately, along with the PIR completion rate for the period.</p>
+<h3 id="knot-setup-guide"><span class="agent-name">KNOT</span> — setup guide</h3>
+<p>Actions: <strong>Check Platform Health</strong>, <strong>Get Platform Overview</strong>, <strong>Get Change Config</strong>, <strong>Edit configuration</strong>.</p>
+<p>KNOT explains the app, reports health and reads or edits settings. <strong>Edit configuration</strong> shows the setting and its full new value on the card before anything is saved.</p>
+<h2 id="workflows"><span class="num">06</span>Workflows</h2>
+<h3 id="happy-path-a-standard-change">Happy path: a Standard change</h3>
+<ol><li><strong>MARSHAL</strong> — create the change with a rollback plan → Draft. Then submit → Submitted → Impact Review.</li><li><strong>BLAST</strong> — assess impact. The assessment comment is added.</li><li><strong>QUORUM</strong> — route for approval → Pending Approval (Single Approver, quorum 1). Record the approval → Approved.</li><li><strong>MARSHAL</strong> — schedule inside a maintenance window → Scheduled → In Progress → Implemented.</li><li><strong>REWIND</strong> — create the PIR → PIR.</li><li><strong>MARSHAL</strong> — close → Closed.</li></ol>
+<p>All of this happens on one issue, as comments. No extra issues are created.</p>
+<h3 id="secondary-path-rejection-a-normal-change">Secondary path: rejection (a Normal change)</h3>
+<ol><li>QUORUM routes the change to &quot;CAB Review&quot; with a quorum of 2.</li><li>A reject is recorded with <strong>Record Approval Decision</strong>. A single rejection makes the final decision &quot;Rejected&quot;; the comment reads &quot;Quorum: 0/2 (NOT MET) Final Decision: Rejected&quot;.</li><li>MARSHAL moves it from Rejected back to Draft with a note, for example &quot;Notes: needs data owner sign-off. / Next: Submitted&quot;.</li></ol>
+<p>The rejection also posts a <code>change_rejected</code> event to GOV when other Kindo apps are connected (see section 7).</p>
+<h3 id="secondary-path-a-freeze">Secondary path: a freeze</h3>
+<p>With a freeze covering 15 December, MARSHAL reports a 15 December window as NOT CLEAR, naming the freeze, and refuses to schedule into it. Pick a window after the freeze and scheduling goes ahead.</p>
+<h3 id="when-something-goes-wrong">When something goes wrong</h3>
+<ul><li>A blocked step returns a message and the change stays where it was. Nothing is posted on the issue.</li><li>Fix the cause (add the rollback plan, run BLAST, pick another window, configure the team), then ask the agent again.</li><li>Emergency changes need an emergency approver (a Change Manager or CAB Chair on the Team tab) before QUORUM can authorize them.</li></ul>
+<h2 id="ecosystem-integration"><span class="num">07</span>Ecosystem Integration</h2>
+<p>When several Kindo apps are installed, they share a Jira project called <strong>GOV</strong>. Each app registers there, and apps post events to it as issues labelled <code>ecosystem-event</code>.</p>
+<p class="q"><strong>Events Kindo Change sends</strong></p>
+<ul><li><code>change_rejected</code> — when a change is rejected. The GOV issue is titled &quot;[EVENT] change_rejected — from kindo-change&quot; and labelled <code>ecosystem-event</code>, <code>event-change_rejected</code>, <code>source-kindo-change</code>. It carries the change key, summary, who rejected it, the reason and the risk level.</li><li><code>change_implemented</code> — when a change reaches Implemented.</li></ul>
+<p><strong>Events Kindo Change receives:</strong> <code>employee_departure</code> (from Kindo HR), <code>litigation_hold_issued</code> (from Kindo Legal), <code>risk_tier_changed</code> and <code>security_incident</code> (from Kindo Governance). Kindo Change subscribes to these through GOV.</p>
+<p>Kindo Change works fully on its own without GOV.</p>
+<h2 id="troubleshooting"><span class="num">08</span>Troubleshooting</h2>
+<p class="q"><strong>MARSHAL: &quot;I need a rollback plan before I can proceed.&quot;</strong></p>
+<ul><li>Cause: no rollback plan in the request. Nothing is created.</li><li>Fix: give MARSHAL a rollback plan in your own words.</li></ul>
+<p><strong>&quot;Cannot submit change: rollback plan is required. Changes without a rollback plan cannot advance past Draft.&quot;</strong> (<code>LIFECYCLE_VIOLATION</code>)</p>
+<ul><li>Cause: a Draft with no rollback plan.</li><li>Fix: ask MARSHAL to update the change with a rollback plan, then submit again.</li></ul>
+<p><strong>&quot;Cannot schedule: the window … falls inside 1 change freeze period(s).&quot;</strong> (<code>LIFECYCLE_VIOLATION</code>)</p>
+<ul><li>Cause: the requested window overlaps a freeze on <strong>Configure → Windows &amp; Freezes</strong>.</li><li>Fix: pick another window. Use <strong>Check Implementation Window</strong> first.</li></ul>
+<p><strong>&quot;No emergency approvers configured. Configure emergency approvers in the change management settings.&quot;</strong> (<code>NOT_FOUND</code>)</p>
+<ul><li>Cause: QUORUM's <strong>Emergency Authorization</strong> needs emergency approvers on the Team tab.</li><li>Fix: add a Change Manager or CAB Chair on <strong>Configure → Team</strong>. The change's status is unchanged.</li></ul>
+<p class="q"><strong>QUORUM won't route a change.</strong></p>
+<ul><li>Cause: QUORUM requires a BLAST impact assessment first.</li><li>Fix: ask BLAST to <strong>Assess Change Impact</strong>, then route.</li></ul>
+<p class="q"><strong>MARSHAL won't approve or reject.</strong></p>
+<ul><li>Cause: approval states are set by QUORUM, not MARSHAL.</li><li>Fix: use QUORUM.</li></ul>
+<p class="q"><strong>The Jira issue still says &quot;To Do&quot;.</strong></p>
+<ul><li>Cause: expected. Kindo Change tracks its own lifecycle; the Jira workflow is not moved.</li><li>Fix: ask MARSHAL, or read the comments.</li></ul>
+<p class="q"><strong>An agent shows &quot;Never&quot; on the Dashboard.</strong></p>
+<ul><li>Cause: it hasn't run an action since the last upgrade.</li><li>Fix: run any action with that agent; the panel updates on refresh.</li></ul>
+<p class="q"><strong>Typed times look like &quot;02:0001:00&quot;.</strong></p>
+<ul><li>Cause: the time fields are pre-filled.</li><li>Fix: clear the field before typing, or reload without saving.</li></ul>
+<p><strong>Which action ran?</strong> Open <strong>Debug response</strong> under the reply.</p>
+      <div class="help-box">
+        <p><strong>Still stuck?</strong> Email us and include the agent, what you asked and the reply you got.</p>
+        <a class="button button--outline button--small" href="mailto:support@kindo.ai?subject=Kindo%2FChange%20help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> support@kindo.ai</a>
+      </div>
+      <nav class="guide-nextprev" aria-label="More for Kindo/Change">
+        <a href="./"><small>Previous</small>Setup &amp; Videos</a>
+        <a class="next" href="security-policy.html"><small>Next</small>Security Policy</a>
+      </nav>
+    </article>
+  </div>
+</main>
+<!-- chrome:footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div>
+        <div class="site-footer__logo"><span class="logo-mark">K</span>Kindo Apps Help Center</div>
+        <p>Setup guides, user guides and security documentation for Kindo's apps for Jira and Rovo on the Atlassian Marketplace.</p>
+      </div>
+      <div><h4>Apps</h4><ul><li><a href="../change-setup/">Kindo/Change</a></li><li><a href="../waldo-setup/">Kindo/Governance</a></li><li><a href="../mentor-setup/">Kindo/Mentor</a></li><li><a href="../hr-setup/">Kindo/HR</a></li><li><a href="../compliance-setup/">Kindo/Compliance</a></li><li><a href="../legal-setup/">Kindo/Legal</a></li></ul></div>
+      <div><h4>Trust</h4><ul>
+        <li><a href="../security/index.html">Security &amp; trust</a></li>
+        <li><a href="../security/vulnerability-disclosure-policy.html">Report a vulnerability</a></li>
+        <li><a href="../security/incident-response-plan.html">Incident response</a></li>
+        <li><a href="https://www.kindo.ai/legal/privacy-policy" rel="noopener">Privacy policy</a></li>
+      </ul></div>
+      <div><h4>Support</h4><ul>
+        <li><a href="mailto:support@kindo.ai">support@kindo.ai</a></li>
+        <li><a href="mailto:security@kindo.ai">security@kindo.ai</a></li>
+        <li><a href="https://www.kindo.ai" rel="noopener">kindo.ai</a></li>
+      </ul></div>
+    </div>
+    <div class="site-footer__bottom">
+      <span>&copy; 2026 Kindo. All rights reserved.</span>
+      <span>Atlassian, Jira and Rovo are trademarks of Atlassian.</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<!-- /chrome:footer -->
+</body>
+</html>
