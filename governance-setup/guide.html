@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kindo/Governance User Guide — Kindo Apps Help Center</title>
+<meta name="description" content="How to set up and use Kindo/Governance: install, configure, the dashboard, each agent, workflows, connecting other Kindo apps and troubleshooting.">
+<meta name="kindo-page" content="app:governance tab:guide">
+<!-- chrome:head -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314212B'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='monospace' font-size='17' fill='%23F0A92B'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../styles/main.css">
+<script>try{var t=localStorage.getItem("kindo-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<!-- /chrome:head -->
+</head>
+<body>
+<!-- chrome:header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="site-header__logo" href="../index.html"><span class="logo-mark">K</span>Kindo Apps <span class="logo-sub">Help Center</span></a>
+    <nav aria-label="Main"><ul class="site-nav" id="site-nav"><li><a href="../index.html#apps" class="active" aria-current="page">Apps</a></li><li><a href="../index.html#ecosystem">Ecosystem</a></li><li><a href="../security/index.html">Security</a></li><li><a href="../index.html#support">Support</a></li></ul></nav>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch between light and dark theme" title="Switch theme"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="app-bar">
+  <div class="container">
+    <div class="app-bar__top">
+      <a class="app-bar__crumb" href="../index.html#apps">All apps /</a>
+      <p class="app-bar__name">Kindo/Governance <span class="text-steel" style="font-weight:600">(WALDO)</span></p>
+      <div class="app-bar__meta"><span class="pill pill--live">Published</span><span class="app-bar__agents">5 agents · GOV project</span></div>
+    </div>
+    <ul class="app-tabs"><li><a href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>Setup &amp; Videos</a></li><li><a href="guide.html" class="active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>User Guide</a></li><li><a href="security-policy.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Security Policy</a></li></ul>
+  </div>
+</div>
+<!-- /chrome:header -->
+<main id="main">
+  <div class="guide-hero">
+    <div class="container">
+      <span class="placard">User Guide</span>
+      <h1>Kindo/Governance User Guide</h1>
+      <p class="lede">AI and application governance: a component registry, risk tiers, trust scoring, policies and access rules.</p>
+      <div class="guide-meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>8 sections</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>11 min read</span>
+        <span>Updated November 2026</span>
+      </div>
+    </div>
+  </div>
+  <div class="container guide-layout">
+    <aside class="guide-toc" aria-label="On this page">
+      <button class="toc-toggle" type="button" aria-expanded="false">On this page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <span class="guide-toc__title">On this page</span>
+      <nav><ol><li><a href="#overview">Overview</a></li><li><a href="#getting-started">Getting Started</a><ol><li><a href="#what-install-creates">What install creates</a></li><li><a href="#the-get-started-page">The Get Started page</a></li></ol></li><li><a href="#configure">Configure</a><ol><li><a href="#team">Team</a></li><li><a href="#risk-tiers">Risk Tiers</a></li><li><a href="#trust-scoring-ember">Trust Scoring (EMBER)</a></li><li><a href="#framework">Framework</a></li><li><a href="#discovery">Discovery</a></li><li><a href="#ecosystem">Ecosystem</a></li></ol></li><li><a href="#dashboard">Dashboard</a></li><li><a href="#agents">Agents</a><ol><li><a href="#census-component-registry">CENSUS — component registry</a></li><li><a href="#ember-trust-scoring">EMBER — trust scoring</a></li><li><a href="#decree-policies-classification-and-access">DECREE — policies, classification and access</a></li><li><a href="#vista-reporting">VISTA — reporting</a></li><li><a href="#waldo-setup-advisor">WALDO — setup advisor</a></li></ol></li><li><a href="#workflows">Workflows</a><ol><li><a href="#happy-path-bring-a-component-under-governance">Happy path: bring a component under governance</a></li><li><a href="#secondary-path-a-trust-incident">Secondary path: a trust incident</a></li><li><a href="#when-something-goes-wrong">When something goes wrong</a></li></ol></li><li><a href="#ecosystem-integration">Ecosystem Integration</a><ol><li><a href="#events-governance-posts">Events Governance posts</a></li><li><a href="#events-governance-receives">Events Governance receives</a></li><li><a href="#standalone">Standalone</a></li></ol></li><li><a href="#troubleshooting">Troubleshooting</a></li></ol></nav>
+      <div class="toc-aside">
+        <a href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg> Setup videos</a><br>
+        <a href="security-policy.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Security policy</a>
+      </div>
+    </aside>
+    <article class="guide-body">
+<h2 id="overview"><span class="num">01</span>Overview</h2>
+<p>Kindo Governance keeps a register of the projects, apps and AI components on your Jira site, scores how far each one can be trusted, and records policies and access rules about them. The work is done by five Rovo agents, and every decision they make is written to a Jira project called <strong>GOV</strong>, so the GOV project is your audit trail.</p>
+<p>In Jira the app appears under several names: <strong>Kindo/Waldo</strong> in the admin sidebar, <strong>Configure Kindo Governance</strong> on its settings page, and <strong>Kindo/Governance</strong> on the Atlassian Marketplace. In Rovo the agents appear as <strong>Waldo (Kindo)</strong>, <strong>CENSUS (Kindo)</strong>, <strong>EMBER (Kindo)</strong>, <strong>DECREE (Kindo)</strong> and <strong>VISTA (Kindo)</strong>.</p>
+<div class="table-wrap"><table><thead><tr><th>Agent</th><th>Job</th></tr></thead><tbody><tr><td>CENSUS</td><td>Registers components and sets their risk tier, owner and review dates</td></tr><tr><td>EMBER</td><td>Records trust events and keeps each component's trust score</td></tr><tr><td>DECREE</td><td>Policies, data classification and access rules</td></tr><tr><td>VISTA</td><td>Read-only reports: dashboard, risk posture, board report, trends</td></tr><tr><td>WALDO</td><td>Setup advisor: permissions, configuration, health check, peer apps</td></tr></tbody></table></div>
+<p>When other Kindo apps (Change, HR, Mentor, Compliance, Legal) are installed, the GOV project is also where they exchange events (see section 7).</p>
+<h2 id="getting-started"><span class="num">02</span>Getting Started</h2>
+<h3 id="what-install-creates">What install creates</h3>
+<p>On install the app creates the GOV project and these issues:</p>
+<div class="table-wrap"><table><thead><tr><th>Summary</th></tr></thead><tbody><tr><td>App Registration: Kindo Governance</td></tr><tr><td>Assign Governance Team</td></tr><tr><td>CENSUS, EMBER, DECREE, VISTA and WALDO Operating Instructions (one issue each)</td></tr></tbody></table></div>
+<p>It also scans the site for projects and Forge apps, applies the KGF-1 framework, and adds the person who installed it to the governance team as an Admin.</p>
+<h3 id="the-get-started-page">The Get Started page</h3>
+<p>Open <strong>Jira admin settings → Marketplace apps → Kindo/Waldo → Get Started</strong>. The page shows &quot;Setup Progress: N of 7 complete&quot; and one row per check. Expand a row (▶) to see what the check is, why it matters and what to do. Use <strong>Refresh Checks</strong> after making a change.</p>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>Shown when complete</th><th>How to make it green</th></tr></thead><tbody><tr><td>Discovery scan complete</td><td>&quot;28 projects, 27 apps found&quot;</td><td>Runs on install. If components are missing, run a re-scan from Configure → Discovery.</td></tr><tr><td>GOV project created</td><td>&quot;Project: GOV&quot;</td><td>Created on install. If it is missing, contact support.</td></tr><tr><td>Governance framework applied</td><td>&quot;Framework: Generalized KGF&quot;</td><td>Applied on install. Customise the controls in Configure → Framework.</td></tr><tr><td>Governance team assigned</td><td>&quot;1 member&quot;</td><td>Configure → Team: add at least one governance admin.</td></tr><tr><td>Components classified</td><td>&quot;2/2 classified&quot;</td><td>Give each governed component a risk tier (T1–T4) with CENSUS.</td></tr><tr><td>Component owners assigned</td><td>&quot;2/2 with owners&quot;</td><td>Assign owners through CENSUS.</td></tr><tr><td>Peer apps connected</td><td>&quot;0 peers connected&quot;</td><td>Install other Kindo apps. Their registrations appear as &quot;App Registration&quot; issues in GOV.</td></tr></tbody></table></div>
+<p>When all seven pass, the page reads &quot;All checks passed — Your governance platform is fully configured. All agents are ready.&quot;</p>
+<p>Every row also suggests a question to ask WALDO, such as &quot;Ask WALDO to prioritize which components to classify first&quot;.</p>
+<h2 id="configure"><span class="num">03</span>Configure</h2>
+<p>Open <strong>Configure App</strong> from Get Started, or the Configure page for Kindo/Waldo. There are six tabs. Each tab has <strong>Save</strong> and <strong>Reset to Defaults</strong> buttons, and a link to discuss the section with WALDO. Click Save to keep a change.</p>
+<h3 id="team">Team</h3>
+<p>This is the list of people who review governance decisions and approve risk classifications. Team members can create and change governance records through the agents. When you save, emails are matched to Atlassian accounts.</p>
+<ul><li><strong>Fields:</strong> Email or Atlassian Account ID, Display Name, and Role. The roles are <strong>Admin</strong>, <strong>Reviewer</strong> and <strong>Auditor</strong>; the default is Reviewer.</li><li><strong>Default:</strong> the person who installed the app, listed as &quot;App installer&quot;, with the Admin role.</li><li><strong>What to change:</strong> add the people who own AI and application risk. Without a team, &quot;all governance actions default to site admins — nobody is specifically accountable.&quot;</li></ul>
+<h3 id="risk-tiers">Risk Tiers</h3>
+<p>There are four tiers. T1 gets the lowest scrutiny and T4 the highest. CENSUS uses these settings when it classifies components and schedules reviews.</p>
+<div class="table-wrap"><table><thead><tr><th>Tier</th><th>Default name</th><th>Default description</th><th>Review frequency</th></tr></thead><tbody><tr><td>T1</td><td>Low Scrutiny</td><td>Internal tools, non-customer-facing, no sensitive data</td><td>Annual</td></tr><tr><td>T2</td><td>Moderate Scrutiny</td><td>Internal with internal data access, or customer-facing with no data access</td><td>Semi-Annual</td></tr><tr><td>T3</td><td>High Scrutiny</td><td>Customer-facing with data access, or internal with sensitive/confidential data</td><td>Quarterly</td></tr><tr><td>T4</td><td>Critical Scrutiny</td><td>Autonomous decision-making, restricted data access, regulatory implications</td><td>Monthly</td></tr></tbody></table></div>
+<p>The review frequency sets the next review date. Moving a component to T2 sets its next review about six months out.</p>
+<h3 id="trust-scoring-ember">Trust Scoring (EMBER)</h3>
+<p>This tab sets the trust score thresholds, the decay rate and the violation severity weights that EMBER uses.</p>
+<div class="table-wrap"><table><thead><tr><th>Setting</th><th>Default</th></tr></thead><tbody><tr><td>Green at or above</td><td>80</td></tr><tr><td>Yellow at or above</td><td>50</td></tr><tr><td>Red</td><td>below the Yellow threshold</td></tr><tr><td>Decay Rate (points per day without a positive signal)</td><td>2</td></tr><tr><td>Alert Threshold (score below which a notification is sent)</td><td>40</td></tr><tr><td>Violation weights: Critical / High / Medium / Low</td><td>35 / 20 / 10 / 5</td></tr></tbody></table></div>
+<p>The weight is the number of points a negative event of that severity removes from the score's incident-history factor. The score as a whole doesn't fall by the full weight: a single critical event takes a component from 100 to 68.</p>
+<h3 id="framework">Framework</h3>
+<p>This tab shows the active framework, &quot;Generalized KGF&quot;, version 1.0, status Applied, with the date it was applied. It lists 27 controls, all enabled by default:</p>
+<ul><li><strong>T1 (3):</strong> registration, ownership, basic_change_tracking</li><li><strong>T2 (5):</strong> registration, ownership, change_tracking, access_controls, periodic_testing</li><li><strong>T3 (8):</strong> the T2 controls plus behavioral_monitoring, incident_response, data_classification</li><li><strong>T4 (11):</strong> the T3 controls plus continuous_monitoring, mandatory_human_in_loop, quarterly_access_review, drift_detection</li></ul>
+<p><strong>Add Custom Control</strong> takes a Control Name, a Description and a Risk Tier (default &quot;T1 — Low&quot;).</p>
+<h3 id="discovery">Discovery</h3>
+<div class="table-wrap"><table><thead><tr><th>Setting</th><th>Default</th></tr></thead><tbody><tr><td>Auto-Scan Interval</td><td>Weekly</td></tr><tr><td>Include Patterns (project key patterns, comma-separated)</td><td><code>*</code></td></tr><tr><td>Exclude Patterns</td><td>empty</td></tr><tr><td>Shadow AI Detection</td><td>on</td></tr><tr><td>Sensitivity</td><td>Medium</td></tr></tbody></table></div>
+<p><strong>Last Scan</strong> shows the result of the most recent scan, for example &quot;Found 28 projects, 27 apps&quot;. <strong>Scan Now</strong> runs a scan immediately.</p>
+<h3 id="ecosystem">Ecosystem</h3>
+<p>This tab shows &quot;GOV Project: GOV&quot;, a <strong>Registered Peer Apps</strong> list, and three <strong>Cross-App Data Sharing</strong> toggles, all on by default:</p>
+<ul><li>Share risk tier changes with peers (risk_tier_changed)</li><li>Share policy approvals and retirements (policy_approved_retired)</li><li>Share security incidents from trust events (security_incident)</li></ul>
+<p>Saving shows &quot;Saved — Ecosystem settings saved successfully.&quot;</p>
+<p>With a toggle off, the change is still recorded as a comment on the component's GOV issue, but no event is posted. The agents cannot see or change these toggles; use this tab.</p>
+<h2 id="dashboard"><span class="num">04</span>Dashboard</h2>
+<p>Open the Kindo/Waldo app page under Jira admin settings. The panels load when you open the page, so use <strong>Refresh</strong> or reload to see recent agent work.</p>
+<div class="table-wrap"><table><thead><tr><th>Panel</th><th>Shows</th></tr></thead><tbody><tr><td>Total Components</td><td>Every component in the register: discovered and governed</td></tr><tr><td>Component Breakdown</td><td><strong>Governed</strong> (registered through CENSUS), <strong>Discovered</strong> (found by the scan) and <strong>Decommissioned</strong></td></tr><tr><td>Trust Posture</td><td>Components by trust colour, using the Trust Scoring thresholds</td></tr><tr><td>Overdue Reviews</td><td>Governed components whose review date has passed</td></tr><tr><td>Agent Status</td><td>Each agent with Active and its last activity, for example &quot;CENSUS Active 2 hr ago&quot;</td></tr><tr><td>Recent Config Changes</td><td>Saves from the Configure page, by section, for example &quot;ecosystem — Updated ecosystem configuration&quot;</td></tr><tr><td>Recent WALDO Actions</td><td>Changes made through WALDO</td></tr></tbody></table></div>
+<p>New and discovered components start at a trust score of 100 and show as Green. A critical trust event brings a component to 68, which shows as Yellow.</p>
+<h2 id="agents"><span class="num">05</span>Agents</h2>
+<p>Open <strong>Ask Rovo</strong> and use the agent switcher at the top of the chat panel. Search for the agent's name, for example &quot;CENSUS&quot;; an @mention in the chat does not switch agents. Before any action that changes a record, a <strong>Please review</strong> card appears showing the inputs; nothing is written until you confirm it. Read-only actions run without a card and are described below by what they do.</p>
+<h3 id="census-component-registry"><span class="agent-name">CENSUS</span> — component registry</h3>
+<ul><li><strong>Write actions:</strong> <strong>Register governed component</strong> and <strong>Update component</strong> (tier, owner, other details).</li><li><strong>Read actions:</strong> get a component, list the registry, list reviews due.</li><li><strong>Example:</strong> ask CENSUS to register &quot;Invoice Bot 2.4.0&quot;. It creates a GOV issue &quot;[Governed Component] Invoice Bot 2.4.0&quot; with an advisory tier of T1 and a trust score of 100. Move it to T2 with a reason, and the change is a comment on that issue, for example: &quot;Risk tier set to T2 (was T3) by CENSUS. Reason: …&quot;. The issue's tier label changes to <code>t2</code>, and a risk_tier_changed event is posted.</li><li><strong>Tip:</strong> give a reason with every tier change. It is written into the comment and into the event that peer apps receive.</li></ul>
+<h3 id="ember-trust-scoring"><span class="agent-name">EMBER</span> — trust scoring</h3>
+<ul><li><strong>Write action:</strong> <strong>Log trust event</strong>.</li><li><strong>Read actions:</strong> get a trust score, check drift, list trust signals.</li><li><strong>Example:</strong> log a critical policy_violation against a component with a score of 100. The score goes to 68, which is provisional (Yellow). EMBER opens an &quot;[INCIDENT] Critical trust event escalated — &lt;component&gt;&quot; issue, comments on the component's issue &quot;Critical trust event escalated to incident …&quot;, links the two issues with Relates, and posts a security_incident event.</li><li><strong>Tip:</strong> EMBER accepts its own set of event types, such as policy_violation. Ask EMBER which types it accepts.</li></ul>
+<h3 id="decree-policies-classification-and-access"><span class="agent-name">DECREE</span> — policies, classification and access</h3>
+<ul><li><strong>Write actions:</strong> <strong>Create governance policy</strong>, <strong>Update governance policy</strong>, <strong>Approve governance policy</strong>, <strong>Set data classification</strong> and <strong>Create access rule</strong>.</li><li><strong>Read actions:</strong> classify data from a description, list policies, check access, list exceptions.</li><li><strong>Policy lifecycle:</strong> draft → active → retired. A new policy is always a draft. It becomes active only through Approve governance policy.</li><li><strong>Example:</strong> a new policy is created as a draft and no event is posted. Approving it with notes adds a comment (&quot;Policy approved by DECREE — now active. status: &quot;draft&quot; → &quot;active&quot; Approval notes: …&quot;) and posts a policy_approved_retired event. Retiring a policy posts the same event.</li><li><strong>More examples:</strong> classifying &quot;customer invoice amounts and billing emails&quot; returns <strong>confidential</strong>, and setting that classification on a component adds a comment to its issue. An access check against an access rule returns, for example, &quot;requires_approval&quot; with the matching rule.</li><li><strong>Tip:</strong> retired policies are left out of the policy list by default. Ask DECREE to include retired policies to see them.</li></ul>
+<h3 id="vista-reporting"><span class="agent-name">VISTA</span> — reporting</h3>
+<p>VISTA is read-only. It produces a governance dashboard summary, a risk posture report, a board report, trends, and a comparison across tiers. Its figures match the other agents, for example the average trust across your governed components.</p>
+<h3 id="waldo-setup-advisor"><span class="agent-name">WALDO</span> — setup advisor</h3>
+<p>WALDO is read-only. It checks your permissions (for example &quot;governance_team&quot; with full scope), shows the current configuration, runs a health check, discovers peer apps, maps the topology and resolves component owners.</p>
+<ul><li><strong>Tip:</strong> the WALDO health check also runs the app's maintenance pass, which refreshes trust levels. Run one after an upgrade, then reload the Dashboard. The pass also runs daily.</li></ul>
+<h2 id="workflows"><span class="num">06</span>Workflows</h2>
+<h3 id="happy-path-bring-a-component-under-governance">Happy path: bring a component under governance</h3>
+<ol><li><strong>CENSUS — Register governed component.</strong> Give the name, owner and a description of the data it touches. Creates a &quot;[Governed Component]&quot; issue in GOV at a trust score of 100.</li><li><strong>CENSUS — Update component.</strong> Set the risk tier, with a reason. Adds a comment, updates the tier label, and sets the next review date from the tier's review frequency.</li><li><strong>DECREE.</strong> Classify the data, then <strong>Set data classification</strong> on the component.</li><li><strong>DECREE — Create access rule</strong> if access needs approval.</li><li><strong>DECREE — Create governance policy</strong>, then <strong>Approve governance policy.</strong></li><li><strong>VISTA.</strong> Report on the result. On Get Started, the classified and owners counts go up.</li></ol>
+<h3 id="secondary-path-a-trust-incident">Secondary path: a trust incident</h3>
+<ol><li><strong>EMBER — Log trust event</strong> with severity critical.</li><li>The score drops, the component turns Yellow or Red, and an &quot;[INCIDENT]&quot; issue is opened and linked to the component's issue.</li><li>Investigate in the incident issue.</li></ol>
+<h3 id="when-something-goes-wrong">When something goes wrong</h3>
+<ul><li><strong>Activating a policy by editing it</strong> is refused: &quot;Policies become active only through approval. Use Approve governance policy (decree-approve-policy).&quot; Use the approve action instead.</li><li><strong>A Please review card that isn't confirmed</strong> means nothing is written. Older cards from earlier chats can remain on screen, so confirm the newest one.</li></ul>
+<h2 id="ecosystem-integration"><span class="num">07</span>Ecosystem Integration</h2>
+<p>Events are GOV issues titled &quot;[EVENT] &lt;event type&gt; — from &lt;app&gt;&quot;. They carry the labels <code>ecosystem-event</code>, <code>event-&lt;type&gt;</code> and <code>source-&lt;app&gt;</code>. When an app processes an event, it adds a comment to that issue.</p>
+<h3 id="events-governance-posts">Events Governance posts</h3>
+<div class="table-wrap"><table><thead><tr><th>Event</th><th>When</th></tr></thead><tbody><tr><td>risk_tier_changed</td><td>A component's tier changes</td></tr><tr><td>security_incident</td><td>A critical trust event opens an incident</td></tr><tr><td>policy_approved_retired</td><td>A policy is approved or retired</td></tr></tbody></table></div>
+<p>Each can be switched off in Configure → Ecosystem.</p>
+<h3 id="events-governance-receives">Events Governance receives</h3>
+<div class="table-wrap"><table><thead><tr><th>Event</th><th>From</th><th>What Governance does</th></tr></thead><tbody><tr><td>change_rejected</td><td>Kindo Change</td><td>Records it against the component as a trust event, with a comment such as &quot;Processed by Kindo Governance (neutral_trust_event).&quot;</td></tr><tr><td>employee_departure</td><td>Kindo HR</td><td>Checks whether the person owns any governed component</td></tr><tr><td>change_implemented</td><td>Kindo Change</td><td>Processed and commented on the event issue</td></tr><tr><td>employee_role_change, new_hire, employee_onboarded</td><td>Kindo HR</td><td>Processed and commented on the event issue</td></tr><tr><td>finding_opened, finding_closed, corrective_action_overdue, audit_engagement_started</td><td>Kindo Compliance</td><td>Processed and commented on the event issue</td></tr></tbody></table></div>
+<p>Events are processed as they arrive; events posted before Governance was installed are not replayed.</p>
+<h3 id="standalone">Standalone</h3>
+<p>All agents and admin pages work without other Kindo apps installed.</p>
+<h2 id="troubleshooting"><span class="num">08</span>Troubleshooting</h2>
+<div class="table-wrap"><table><thead><tr><th>What you see</th><th>Cause</th><th>What to do</th></tr></thead><tbody><tr><td>Dashboard Trust Posture shows every component Yellow after an upgrade</td><td>Trust levels have not been refreshed for the new version yet</td><td>Ask WALDO to run a health check, then reload the Dashboard. The daily maintenance pass also fixes it.</td></tr><tr><td>&quot;Policies become active only through approval. Use Approve governance policy (decree-approve-policy).&quot;</td><td>You asked DECREE to change a policy's status to active</td><td>Ask DECREE to approve the policy</td></tr><tr><td>An event comment reads &quot;Processed by Kindo Governance (none). Event has no accountId; ownership cannot be checked.&quot;</td><td>The sending app did not include the person's Atlassian account (for example, an employee without one)</td><td>No action needed; the event was received but there was no account to match</td></tr><tr><td>An [EVENT] issue in GOV has no &quot;Processed by Kindo Governance&quot; comment</td><td>Governance does not receive that event type, or the event was posted before Governance was installed</td><td>Check the received-events list in section 7</td></tr><tr><td>Dashboard doesn't show work an agent just did</td><td>Panels load only when the page opens</td><td>Click Refresh or reload</td></tr><tr><td>EMBER refuses an event type</td><td>The type is not one EMBER accepts</td><td>Use one of EMBER's event types, such as policy_violation</td></tr><tr><td>The agent replies but nothing changes in GOV</td><td>The Please review card was not confirmed</td><td>Confirm the newest card</td></tr></tbody></table></div>
+      <div class="help-box">
+        <p><strong>Still stuck?</strong> Email us and include the agent, what you asked and the reply you got.</p>
+        <a class="button button--outline button--small" href="mailto:support@kindo.ai?subject=Kindo%2FGovernance%20help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> support@kindo.ai</a>
+      </div>
+      <nav class="guide-nextprev" aria-label="More for Kindo/Governance">
+        <a href="./"><small>Previous</small>Setup &amp; Videos</a>
+        <a class="next" href="security-policy.html"><small>Next</small>Security Policy</a>
+      </nav>
+    </article>
+  </div>
+</main>
+<!-- chrome:footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div>
+        <div class="site-footer__logo"><span class="logo-mark">K</span>Kindo Apps Help Center</div>
+        <p>Setup guides, user guides and security documentation for Kindo's apps for Jira and Rovo on the Atlassian Marketplace.</p>
+      </div>
+      <div><h4>Apps</h4><ul><li><a href="../change-setup/">Kindo/Change</a></li><li><a href="../governance-setup/">Kindo/Governance</a></li><li><a href="../mentor-setup/">Kindo/Mentor</a></li><li><a href="../hr-setup/">Kindo/HR</a></li><li><a href="../compliance-setup/">Kindo/Compliance</a></li><li><a href="../legal-setup/">Kindo/Legal</a></li></ul></div>
+      <div><h4>Trust</h4><ul>
+        <li><a href="../security/index.html">Security &amp; trust</a></li>
+        <li><a href="../security/vulnerability-disclosure-policy.html">Report a vulnerability</a></li>
+        <li><a href="../security/incident-response-plan.html">Incident response</a></li>
+        <li><a href="https://www.kindo.ai/legal/privacy-policy" rel="noopener">Privacy policy</a></li>
+      </ul></div>
+      <div><h4>Support</h4><ul>
+        <li><a href="mailto:support@kindo.ai">support@kindo.ai</a></li>
+        <li><a href="mailto:security@kindo.ai">security@kindo.ai</a></li>
+        <li><a href="https://www.kindo.ai" rel="noopener">kindo.ai</a></li>
+      </ul></div>
+    </div>
+    <div class="site-footer__bottom">
+      <span>&copy; 2026 Kindo. All rights reserved.</span>
+      <span>Atlassian, Jira and Rovo are trademarks of Atlassian.</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<!-- /chrome:footer -->
+</body>
+</html>
