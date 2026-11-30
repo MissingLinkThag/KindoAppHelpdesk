@@ -1,0 +1,297 @@
+# Kindo Change — User Guide
+
+Kindo Change runs IT change management inside Jira. Five Rovo agents take a change from request to closure: MARSHAL records it, BLAST assesses impact, QUORUM routes it for approval, REWIND reviews it afterwards, and KNOT helps you set the app up. Every change is one Jira issue in the **KCM** project, and every agent action is added to that issue as a comment, so the issue is the audit trail.
+
+---
+
+## 1. Overview
+
+**What you get**
+
+- A Jira project, **Kindo Change Management** (key **KCM**). Each change is a Jira *Task* whose summary starts with its type (`[Emergency] …`). Reporter: **Kindo/Change**; assignee: the requester.
+- Labels on each change: `change-type-<type>` and `risk-<level>` (for example `change-type-standard`, `risk-medium`).
+- Jira priority set from the change's risk level (Medium risk → priority Medium).
+- Three admin pages under **Jira settings → Apps**: **Get Started**, **Configure** and the **Dashboard**.
+- The five agents above in Rovo (KNOT is listed as "Kindo KNOT").
+
+**The change lifecycle**
+
+```
+Draft → Submitted → Impact Review → Pending Approval → Approved → Scheduled → In Progress → Implemented → PIR → Closed
+```
+
+A change can also be **Rejected** (from Pending Approval) and then sent back to **Draft**. Steps cannot be skipped. Emergency changes are expedited but follow the same steps.
+
+**Important:** Kindo Change keeps its own lifecycle status; the Jira workflow status does not move. A Closed change still shows **To Do** in Jira. To see where a change really is, ask MARSHAL ("Get Change Details") or read the latest `[MARSHAL] Status changed` comment.
+
+---
+
+## 2. Getting Started
+
+Open **Jira settings → Apps → Get Started** (Kindo Change). The page shows "Setup Progress: *n* of 7 complete" and seven checks. Click the arrow on any row to see what it is, why it matters and what to do.
+
+| Check | What a green result looks like | How to make it green |
+|---|---|---|
+| Change project created | `Project: KCM` | Created at install. |
+| ITIL framework applied | `Framework: ITIL` | Applied at install. |
+| Discovery scan complete | `5 change-relevant items found` | Runs at install; see **Configure → Discovery**. |
+| Change management team assigned | — | Starts as **Action needed — No team assigned**. Add people on **Configure → Team**, or ask KNOT to help set up the team. |
+| Change windows configured | `3 windows configured` | Default windows are seeded at install. |
+| Approval matrix configured | `7 tiers defined` | Seeded at install. |
+| Peer apps connected | `Standalone mode` | Shows connected Kindo apps, or Standalone mode when there are none. |
+
+Use **Refresh Checks** after you change something, and **Configure App** to jump to the Configure page.
+
+On a fresh install, six of seven checks are green; only the team check needs you. Without a team the agents still work and you can route and approve changes yourself, but emergency authorization needs emergency approvers (see Troubleshooting).
+
+---
+
+## 3. Configure
+
+Open **Jira settings → Apps → Configure**. There are seven tabs. Each tab has its own save; a successful save shows a message such as "Windows settings saved successfully."
+
+### Team
+
+Default: empty — "No team members / Add at least one team member to enable approval routing."
+
+Each member has a Display Name, Email, Role and a CAB Member tick box. Roles: **Change Manager**, **CAB Chair**, **CAB Member**, **Technical Lead**, **Requestor**.
+
+What to change: add your change manager, CAB chair and CAB members. Only Change Managers and CAB Chairs may authorize an emergency change.
+
+### Windows & Freezes
+
+Defaults: three maintenance windows named "Default maintenance window" — Tuesday, Wednesday and Thursday, 02:00–06:00 (UTC). No freeze periods.
+
+The tab also shows **Emergency Override Rules**: "Justification required: Yes" and "Authorized roles: Change Manager, CAB Chair".
+
+What to change: set windows to your real maintenance slots, and add freeze periods (for example a year-end freeze). Freezes are enforced: MARSHAL reports a window as not clear if it falls in a freeze, and refuses to schedule a change into one.
+
+Tip: time fields come pre-filled. Clear the field before typing, and check the row before you save.
+
+### Approval Matrix
+
+Approvers are set per change type **and** risk level, under "Required approvers by risk level". QUORUM routes with exactly these counts. Use 0 for pre-approved and "all" for every CAB member.
+
+| Change type | Risk level: approvers | Timeout | On timeout |
+|---|---|---|---|
+| Standard | Low 0, Medium 1 | 24 h | Auto-approve (Max Risk Score 30) |
+| Normal | Low 1, Medium 2, High 3, Critical all | 48 h | Escalate |
+| Emergency | All risk levels 1 | 4 h | Escalate |
+
+A Standard Medium change routes to a single approver; a Normal Medium change goes to CAB Review with a quorum of 2.
+
+Tip: there are no Standard/High or Standard/Critical rows by default. A change with no matching row goes to 1 approver, and QUORUM notes this on the routing comment. Add rows for any combination you use.
+
+### Classification
+
+Defaults:
+
+- Categories: Infrastructure, Application, Database, Network, Security, Process. You can add your own.
+- Risk weights: Impact 0.4, Likelihood 0.3, Complexity 0.2, Urgency 0.1. Weights must sum to 1.0; they drive BLAST's risk calculation.
+- BLAST Assessment Threshold: 70. A risk score above this requires mandatory impact review.
+- Service registry: empty until you run a discovery scan or add services.
+
+### PIR
+
+This tab is marked **Reference settings**. Kindo Change always requires a PIR before an Emergency change can be closed, and REWIND always anonymizes its analysis, whatever is set here.
+
+Defaults: PIR triggers Emergency ON, Failed ON, Successful OFF; Anonymization ON; Metrics Retention 24 months. Use the tab to record your PIR policy.
+
+### Discovery
+
+Defaults: Source Type **None** (options: None, Jira Project, Confluence Space, JSM Assets). The tab lists your Jira projects, flags the ones that look change-relevant, and shows when the last scan ran.
+
+Confluence spaces are not scanned; that needs an additional Confluence scope.
+
+### Ecosystem
+
+Shows which other Kindo apps are connected, any cross-app rules, and the Governance Integration switch (**Disabled** by default). See section 7.
+
+### Configure and KNOT stay in sync
+
+You can change settings on the Configure page or by asking KNOT, and both see the same values:
+
+- A freeze added on the Configure page is visible to KNOT.
+- A maintenance window added through KNOT appears on the Windows & Freezes tab after a reload.
+
+A KNOT config edit also creates a record in KCM, for example "[CONFIG] change windows" (labels `config-change`, `kindo-change`), noting the setting, who changed it and when. Saves on the Configure page do not create such an issue.
+
+---
+
+## 4. Dashboard
+
+Open **Jira settings → Apps → Kindo Change** (the main admin page). Use **Refresh** to reload and **Configure** to jump to settings.
+
+| Panel | What it shows |
+|---|---|
+| Changes This Month | Changes raised this calendar month |
+| Success Rate | Share of implemented changes that succeeded |
+| Active Changes | Changes currently in progress, for example "3 In Progress" |
+| Emergency Count | Emergency changes this month |
+| Agent Status | MARSHAL, BLAST, QUORUM, REWIND and KNOT, each "Active" with when it last ran |
+| Recent Activity | Config edits and changes waiting on someone, for example "Awaiting approval — 28h remaining" |
+| Freeze Windows | The next freeze, for example "Next freeze: 12/14/2026" — appears only when a freeze exists |
+
+Agent Status shows when each agent last ran an action ("2 min ago", "Just now"). An agent shows "Never" until it runs its first action after an upgrade.
+
+---
+
+## 5. Agents
+
+Open **Ask Rovo**, then pick the agent with the switcher at the top of the chat panel. Search for "Kindo MARSHAL", "Kindo BLAST" and so on. Typing an @mention in the message does not switch agents. If you have several Kindo apps, there will be several KNOT agents; the Kindo Change one introduces itself as "Your guide to Kindo Change".
+
+Actions that change something show a **Please review** card first. Read the card and click **Confirm selected** or **Cancel**. Cancel creates nothing. Read-only actions run straight away.
+
+To see which action an agent ran, use **Debug response** under its reply; it lists the tools used by name.
+
+### MARSHAL — change lifecycle
+
+Actions: **Create Change Request**, **Update Change Request**, **Get Change Details**, **Get Change Board**, **Check Implementation Window**.
+
+MARSHAL creates the change, moves it through the lifecycle and schedules it. It cannot set Pending Approval, Approved or Rejected; those belong to QUORUM, and MARSHAL says so if asked.
+
+Example: asked to check a window, MARSHAL replies "CLEAR", Conflicts 0, "Maintenance Window: Within window." Each status change posts a comment such as:
+
+> [MARSHAL] Status changed: Approved → Scheduled
+
+with the window, any notes and the next allowed status.
+
+Tips:
+
+- **A rollback plan is required to create a change.** Without one, MARSHAL replies "I need a rollback plan before I can proceed" and creates nothing. MARSHAL will not draft the rollback plan for you; it has to come from the person who owns the change.
+- Business justification is optional. Without one, the issue shows "Business Justification: Not provided".
+- **Get Change Board** gives counts by status plus alerts: Upcoming Scheduled, Overdue Implementations, Active Freezes, Awaiting PIR.
+
+### BLAST — impact analysis
+
+Actions: **Assess Change Impact**, **Get Change History**, **Map Dependencies**.
+
+BLAST recommends a risk level; it never decides. The assessment is posted as a `[BLAST Impact Assessment]` comment with a factor table (Blast Radius, Reversibility, Service Criticality, Historical Failure Rate) and the line "Risk acceptance is a human decision."
+
+Example: "BLAST recommends a risk level of LOW (currently set to Medium)".
+
+Tips:
+
+- QUORUM will not route a change until BLAST has assessed it.
+- **Map Dependencies** needs services in the service registry. With none, it replies that the service "was not found in the service catalog".
+- **Get Change History** lists each change's scheduled window separately from the date it was raised. For a change's current status, ask MARSHAL.
+- BLAST may propose an **Assess Change Impact** card even for questions that only need an answer. Cancel it if you don't want an assessment.
+
+### QUORUM — approvals
+
+Actions: **Route for approval**, **Record Approval Decision**, **Get Approval Status**, **Get CAB Agenda**, **Emergency Authorization**.
+
+QUORUM routes and tracks approvals; it never approves on its own. Routing moves the change to Pending Approval and @-mentions the approvers, and a recorded decision moves it to Approved or Rejected.
+
+Example: "1 of 3 required approvals received (Quorum not yet met)". The change stays at Pending Approval until quorum is reached.
+
+Tips:
+
+- **Get CAB Agenda** lists every change at Pending Approval or Approved, with its status.
+- **Emergency Authorization** needs emergency approvers on the Team tab (see Troubleshooting).
+
+### REWIND — post-implementation review
+
+Actions: **Create Post-Implementation Review**, **Get Change Metrics**, **Get Change Trends**, **Get Lessons Learned**, **Analyze Failed Change**.
+
+REWIND creates the PIR for an implemented change and moves it to PIR. It does not close changes; close with MARSHAL. Its analysis never names or blames individuals.
+
+Example: **Analyze Failed Change** works on successful changes too. It returns the outcome, whether BLAST's prediction was accurate (for example Predicted Risk Low, Accurate: true), and a timestamped timeline from Draft to Closed.
+
+**Get Change Metrics** counts changes raised and changes implemented (now at Implemented, PIR or Closed) separately, along with the PIR completion rate for the period.
+
+### KNOT — setup guide
+
+Actions: **Check Platform Health**, **Get Platform Overview**, **Get Change Config**, **Edit configuration**.
+
+KNOT explains the app, reports health and reads or edits settings. **Edit configuration** shows the setting and its full new value on the card before anything is saved.
+
+---
+
+## 6. Workflows
+
+### Happy path: a Standard change
+
+1. **MARSHAL** — create the change with a rollback plan → Draft. Then submit → Submitted → Impact Review.
+2. **BLAST** — assess impact. The assessment comment is added.
+3. **QUORUM** — route for approval → Pending Approval (Single Approver, quorum 1). Record the approval → Approved.
+4. **MARSHAL** — schedule inside a maintenance window → Scheduled → In Progress → Implemented.
+5. **REWIND** — create the PIR → PIR.
+6. **MARSHAL** — close → Closed.
+
+All of this happens on one issue, as comments. No extra issues are created.
+
+### Secondary path: rejection (a Normal change)
+
+1. QUORUM routes the change to "CAB Review" with a quorum of 2.
+2. A reject is recorded with **Record Approval Decision**. A single rejection makes the final decision "Rejected"; the comment reads "Quorum: 0/2 (NOT MET) Final Decision: Rejected".
+3. MARSHAL moves it from Rejected back to Draft with a note, for example "Notes: needs data owner sign-off. / Next: Submitted".
+
+The rejection also posts a `change_rejected` event to GOV when other Kindo apps are connected (see section 7).
+
+### Secondary path: a freeze
+
+With a freeze covering 15 December, MARSHAL reports a 15 December window as NOT CLEAR, naming the freeze, and refuses to schedule into it. Pick a window after the freeze and scheduling goes ahead.
+
+### When something goes wrong
+
+- A blocked step returns a message and the change stays where it was. Nothing is posted on the issue.
+- Fix the cause (add the rollback plan, run BLAST, pick another window, configure the team), then ask the agent again.
+- Emergency changes need an emergency approver (a Change Manager or CAB Chair on the Team tab) before QUORUM can authorize them.
+
+---
+
+## 7. Ecosystem Integration
+
+When several Kindo apps are installed, they share a Jira project called **GOV**. Each app registers there, and apps post events to it as issues labelled `ecosystem-event`.
+
+**Events Kindo Change sends**
+
+- `change_rejected` — when a change is rejected. The GOV issue is titled "[EVENT] change_rejected — from kindo-change" and labelled `ecosystem-event`, `event-change_rejected`, `source-kindo-change`. It carries the change key, summary, who rejected it, the reason and the risk level.
+- `change_implemented` — when a change reaches Implemented.
+
+**Events Kindo Change receives:** `employee_departure` (from Kindo HR), `litigation_hold_issued` (from Kindo Legal), `risk_tier_changed` and `security_incident` (from Kindo Governance). Kindo Change subscribes to these through GOV.
+
+Kindo Change works fully on its own without GOV.
+
+---
+
+## 8. Troubleshooting
+
+**MARSHAL: "I need a rollback plan before I can proceed."**
+- Cause: no rollback plan in the request. Nothing is created.
+- Fix: give MARSHAL a rollback plan in your own words.
+
+**"Cannot submit change: rollback plan is required. Changes without a rollback plan cannot advance past Draft."** (`LIFECYCLE_VIOLATION`)
+- Cause: a Draft with no rollback plan.
+- Fix: ask MARSHAL to update the change with a rollback plan, then submit again.
+
+**"Cannot schedule: the window … falls inside 1 change freeze period(s)."** (`LIFECYCLE_VIOLATION`)
+- Cause: the requested window overlaps a freeze on **Configure → Windows & Freezes**.
+- Fix: pick another window. Use **Check Implementation Window** first.
+
+**"No emergency approvers configured. Configure emergency approvers in the change management settings."** (`NOT_FOUND`)
+- Cause: QUORUM's **Emergency Authorization** needs emergency approvers on the Team tab.
+- Fix: add a Change Manager or CAB Chair on **Configure → Team**. The change's status is unchanged.
+
+**QUORUM won't route a change.**
+- Cause: QUORUM requires a BLAST impact assessment first.
+- Fix: ask BLAST to **Assess Change Impact**, then route.
+
+**MARSHAL won't approve or reject.**
+- Cause: approval states are set by QUORUM, not MARSHAL.
+- Fix: use QUORUM.
+
+**The Jira issue still says "To Do".**
+- Cause: expected. Kindo Change tracks its own lifecycle; the Jira workflow is not moved.
+- Fix: ask MARSHAL, or read the comments.
+
+**An agent shows "Never" on the Dashboard.**
+- Cause: it hasn't run an action since the last upgrade.
+- Fix: run any action with that agent; the panel updates on refresh.
+
+**Typed times look like "02:0001:00".**
+- Cause: the time fields are pre-filled.
+- Fix: clear the field before typing, or reload without saving.
+
+**Which action ran?** Open **Debug response** under the reply.
