@@ -1,203 +1,301 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KindoApps Documentation</title>
-    <link rel="stylesheet" href="styles/main.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kindo Apps Help Center</title>
+<meta name="description" content="Setup guides, user guides and security documentation for the Kindo apps for Jira and Rovo: Change, Governance, Mentor, HR, Compliance and Legal.">
+<meta name="kindo-page" content="nav:home">
+<!-- chrome:head -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314212B'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='monospace' font-size='17' fill='%23F0A92B'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="styles/main.css">
+<script>try{var t=localStorage.getItem("kindo-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<!-- /chrome:head -->
+<script src="assets/search-index.js" defer></script>
 </head>
 <body>
+<!-- chrome:header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="site-header__logo" href="index.html"><span class="logo-mark">K</span>Kindo Apps <span class="logo-sub">Help Center</span></a>
+    <nav aria-label="Main"><ul class="site-nav" id="site-nav"><li><a href="index.html#apps">Apps</a></li><li><a href="index.html#ecosystem">Ecosystem</a></li><li><a href="security/index.html">Security</a></li><li><a href="index.html#support">Support</a></li></ul></nav>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch between light and dark theme" title="Switch theme"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<!-- /chrome:header -->
+<main id="main">
+  <section class="hero--home">
+    <div class="container">
+      <span class="placard">Help Center</span>
+      <h1>Set up and run the Kindo apps for Jira</h1>
+      <p class="lede">Six apps that bring change, governance, training, HR, compliance and legal work into Jira, each run by Rovo agents. Find setup steps, full user guides and security documentation here.</p>
+      <div class="finder" role="search">
+        <label class="finder__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="sr-only" style="position:absolute;left:-9999px">Search the help center</span>
+          <input type="search" placeholder="Search the guides" autocomplete="off" aria-expanded="false" aria-controls="finder-results">
+          <kbd>/</kbd>
+        </label>
+        <ul class="finder-results" id="finder-results" role="listbox"></ul>
+      </div>
+      <p class="quick-links"><span>Popular:</span>
+        <a href="change-setup/guide.html#approval-matrix">Approval matrix</a>
+        <a href="hr-setup/guide.html#the-policy-gate">HR policy gate</a>
+        <a href="compliance-setup/guide.html#frameworks">Activating frameworks</a>
+        <a href="security/index.html">Security &amp; trust</a>
+      </p>
+    </div>
+  </section>
 
-    <!-- ── Header ── -->
-    <header class="site-header">
-        <div class="container">
-            <a href="/" class="site-header__logo">KindoApps</a>
-            <button class="nav-toggle" aria-label="Toggle navigation" onclick="document.querySelector('.site-nav').classList.toggle('open')">Menu</button>
-            <nav>
-                <ul class="site-nav">
-                    <li><a href="#setup-guides">Setup Guides</a></li>
-                    <li><a href="#security-policies">Security</a></li>
-                    <li><a href="#shared-security">Policies</a></li>
-                </ul>
-            </nav>
+  <section class="band" id="apps">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="placard">The apps</span><h2>Choose your app</h2>
+        <p>Every app has three pages: setup with video walkthroughs, a complete user guide, and its security policy.</p></div>
+      </div>
+      <div class="card-grid">
+      <article class="card app-card">
+        <div class="app-card__body">
+          <div class="app-card__top">
+            <span class="app-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v12"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/></svg></span>
+            <span class="pill pill--live">Published</span>
+          </div>
+          <div>
+            <h3><a href="change-setup/" style="color:inherit;text-decoration:none">Kindo/Change</a></h3>
+            <span class="app-card__key">KCM project · 5 agents</span>
+          </div>
+          <p>ITIL change management in Jira: intake, impact analysis, CAB approval and post-implementation review.</p>
+          <div class="chip-row" aria-label="Agents"><span class="chip">MARSHAL</span><span class="chip">BLAST</span><span class="chip">QUORUM</span><span class="chip">REWIND</span><span class="chip">KNOT</span></div>
         </div>
-    </header>
-
-    <!-- ── Hero ── -->
-    <section id="hero">
-        <div class="container">
-            <span class="placard">Documentation Center</span>
-            <h1>KindoApps Documentation</h1>
-            <p>Setup guides, security policies, and operational documentation for Kindo Marketplace applications.</p>
+        <nav class="app-card__links" aria-label="Kindo/Change">
+          <a href="change-setup/">Setup</a><a href="change-setup/guide.html">User Guide</a><a href="change-setup/security-policy.html">Security</a>
+        </nav>
+      </article>
+      <article class="card app-card">
+        <div class="app-card__body">
+          <div class="app-card__top">
+            <span class="app-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <span class="pill pill--live">Published</span>
+          </div>
+          <div>
+            <h3><a href="waldo-setup/" style="color:inherit;text-decoration:none">Kindo/Governance</a></h3>
+            <span class="app-card__key">WALDO · GOV project · 5 agents</span>
+          </div>
+          <p>AI and application governance: a component registry, risk tiers, trust scoring, policies and access rules.</p>
+          <div class="chip-row" aria-label="Agents"><span class="chip">CENSUS</span><span class="chip">EMBER</span><span class="chip">DECREE</span><span class="chip">VISTA</span><span class="chip">WALDO</span></div>
         </div>
-    </section>
-
-    <!-- ── Setup Guides ── -->
-    <section id="setup-guides">
-        <div class="container">
-            <span class="placard">Getting Started</span>
-            <h2>Setup Guides</h2>
-
-            <div class="card-grid">
-
-                <article class="card">
-                    <span class="mono-label mono-label--amber">Kindo/Mentor</span>
-                    <h3>Mentor Setup Guide</h3>
-                    <p>AI-powered training and curriculum management. Feynman Teaching Method.</p>
-                    <a class="card-link" href="mentor-setup/">View Guide &rarr;</a>
-                </article>
-
-                <article class="card">
-                    <span class="mono-label mono-label--amber">Kindo/Waldo</span>
-                    <h3>Waldo Setup Guide</h3>
-                    <p>AI governance platform. KGF-1 framework, risk tiering, trust monitoring.</p>
-                    <a class="card-link" href="waldo-setup/">View Guide &rarr;</a>
-                </article>
-
-                <article class="card">
-                    <span class="mono-label mono-label--amber">Kindo/HR</span>
-                    <h3>HR Setup Guide</h3>
-                    <p>Human resources management. Employee records, lifecycle, workforce analytics.</p>
-                    <a class="card-link" href="hr-setup/">View Guide &rarr;</a>
-                </article>
-
-                <article class="card">
-                    <span class="mono-label mono-label--amber">Kindo/Legal</span>
-                    <h3>Legal Setup Guide</h3>
-                    <p>Legal operations platform. Matter management, contracts, regulatory tracking.</p>
-                    <a class="card-link" href="legal-setup/">View Guide &rarr;</a>
-                </article>
-
-                <article class="card">
-                    <span class="mono-label mono-label--amber">Kindo/Change</span>
-                    <h3>Change Setup Guide</h3>
-                    <p>Change management. ITIL lifecycle, impact assessment, approval routing.</p>
-                    <a class="card-link" href="change-setup/">View Guide &rarr;</a>
-                </article>
-
-                <article class="card">
-                    <span class="mono-label mono-label--amber">Kindo/Compliance</span>
-                    <h3>Compliance Setup Guide</h3>
-                    <p>Compliance management. Framework mapping, evidence collection, corrective actions.</p>
-                    <a class="card-link" href="compliance-setup/">View Guide &rarr;</a>
-                </article>
-
-            </div>
+        <nav class="app-card__links" aria-label="Kindo/Governance">
+          <a href="waldo-setup/">Setup</a><a href="waldo-setup/guide.html">User Guide</a><a href="waldo-setup/security-policy.html">Security</a>
+        </nav>
+      </article>
+      <article class="card app-card">
+        <div class="app-card__body">
+          <div class="app-card__top">
+            <span class="app-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+            <span class="pill pill--live">Published</span>
+          </div>
+          <div>
+            <h3><a href="mentor-setup/" style="color:inherit;text-decoration:none">Kindo/Mentor</a></h3>
+            <span class="app-card__key">MENTOR project · 5 agents</span>
+          </div>
+          <p>Workforce training with the Feynman method: programs, one-to-one teaching, assessment and certification.</p>
+          <div class="chip-row" aria-label="Agents"><span class="chip">MENTOR</span><span class="chip">VERIFIER</span><span class="chip">SENSEI</span><span class="chip">COACH</span><span class="chip">KNOT</span></div>
         </div>
-    </section>
-
-    <!-- ── App Security Policies ── -->
-    <section id="security-policies">
-        <div class="container">
-            <span class="placard">Per-App Security</span>
-            <h2>App Security Policies</h2>
-
-            <div class="card-grid">
-
-                <article class="card">
-                    <span class="mono-label">Kindo/Mentor</span>
-                    <h3>Mentor Security Policy</h3>
-                    <p>Data handling, Feynman method data types, learner privacy, scope justifications.</p>
-                    <a class="card-link" href="mentor-setup/security-policy.html">View Policy &rarr;</a>
-                </article>
-
-                <article class="card">
-                    <span class="mono-label">Kindo/Waldo</span>
-                    <h3>Waldo Security Policy</h3>
-                    <p>Trust scores, component data, governance automation, event processing.</p>
-                    <a class="card-link" href="waldo-setup/security-policy.html">View Policy &rarr;</a>
-                </article>
-
-                <article class="card">
-                    <span class="mono-label">Kindo/HR</span>
-                    <h3>HR Security Policy</h3>
-                    <p>Employee data privacy controls, ER confidentiality, PULSE aggregate-only analytics.</p>
-                    <a class="card-link" href="hr-setup/security-policy.html">View Policy &rarr;</a>
-                </article>
-
-                <article class="card">
-                    <span class="mono-label">Kindo/Legal</span>
-                    <h3>Legal Security Policy</h3>
-                    <p>Matter data, contract lifecycle, Forge-native architecture, encryption controls.</p>
-                    <a class="card-link" href="legal-setup/security-policy.html">View Policy &rarr;</a>
-                </article>
-
-                <article class="card">
-                    <span class="mono-label">Kindo/Change</span>
-                    <h3>Change Security Policy</h3>
-                    <p>Lifecycle enforcement, separation of duties, impact assessment data, emergency authorization.</p>
-                    <a class="card-link" href="change-setup/security-policy.html">View Policy &rarr;</a>
-                </article>
-
-                <article class="card">
-                    <span class="mono-label">Kindo/Compliance</span>
-                    <h3>Compliance Security Policy</h3>
-                    <p>Evidence validity, corrective action verification, framework data, audit lifecycle controls.</p>
-                    <a class="card-link" href="compliance-setup/security-policy.html">View Policy &rarr;</a>
-                </article>
-
-            </div>
+        <nav class="app-card__links" aria-label="Kindo/Mentor">
+          <a href="mentor-setup/">Setup</a><a href="mentor-setup/guide.html">User Guide</a><a href="mentor-setup/security-policy.html">Security</a>
+        </nav>
+      </article>
+      <article class="card app-card">
+        <div class="app-card__body">
+          <div class="app-card__top">
+            <span class="app-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+            <span class="pill pill--review">In Review</span>
+          </div>
+          <div>
+            <h3><a href="hr-setup/" style="color:inherit;text-decoration:none">Kindo/HR</a></h3>
+            <span class="app-card__key">KHR project · 4 agents</span>
+          </div>
+          <p>HR operations: employee records, onboarding and offboarding plans, employee-relations cases and workforce analytics.</p>
+          <div class="chip-row" aria-label="Agents"><span class="chip">HARPER</span><span class="chip">ONYX</span><span class="chip">PULSE</span><span class="chip">KNOT</span></div>
         </div>
-    </section>
-
-    <!-- ── Shared Security Documents ── -->
-    <section id="shared-security">
-        <div class="container">
-            <span class="placard">Shared Policies</span>
-            <h2>Shared Security Documents</h2>
-
-            <div class="card-grid">
-
-                <article class="card card--accent">
-                    <span class="mono-label">Disclosure</span>
-                    <h3>Vulnerability Disclosure Policy</h3>
-                    <p>How to report security vulnerabilities. Includes response timelines and safe harbor provisions.</p>
-                    <a class="card-link" href="security/vulnerability-disclosure-policy.html">View Policy &rarr;</a>
-                </article>
-
-                <article class="card card--accent">
-                    <span class="mono-label">Incident Response</span>
-                    <h3>Incident Response Plan</h3>
-                    <p>Procedures for detecting, responding to, and recovering from security incidents. Severity definitions, response phases, remediation timelines.</p>
-                    <a class="card-link" href="security/incident-response-plan.html">View Plan &rarr;</a>
-                </article>
-
-                <article class="card card--accent">
-                    <span class="mono-label">Notification</span>
-                    <h3>Customer Vulnerability Notification Template</h3>
-                    <p>Pre-built template for notifying customers of security vulnerabilities. Severity, timeline, and remediation fields.</p>
-                    <a class="card-link" href="security/customer-vulnerability-notification-template.html">View Template &rarr;</a>
-                </article>
-
-                <article class="card card--accent">
-                    <span class="mono-label">Privacy</span>
-                    <h3>Privacy Policy</h3>
-                    <p>How Kindo collects, uses, and protects your data. Covers all KindoApps Marketplace applications.</p>
-                    <a class="card-link" href="https://www.kindo.ai/legal/privacy-policy" target="_blank" rel="noopener noreferrer">View Policy &rarr;</a>
-                </article>
-
-            </div>
+        <nav class="app-card__links" aria-label="Kindo/HR">
+          <a href="hr-setup/">Setup</a><a href="hr-setup/guide.html">User Guide</a><a href="hr-setup/security-policy.html">Security</a>
+        </nav>
+      </article>
+      <article class="card app-card">
+        <div class="app-card__body">
+          <div class="app-card__top">
+            <span class="app-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>
+            <span class="pill pill--review">In Review</span>
+          </div>
+          <div>
+            <h3><a href="compliance-setup/" style="color:inherit;text-decoration:none">Kindo/Compliance</a></h3>
+            <span class="app-card__key">KCC project · 5 agents</span>
+          </div>
+          <p>Compliance frameworks, evidence, control testing, audits, findings and corrective actions.</p>
+          <div class="chip-row" aria-label="Agents"><span class="chip">CANON</span><span class="chip">VIGIL</span><span class="chip">RELIC</span><span class="chip">GAUGE</span><span class="chip">KNOT</span></div>
         </div>
-    </section>
-
-    <!-- ── Footer ── -->
-    <footer class="site-footer">
-        <div class="container">
-            <div class="site-footer__left">
-                <div class="site-footer__logo">KindoApps</div>
-                <p>&copy; 2026 Kindo. All rights reserved.</p>
-            </div>
-            <div class="site-footer__right">
-                <ul class="site-footer__links">
-                    <li><a href="#setup-guides">Setup Guides</a></li>
-                    <li><a href="#security-policies">App Security Policies</a></li>
-                    <li><a href="#shared-security">Shared Security Documents</a></li>
-                    <li><a href="https://www.kindo.ai/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></li>
-                    <li><a href="#hero">Back to Top</a></li>
-                </ul>
-            </div>
+        <nav class="app-card__links" aria-label="Kindo/Compliance">
+          <a href="compliance-setup/">Setup</a><a href="compliance-setup/guide.html">User Guide</a><a href="compliance-setup/security-policy.html">Security</a>
+        </nav>
+      </article>
+      <article class="card app-card">
+        <div class="app-card__body">
+          <div class="app-card__top">
+            <span class="app-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 7h14"/><path d="m5 7-3 7a3.5 3.5 0 0 0 6 0z"/><path d="m19 7-3 7a3.5 3.5 0 0 0 6 0z"/><path d="M8 21h8"/></svg></span>
+            <span class="pill pill--review">In Review</span>
+          </div>
+          <div>
+            <h3><a href="legal-setup/" style="color:inherit;text-decoration:none">Kindo/Legal</a></h3>
+            <span class="app-card__key">KLG project · 5 agents</span>
+          </div>
+          <p>Legal operations: matters, contract reviews, litigation holds, regulatory filings and outside counsel spend.</p>
+          <div class="chip-row" aria-label="Agents"><span class="chip">ATTICUS</span><span class="chip">CLAUSE</span><span class="chip">SENTINEL</span><span class="chip">LEDGER</span><span class="chip">BENCH</span></div>
         </div>
-    </footer>
+        <nav class="app-card__links" aria-label="Kindo/Legal">
+          <a href="legal-setup/">Setup</a><a href="legal-setup/guide.html">User Guide</a><a href="legal-setup/security-policy.html">Security</a>
+        </nav>
+      </article>
+      </div>
+    </div>
+  </section>
 
+  <section class="band band--alt" id="ecosystem">
+    <div class="container eco">
+      <div>
+        <span class="placard">Ecosystem</span>
+        <h2>Each app works alone. Together, they talk.</h2>
+        <p class="text-steel">Install one Kindo app or all six. When more than one is on your site, they share a Jira project called GOV and keep each other informed.</p>
+        <ol class="eco__points">
+          <li><span class="n">1</span><div><strong>One shared project</strong><span>Kindo Governance creates GOV. Every Kindo app registers there, so you can see what's installed.</span></div></li>
+          <li><span class="n">2</span><div><strong>Events, posted as Jira issues</strong><span>When something happens that other teams need to know — a departure, a rejected change, a litigation hold — the app posts an event to GOV.</span></div></li>
+          <li><span class="n">3</span><div><strong>Each app reacts in its own project</strong><span>The apps that care about an event pick it up and act on it, and every step stays on the Jira record.</span></div></li>
+        </ol>
+      </div>
+      <figure class="eco-figure">
+        <svg class="eco-svg" viewBox="0 0 560 410" role="img" aria-labelledby="eco-title eco-desc">
+    <title id="eco-title">How Kindo apps connect</title>
+    <desc id="eco-desc">The six Kindo apps — Change, Governance, Mentor, HR, Compliance and Legal — each connect to the shared GOV project, where they post and receive events.</desc>
+    <ellipse class="ring" cx="280" cy="205" rx="200" ry="150"/>
+    <line class="spoke" x1="280" y1="205" x2="280" y2="55"/>
+    <circle class="pulse" r="3.5"><animateMotion dur="3s" repeatCount="indefinite" path="M280,55 L280,205"/></circle>
+    <line class="spoke" x1="280" y1="205" x2="453" y2="130"/>
+    <circle class="pulse" r="3.5"><animateMotion dur="4s" repeatCount="indefinite" path="M453,130 L280,205"/></circle>
+    <line class="spoke" x1="280" y1="205" x2="453" y2="280"/>
+    <circle class="pulse" r="3.5"><animateMotion dur="5s" repeatCount="indefinite" path="M453,280 L280,205"/></circle>
+    <line class="spoke" x1="280" y1="205" x2="280" y2="355"/>
+    <circle class="pulse" r="3.5"><animateMotion dur="3s" repeatCount="indefinite" path="M280,355 L280,205"/></circle>
+    <line class="spoke" x1="280" y1="205" x2="107" y2="280"/>
+    <circle class="pulse" r="3.5"><animateMotion dur="4s" repeatCount="indefinite" path="M107,280 L280,205"/></circle>
+    <line class="spoke" x1="280" y1="205" x2="107" y2="130"/>
+    <circle class="pulse" r="3.5"><animateMotion dur="5s" repeatCount="indefinite" path="M107,130 L280,205"/></circle>
+    <circle class="hub" cx="280" cy="205" r="50"/>
+    <text class="hub-text" x="280" y="207" text-anchor="middle">GOV</text>
+    <text class="hub-sub" x="280" y="223" text-anchor="middle">shared project</text>
+    <g class="node"><rect x="214" y="31" width="132" height="48" rx="10"/>
+      <text x="280" y="53" text-anchor="middle">Change</text>
+      <text class="k" x="280" y="69" text-anchor="middle">KCM</text></g>
+    <g class="node"><rect x="387" y="106" width="132" height="48" rx="10"/>
+      <text x="453" y="128" text-anchor="middle">Governance</text>
+      <text class="k" x="453" y="144" text-anchor="middle">GOV</text></g>
+    <g class="node"><rect x="387" y="256" width="132" height="48" rx="10"/>
+      <text x="453" y="278" text-anchor="middle">Mentor</text>
+      <text class="k" x="453" y="294" text-anchor="middle">MENTOR</text></g>
+    <g class="node"><rect x="214" y="331" width="132" height="48" rx="10"/>
+      <text x="280" y="353" text-anchor="middle">HR</text>
+      <text class="k" x="280" y="369" text-anchor="middle">KHR</text></g>
+    <g class="node"><rect x="41" y="256" width="132" height="48" rx="10"/>
+      <text x="107" y="278" text-anchor="middle">Compliance</text>
+      <text class="k" x="107" y="294" text-anchor="middle">KCC</text></g>
+    <g class="node"><rect x="41" y="106" width="132" height="48" rx="10"/>
+      <text x="107" y="128" text-anchor="middle">Legal</text>
+      <text class="k" x="107" y="144" text-anchor="middle">KLG</text></g>
+  </svg>
+        <figcaption>
+          <div class="table-wrap" style="margin:6px 0 0"><table class="table" style="min-width:0">
+            <thead><tr><th>Example event</th><th>From</th><th>Picked up by</th></tr></thead>
+            <tbody><tr><td><code>employee_departure</code></td><td>HR</td><td>Change, Compliance, Governance, Legal, Mentor</td></tr><tr><td><code>change_rejected</code></td><td>Change</td><td>Compliance, Governance, Legal</td></tr><tr><td><code>litigation_hold_issued</code></td><td>Legal</td><td>Change</td></tr><tr><td><code>training_completed</code></td><td>Mentor</td><td>HR, Compliance</td></tr></tbody>
+          </table></div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="support">
+    <div class="container">
+      <div class="section-head"><div><span class="placard">Support</span><h2>Need a hand?</h2>
+        <p>Start with your app's user guide — each one ends with a troubleshooting section. If you're still stuck, we're a message away.</p></div></div>
+      <div class="card-grid">
+        <a class="card" href="mailto:support@kindo.ai"><span class="mono-label mono-label--amber"><svg class="inline-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> Email support</span><h3>support@kindo.ai</h3><p>Tell us the app, the agent, what you asked and the reply you got.</p></a>
+        <a class="card" href="change-setup/guide.html#troubleshooting"><span class="mono-label mono-label--amber">Troubleshooting</span><h3>Common fixes</h3><p>Every guide ends with the errors people hit most and how to clear them.</p></a>
+        <a class="card" href="security/vulnerability-disclosure-policy.html"><span class="mono-label mono-label--amber">Security</span><h3>Report a vulnerability</h3><p>Found a security issue? Our disclosure policy explains how to report it and what happens next.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band trust" id="trust">
+    <div class="container">
+      <div class="section-head"><div><span class="placard">Trust &amp; security</span><h2>Your data stays in your Atlassian site</h2>
+        <p>Every Kindo app is built on Atlassian Forge and stores its data in Forge storage and your own Jira projects.</p></div>
+        <a class="button button--amber" href="security/index.html">Security &amp; trust center <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
+      <div class="trust-facts">
+        <div><b>Built on Forge</b><span>Hosted and run by Atlassian</span></div>
+        <div><b>No external servers</b><span>No Forge Remote, no outbound calls</span></div>
+        <div><b>Encrypted</b><span>AES-256 at rest, TLS 1.2+ in transit</span></div>
+        <div><b>Audit trail in Jira</b><span>Every agent action is a Jira comment</span></div>
+      </div>
+      <div class="card-grid">
+        <div class="card"><span class="mono-label">App security policies</span>
+          <ul class="trust-list"><li><a href="change-setup/security-policy.html">Kindo/Change</a><span><svg class="inline-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></li><li><a href="waldo-setup/security-policy.html">Kindo/Governance</a><span><svg class="inline-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></li><li><a href="mentor-setup/security-policy.html">Kindo/Mentor</a><span><svg class="inline-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></li><li><a href="hr-setup/security-policy.html">Kindo/HR</a><span><svg class="inline-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></li><li><a href="compliance-setup/security-policy.html">Kindo/Compliance</a><span><svg class="inline-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></li><li><a href="legal-setup/security-policy.html">Kindo/Legal</a><span><svg class="inline-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></li></ul></div>
+        <div class="card"><span class="mono-label">Shared policies</span>
+          <ul class="trust-list">
+            <li><a href="security/vulnerability-disclosure-policy.html">Vulnerability disclosure policy</a></li>
+            <li><a href="security/incident-response-plan.html">Incident response plan</a></li>
+            <li><a href="security/customer-vulnerability-notification-template.html">Customer notification template</a></li>
+            <li><a href="https://www.kindo.ai/legal/privacy-policy" rel="noopener">Privacy policy</a></li>
+          </ul></div>
+        <div class="card"><span class="mono-label">Contact</span>
+          <ul class="trust-list">
+            <li><span>Security reports</span><a href="mailto:security@kindo.ai">security@kindo.ai</a></li>
+            <li><span>Support</span><a href="mailto:support@kindo.ai">support@kindo.ai</a></li>
+            <li><span>Vendor</span><a href="https://www.kindo.ai" rel="noopener">kindo.ai</a></li>
+          </ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- chrome:footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div>
+        <div class="site-footer__logo"><span class="logo-mark">K</span>Kindo Apps Help Center</div>
+        <p>Setup guides, user guides and security documentation for Kindo's apps for Jira and Rovo on the Atlassian Marketplace.</p>
+      </div>
+      <div><h4>Apps</h4><ul><li><a href="change-setup/">Kindo/Change</a></li><li><a href="waldo-setup/">Kindo/Governance</a></li><li><a href="mentor-setup/">Kindo/Mentor</a></li><li><a href="hr-setup/">Kindo/HR</a></li><li><a href="compliance-setup/">Kindo/Compliance</a></li><li><a href="legal-setup/">Kindo/Legal</a></li></ul></div>
+      <div><h4>Trust</h4><ul>
+        <li><a href="security/index.html">Security &amp; trust</a></li>
+        <li><a href="security/vulnerability-disclosure-policy.html">Report a vulnerability</a></li>
+        <li><a href="security/incident-response-plan.html">Incident response</a></li>
+        <li><a href="https://www.kindo.ai/legal/privacy-policy" rel="noopener">Privacy policy</a></li>
+      </ul></div>
+      <div><h4>Support</h4><ul>
+        <li><a href="mailto:support@kindo.ai">support@kindo.ai</a></li>
+        <li><a href="mailto:security@kindo.ai">security@kindo.ai</a></li>
+        <li><a href="https://www.kindo.ai" rel="noopener">kindo.ai</a></li>
+      </ul></div>
+    </div>
+    <div class="site-footer__bottom">
+      <span>&copy; 2026 Kindo. All rights reserved.</span>
+      <span>Atlassian, Jira and Rovo are trademarks of Atlassian.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+<!-- /chrome:footer -->
 </body>
 </html>
