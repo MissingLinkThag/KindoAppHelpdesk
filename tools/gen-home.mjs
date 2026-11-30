@@ -27,7 +27,7 @@ const appCards = APPS.map((a) => `
       <article class="card app-card">
         <div class="app-card__body">
           <div class="app-card__top">
-            <span class="app-card__icon">${icon(a.icon)}</span>
+            <img class="app-logo" src="assets/logos/${a.id}.png" alt="${a.name} logo" width="48" height="48" loading="lazy">
             ${statusPill(a)}
           </div>
           <div>
@@ -173,7 +173,7 @@ const home = shell(`${SITE.name}`, 'Setup guides, user guides and security docum
 </main>`, '\n<script src="assets/search-index.js" defer></script>');
 writeFileSync(new URL('../index.html', import.meta.url), home);
 
-const secCards = APPS.map((a) => `<a class="card" href="../${a.dir}/security-policy.html"><span class="mono-label">${a.name}</span><h3>${a.short} security policy</h3><p>Data inventory, access model, encryption and Forge permissions for ${a.name}.</p></a>`).join('\n      ');
+const secCards = APPS.map((a) => `<a class="card" href="../${a.dir}/security-policy.html"><img class="app-logo app-logo--sm" src="../assets/logos/${a.id}.png" alt="" width="36" height="36" loading="lazy" style="margin-bottom:12px"><span class="mono-label" style="display:block">${a.name}</span><h3>${a.short} security policy</h3><p>Data inventory, access model, encryption and Forge permissions for ${a.name}.</p></a>`).join('\n      ');
 const sec = shell(`Security & Trust — ${SITE.name}`, 'Security and trust documentation for the Kindo apps: app security policies, vulnerability disclosure, incident response and privacy.', 'nav:security', `<main id="main">
   <div class="page-intro"><div class="container">
     <ul class="breadcrumbs"><li><a href="../index.html">Help Center</a></li><li>Security &amp; trust</li></ul>

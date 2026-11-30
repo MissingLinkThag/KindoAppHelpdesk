@@ -135,7 +135,7 @@ export function appBar(app, activeTab, root) {
   <div class="container">
     <div class="app-bar__top">
       <a class="app-bar__crumb" href="${root}index.html#apps">All apps /</a>
-      <p class="app-bar__name">${app.name}${app.alt ? ` <span class="text-steel" style="font-weight:600">(${app.alt})</span>` : ''}</p>
+      <img class="app-logo app-logo--sm" src="${root}assets/logos/${app.id}.png" alt="" width="36" height="36"><p class="app-bar__name">${app.name}${app.alt ? ` <span class="text-steel" style="font-weight:600">(${app.alt})</span>` : ''}</p>
       <div class="app-bar__meta">${statusPill(app)}<span class="app-bar__agents">${app.agents.length} agents · ${app.key} project</span></div>
     </div>
     <ul class="app-tabs">${tabs}</ul>
