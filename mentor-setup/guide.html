@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kindo/Mentor User Guide — Kindo Apps Help Center</title>
+<meta name="description" content="How to set up and use Kindo/Mentor: install, configure, the dashboard, each agent, workflows, connecting other Kindo apps and troubleshooting.">
+<meta name="kindo-page" content="app:mentor tab:guide">
+<!-- chrome:head -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314212B'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='monospace' font-size='17' fill='%23F0A92B'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../styles/main.css">
+<script>try{var t=localStorage.getItem("kindo-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<!-- /chrome:head -->
+</head>
+<body>
+<!-- chrome:header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="site-header__logo" href="../index.html"><span class="logo-mark">K</span>Kindo Apps <span class="logo-sub">Help Center</span></a>
+    <nav aria-label="Main"><ul class="site-nav" id="site-nav"><li><a href="../index.html#apps" class="active" aria-current="page">Apps</a></li><li><a href="../index.html#ecosystem">Ecosystem</a></li><li><a href="../security/index.html">Security</a></li><li><a href="../index.html#support">Support</a></li></ul></nav>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch between light and dark theme" title="Switch theme"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="app-bar">
+  <div class="container">
+    <div class="app-bar__top">
+      <a class="app-bar__crumb" href="../index.html#apps">All apps /</a>
+      <p class="app-bar__name">Kindo/Mentor</p>
+      <div class="app-bar__meta"><span class="pill pill--live">Published</span><span class="app-bar__agents">5 agents · MENTOR project</span></div>
+    </div>
+    <ul class="app-tabs"><li><a href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>Setup &amp; Videos</a></li><li><a href="guide.html" class="active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>User Guide</a></li><li><a href="security-policy.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Security Policy</a></li></ul>
+  </div>
+</div>
+<!-- /chrome:header -->
+<main id="main">
+  <div class="guide-hero">
+    <div class="container">
+      <span class="placard">User Guide</span>
+      <h1>Kindo/Mentor User Guide</h1>
+      <p class="lede">Workforce training with the Feynman method: programs, one-to-one teaching, assessment and certification.</p>
+      <div class="guide-meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>8 sections</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>11 min read</span>
+        <span>Updated November 2026</span>
+      </div>
+    </div>
+  </div>
+  <div class="container guide-layout">
+    <aside class="guide-toc" aria-label="On this page">
+      <button class="toc-toggle" type="button" aria-expanded="false">On this page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <span class="guide-toc__title">On this page</span>
+      <nav><ol><li><a href="#overview">Overview</a></li><li><a href="#getting-started">Getting Started</a><ol><li><a href="#what-install-creates">What install creates</a></li><li><a href="#the-get-started-checks">The Get Started checks</a></li></ol></li><li><a href="#configure">Configure</a><ol><li><a href="#training-team">Training Team</a></li><li><a href="#curriculum-sources">Curriculum Sources</a></li><li><a href="#certification-requirements">Certification Requirements</a></li><li><a href="#feynman-method">Feynman Method</a></li><li><a href="#content-change-detection">Content Change Detection</a></li><li><a href="#ecosystem">Ecosystem</a></li></ol></li><li><a href="#dashboard">Dashboard</a></li><li><a href="#agents">Agents</a><ol><li><a href="#mentor-kindo">MENTOR (Kindo)</a></li><li><a href="#verifier-kindo">VERIFIER (Kindo)</a></li><li><a href="#sensei-kindo">SENSEI (Kindo)</a></li><li><a href="#coach-kindo">COACH (Kindo)</a></li><li><a href="#knot-kindo">KNOT (Kindo)</a></li></ol></li><li><a href="#workflows">Workflows</a><ol><li><a href="#primary-program-to-certification">Primary: program to certification</a></li><li><a href="#secondary-not-certified-then-reassess">Secondary: not certified, then reassess</a></li><li><a href="#secondary-ad-hoc-learning">Secondary: ad-hoc learning</a></li><li><a href="#when-something-goes-wrong">When something goes wrong</a></li></ol></li><li><a href="#ecosystem-integration">Ecosystem Integration</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ol></nav>
+      <div class="toc-aside">
+        <a href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg> Setup videos</a><br>
+        <a href="security-policy.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Security policy</a>
+      </div>
+    </aside>
+    <article class="guide-body">
+<h2 id="overview"><span class="num">01</span>Overview</h2>
+<p>Kindo Mentor runs workforce training inside Jira. You define a training program, assign it to people, and five Rovo agents take it from there: MENTOR teaches, VERIFIER assesses and certifies, SENSEI manages programs and assignments, COACH answers one-off learning questions, and KNOT helps you configure the app. Every program, assignment and certification is a Jira issue in the MENTOR project, so the training record is an audit trail you can search and report on like any other Jira data.</p>
+<h2 id="getting-started"><span class="num">02</span>Getting Started</h2>
+<h3 id="what-install-creates">What install creates</h3>
+<ul><li>A Jira project with key <strong>MENTOR</strong> (name &quot;Mentor&quot;).</li><li>Six issues, all of type <strong>Task</strong>:<ul><li><strong>&quot;Configure Training App - Team &amp; Sources&quot;</strong>: a setup reminder (labels <code>kindo-config</code>, <code>kindo-setup</code>, <code>onboarding</code>, <code>training</code>).</li><li><strong>&quot;[AGENT PROMPT] … Operating Instructions&quot;</strong>: one each for SENSEI, MENTOR, COACH, VERIFIER and KNOT (labels <code>kindo-agent-prompt</code>, <code>kindo-config</code>). These issues hold each agent's working instructions. The issue text says &quot;Edit this issue to customize VERIFIER's behavior. Changes take effect immediately.&quot; Edit them carefully: the agents read them on every action.</li></ul></li></ul>
+<h3 id="the-get-started-checks">The Get Started checks</h3>
+<p>Open <strong>Manage apps → Kindo/Mentor → Get Started</strong>. Each check expands to show What, Why and Action.</p>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>What turns it green</th></tr></thead><tbody><tr><td><strong>Project created</strong></td><td>Automatic on install. Shows &quot;Project: MENTOR&quot;.</td></tr><tr><td><strong>Learning framework applied</strong></td><td>Automatic. Shows &quot;Framework: Kindo Training Framework&quot;.</td></tr><tr><td><strong>Discovery scan complete</strong></td><td>Automatic on install. Shows what it found, for example &quot;1 curricula, 0 learners found&quot;.</td></tr><tr><td><strong>Training team assigned</strong></td><td>Add at least one person on <strong>Configure → Training Team</strong>.</td></tr><tr><td><strong>Curriculum sources configured</strong></td><td>At least one source on <strong>Configure → Curriculum Sources</strong>. Install pre-fills your Jira projects.</td></tr><tr><td><strong>Certification requirements defined</strong></td><td>Created automatically each time SENSEI creates a program, or add them on <strong>Configure → Certification Requirements</strong>.</td></tr><tr><td><strong>Peer apps connected</strong></td><td>Shows &quot;No peers (standalone mode)&quot; and still counts as complete. Kindo Mentor works fully on its own.</td></tr></tbody></table></div>
+<p>When all seven are green the page shows &quot;Setup Progress: 7 of 7 complete (100%)&quot; and &quot;All checks passed&quot;.</p>
+<h2 id="configure"><span class="num">03</span>Configure</h2>
+<p>Open <strong>Manage apps → Kindo/Mentor → Configure</strong>. Each tab has <strong>Save</strong> and <strong>Reset to Defaults</strong>; changes take effect only after Save.</p>
+<h3 id="training-team">Training Team</h3>
+<p>The people who manage curricula, review outcomes and oversee certifications. Roles: Training Admin, Curriculum Owner, Assessor.</p>
+<p>Only team members can change configuration through KNOT. Add people by <strong>email or account ID</strong>. The page looks the person up in Jira before adding them:</p>
+<ul><li>An unknown email shows &quot;No Jira user found for that email. Check the address and try again.&quot;</li><li>An unknown ID shows &quot;No Jira user has that account ID.&quot;</li></ul>
+<p>Nothing is added in either case. Click <strong>Save</strong> after adding.</p>
+<h3 id="curriculum-sources">Curriculum Sources</h3>
+<p>Where MENTOR draws organisational knowledge from. Install fills this with your Jira projects, each refreshed <strong>Weekly</strong>. To add a source, pick a Source Type (the form defaults to Confluence), then enter the Identifier (space key, project key or URL), a Display Name and a Refresh Frequency. Trim the list to the projects that actually hold training material.</p>
+<h3 id="certification-requirements">Certification Requirements</h3>
+<p>One block per program, each with:</p>
+<ul><li>Pass Threshold (%), default <strong>80</strong>.</li><li>Validity Period, empty by default.</li><li>Assessment Types: Written, Oral, Practical.</li><li>Recertification Triggers: Content Change, Time Expiry, Policy Update.</li></ul>
+<p>Blocks are listed in the order SENSEI created the programs.</p>
+<h3 id="feynman-method">Feynman Method</h3>
+<p>How MENTOR teaches and when learners become eligible for assessment:</p>
+<ul><li><strong>Feynman Cycles Before Assessment Eligible</strong>: default 3.</li><li><strong>Confirmation Probing Depth</strong>: default Standard.</li><li><strong>Session Time Limit</strong>: default 0 (no limit).</li></ul>
+<p>&quot;Gap Attribution&quot; is informational: MENTOR always attributes gaps to the material, not the learner.</p>
+<h3 id="content-change-detection">Content Change Detection</h3>
+<p>How SENSEI watches your sources:</p>
+<ul><li><strong>Sensitivity</strong>: default Medium.</li><li><strong>Auto-Retrain</strong>: flags affected learners when content changes. Off by default.</li><li><strong>SENSEI Alert Routing</strong>: a switch per team member. Off by default.</li><li><strong>Monitored Sources</strong>: mirrors Curriculum Sources.</li></ul>
+<p>To check for changes now, ask SENSEI &quot;Any content changes?&quot;.</p>
+<h3 id="ecosystem">Ecosystem</h3>
+<p>Shows &quot;Training project: MENTOR&quot;, any registered peer apps, and <strong>Cross-App Integration (Tier 2)</strong>, which is off by default. With Tier 2 on, Kindo Mentor &quot;reacts to events from other Kindo apps via the GOV project and publishes training completions and certification expiries.&quot; The tab also holds Compliance and HR project keys and three sharing switches: certification data, training status and curriculum map. See section 7.</p>
+<h2 id="dashboard"><span class="num">04</span>Dashboard</h2>
+<p>Open <strong>Manage apps → Kindo/Mentor</strong>. Panels fill as agents create data; a new install shows mostly empty panels.</p>
+<ul><li><strong>App Health:</strong> each agent shows Active or Idle. An agent shows Idle until it has been used, so Idle on a new install is normal. Also shows Config (Complete or Incomplete) and totals for Assignments and Assessments. Every assessment is counted, including failed ones and reassessments.</li><li><strong>Alerts:</strong><ul><li><strong>Overdue Training</strong> and <strong>Expiring Certifications</strong>.</li><li><strong>Retraining Alerts.</strong></li><li><strong>Mastery Gaps</strong>: learners whose latest assessment fell short, with the objective and the level reached (&quot;Developing&quot;, for example). Certified learners don't appear for that curriculum. Each failed assessment adds its own row.</li></ul></li><li><strong>Active Training:</strong> assignments currently being taught.</li><li><strong>Achievements:</strong><ul><li><strong>Recent Certifications</strong>: learner, certification and date.</li><li><strong>Recent Completions</strong>: certified assignments.</li></ul></li><li><strong>Programs:</strong> each program's status, Enrolled, Completed and Completion Rate. A program is complete for a learner once VERIFIER certifies them.</li></ul>
+<p>Learners are shown by display name.</p>
+<h2 id="agents"><span class="num">05</span>Agents</h2>
+<p>Pick agents in Rovo with the agent switcher at the top of the chat panel. Search &quot;MENTOR (Kindo)&quot;, &quot;VERIFIER (Kindo)&quot; and so on; an @mention in the message does not switch agents.</p>
+<p>Actions that change data show a <strong>Please review</strong> card before they run. Rovo writes the card title, so read the details, not just the title. While an agent works, Rovo shows &quot;Invoking tool: …&quot; with the action's name; those names are used below.</p>
+<h3 id="mentor-kindo"><span class="agent-name">MENTOR</span> (Kindo)</h3>
+<p><strong>Role:</strong> teaches a learner their assigned curriculum, one objective at a time, and checks understanding before moving on.</p>
+<p class="q"><strong>Key actions:</strong></p>
+<ul><li><strong>Start curriculum session</strong>: loads the assignment and begins teaching.</li><li><strong>Update session progress</strong>: records cleared mastery gates and completed modules. Asks for confirmation.</li><li><strong>Request assessment</strong>: marks the assignment ready for VERIFIER. Asks for confirmation.</li><li><strong>Start baseline assessment</strong> and <strong>Assign curriculum to learner</strong>.</li></ul>
+<p><strong>Example:</strong> ask MENTOR to start the session for your assignment on visitor safety. It teaches &quot;Use the visitor sign-in process&quot; and asks a check question. Answer, then ask it to record progress. After you confirm, the assignment moves to <strong>In Progress</strong> with a comment for each cleared gate and completed module:</p>
+<ul><li><code>✅ Mastery gate cleared: Use the visitor sign-in process</code></li><li><code>📘 Module completed: Use the visitor sign-in process. Progress: 2 modules.</code></li></ul>
+<p>MENTOR then offers <strong>Request assessment</strong>, and after confirmation replies &quot;Assignment Status: Marked as ready for VERIFIER assessment.&quot;</p>
+<h3 id="verifier-kindo"><span class="agent-name">VERIFIER</span> (Kindo)</h3>
+<p><strong>Role:</strong> assesses a learner against each objective, records the result, and issues the certification.</p>
+<p class="q"><strong>Key actions:</strong></p>
+<ul><li><strong>Get assessment context</strong>: the learner's record, objectives and sessions.</li><li><strong>Record assessment</strong>: scores each objective and decides the result. Asks for confirmation.</li><li><strong>Record assessment result</strong>: issues the certification, or records a failure. Asks for confirmation.</li><li><strong>Get certification status</strong>: the learner's active, expiring and expired certifications.</li></ul>
+<p><strong>Scores:</strong> one of Not Demonstrated, Developing, Proficient, Mastery per objective. Certification requires <strong>Proficient or above on every objective</strong>.</p>
+<p><strong>Example:</strong> ask &quot;Assess my training on &lt;assignment&gt;&quot; with Proficient and Mastery. After confirmation VERIFIER comments:</p>
+<pre><code>[VERIFIER] Assessment recorded: CERTIFIED — 2/2 objectives at Proficient or above
+Certification expiry: 2027-11-29…
+- Use the visitor sign-in process: Proficient
+- Escort visitors at all times.: Mastery
+…
+Next: record-result issues the certification</code></pre>
+<p>Then ask it to issue the certification. A <strong>&quot;[CERTIFICATION] &lt;program&gt; - &lt;learner&gt;&quot;</strong> issue is created, the assignment gets <code>[VERIFIER] Certification issued: MENTOR-…</code> and moves to <strong>Done</strong>. &quot;Am I certified?&quot; then lists the certification with its expiry date.</p>
+<p class="q"><strong>Tips:</strong></p>
+<ul><li>Certification is two steps. <strong>Record assessment</strong> scores the learner; <strong>Record assessment result</strong> issues the certification. Always run the second step.</li><li>VERIFIER's growth summary is a narrative written for the learner; the scores are the record.</li></ul>
+<h3 id="sensei-kindo"><span class="agent-name">SENSEI</span> (Kindo)</h3>
+<p><strong>Role:</strong> creates training programs and assigns them to learners, and reports on program status.</p>
+<p class="q"><strong>Key actions:</strong></p>
+<ul><li><strong>Create training program</strong>: title, description, learning objectives, source references and recertification period. Asks for confirmation.</li><li><strong>Create training cycle</strong>: assigns a program to learners. Asks for confirmation.</li><li><strong>Get curriculum overview</strong>: per-program completion rate, certified count, assignments and content status.</li><li><strong>Check content changes</strong>: scans sources and reports changes.</li><li><strong>Update program</strong>, <strong>retraining alerts</strong> and <strong>targeted retraining</strong>.</li></ul>
+<p class="q"><strong>Example:</strong></p>
+<ol><li>Ask SENSEI to create &quot;Visitor Safety&quot; with objectives separated by semicolons. A <code>[PROGRAM]</code> issue is created, with a description listing &quot;Learning Objectives: 2, Source References: 1, Recertification Period: 365 days&quot;.</li><li>Ask for a training cycle for one learner by account ID. An &quot;[ASSIGNMENT] Visitor Safety - &lt;learner&gt;&quot; issue is created with status &quot;Not Started&quot;.</li></ol>
+<p><strong>Tip:</strong> SENSEI may offer a cycle for <strong>&quot;all staff&quot;</strong> straight after creating a program. Read the Target Group on the review card and cancel if it isn't who you meant.</p>
+<h3 id="coach-kindo"><span class="agent-name">COACH</span> (Kindo)</h3>
+<p><strong>Role:</strong> answers ad-hoc learning questions outside any assigned curriculum, within your source policy.</p>
+<p class="q"><strong>Key actions:</strong></p>
+<ul><li><strong>Check training policy</strong>, <strong>Get training policy</strong>, <strong>Get learner profile</strong> and <strong>Start ad-hoc session</strong>: run automatically when you ask it something.</li><li><strong>Record ad-hoc outcome</strong>: saves what was covered. Asks for confirmation.</li></ul>
+<p><strong>Example:</strong> ask COACH for a short session on phishing link safety. It explains hovering over a link to check the real address. Confirm <strong>Record ad-hoc outcome</strong>, and it saves the session.</p>
+<p><strong>Tip:</strong> ad-hoc sessions create no Jira issue and don't count toward certification.</p>
+<h3 id="knot-kindo"><span class="agent-name">KNOT</span> (Kindo)</h3>
+<p><strong>Role:</strong> setup guide and configuration helper for Kindo Mentor.</p>
+<p class="q"><strong>Key actions:</strong></p>
+<ul><li><strong>App health check</strong>.</li><li><strong>Get team list</strong>, and reading the current configuration.</li><li><strong>Changing a Configure section</strong>: team members only. Asks for confirmation.</li></ul>
+<p class="q"><strong>Example:</strong></p>
+<ol><li>Ask KNOT to add an HR project key on the Ecosystem section, with everything else unchanged, and confirm the card.</li><li>After a reload, Configure → Ecosystem shows the new key.</li></ol>
+<p class="q"><strong>Tips:</strong></p>
+<ul><li>KNOT replaces a whole section when it saves, so ask it to keep every existing value. Check the card's data before you confirm.</li><li>Rovo also lists &quot;Kindo KNOT&quot; and &quot;Kindo Knot&quot; agents from other Kindo apps. Pick <strong>KNOT (Kindo)</strong> for Kindo Mentor.</li></ul>
+<h2 id="workflows"><span class="num">06</span>Workflows</h2>
+<h3 id="primary-program-to-certification">Primary: program to certification</h3>
+<ol><li><strong>SENSEI → Create training program</strong> creates a <code>[PROGRAM]</code> issue.</li><li><strong>SENSEI → Create training cycle</strong> creates one <code>[ASSIGNMENT]</code> issue per learner, status Not Started.</li><li><strong>MENTOR → Start curriculum session</strong>: teaching begins.</li><li><strong>MENTOR → Update session progress</strong>: gate and module comments; Jira status In Progress.</li><li><strong>MENTOR → Request assessment</strong>: the assignment is ready for VERIFIER.</li><li><strong>VERIFIER → Record assessment</strong> adds a <code>[VERIFIER] Assessment recorded: CERTIFIED …</code> comment.</li><li><strong>VERIFIER → Record assessment result</strong> creates a <code>[CERTIFICATION]</code> issue. The assignment gets <code>[VERIFIER] Certification issued: …</code> and moves to Done.</li></ol>
+<p>App-created issues are Tasks:</p>
+<div class="table-wrap"><table><thead><tr><th>Issue</th><th>Summary prefix</th><th>Labels</th></tr></thead><tbody><tr><td>Program</td><td><code>[PROGRAM]</code></td><td><code>curriculum</code>, <code>kindo-training</code>, <code>program</code></td></tr><tr><td>Assignment</td><td><code>[ASSIGNMENT]</code></td><td><code>assignment</code>, <code>kindo-training</code>, <code>training-assignment</code></td></tr><tr><td>Certification</td><td><code>[CERTIFICATION]</code></td><td><code>assessment-record</code>, <code>certification</code>, <code>kindo-training</code></td></tr></tbody></table></div>
+<h3 id="secondary-not-certified-then-reassess">Secondary: not certified, then reassess</h3>
+<ol><li>VERIFIER records an assessment with one objective at Developing. It comments <code>[VERIFIER] Assessment recorded: NOT CERTIFIED — 1/2 objectives at Proficient or above</code>, ending &quot;Next: retrain on the objectives below Proficient, then reassess&quot;.</li><li><strong>Record assessment result</strong> with &quot;failed&quot; comments <code>[VERIFIER] Result recorded: FAILED — retraining may be required</code>. The assignment moves back to In Progress; no new issue is created.</li><li>The learner appears under <strong>Mastery Gaps</strong> with the objective and &quot;Developing&quot;.</li><li>After retraining with MENTOR, VERIFIER reassesses the same assignment.</li></ol>
+<h3 id="secondary-ad-hoc-learning">Secondary: ad-hoc learning</h3>
+<p>Ask COACH a question, then confirm <strong>Record ad-hoc outcome</strong>. No issue is created.</p>
+<h3 id="when-something-goes-wrong">When something goes wrong</h3>
+<div class="table-wrap"><table><thead><tr><th>What you see</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td><code>LIFECYCLE_VIOLATION</code> &quot;Assignment … is not_started. An assessment can only be recorded once training is in progress — start a curriculum session with MENTOR first.&quot;</td><td>Assessment requested before any teaching.</td><td>Run MENTOR's session first.</td></tr><tr><td><code>INVALID_INPUT</code> &quot;No assessment record found — run record-assessment first&quot;</td><td>Asked VERIFIER to issue a result before assessing.</td><td>Record the assessment, then the result.</td></tr><tr><td><code>CONFLICT</code> &quot;The latest assessment record for this assignment is not_certified, which does not match result &quot;certified&quot;. Run record-assessment again with the corrected scores first.&quot;</td><td>The result disagrees with the recorded scores.</td><td>Reassess with the correct scores.</td></tr></tbody></table></div>
+<h2 id="ecosystem-integration"><span class="num">07</span>Ecosystem Integration</h2>
+<p>Kindo Mentor works fully standalone. When other Kindo apps are installed and a GOV project exists, switch on <strong>Cross-App Integration (Tier 2)</strong> on Configure → Ecosystem.</p>
+<p><strong>Outgoing:</strong> Kindo Mentor publishes training completions and certification expiries to other Kindo apps through the GOV project. Kindo HR records them against the employee, and Kindo Compliance can use completions as training evidence.</p>
+<p><strong>Incoming:</strong> Kindo Mentor reacts to events from other Kindo apps via the GOV project — for example compliance-triggered retraining when a Kindo Compliance finding shows a training gap, and preserving training records when Kindo HR announces a departure.</p>
+<h2 id="troubleshooting"><span class="num">08</span>Troubleshooting</h2>
+<p class="q"><strong>&quot;Only training team members can change Kindo Mentor configuration. Ask a Jira admin to add you on Configure &gt; Training Team.&quot;</strong></p>
+<p>KNOT refused a configuration change because you aren't on the Training Team. Add yourself on Configure → Training Team and save. If you're already listed, remove yourself and add yourself again so your account is matched.</p>
+<p class="q"><strong>&quot;Could not add member: No Jira user found for that email…&quot; or &quot;…No Jira user has that account ID.&quot;</strong></p>
+<p>The Training Team form couldn't match the person in Jira. Check the address or account ID.</p>
+<p class="q"><strong>The agent can't be found, or the wrong KNOT answers.</strong></p>
+<p>Search for the exact name with &quot;(Kindo)&quot; in the agent switcher; typing @MENTOR in a message doesn't switch agents.</p>
+<p class="q"><strong>Agents show Idle on the Dashboard.</strong></p>
+<p>Normal until each agent has been used.</p>
+<p class="q"><strong>The certification doesn't appear on the Dashboard.</strong></p>
+<p>VERIFIER issues it only at <strong>Record assessment result</strong>. Check the assignment issue for <code>[VERIFIER] Certification issued: MENTOR-…</code>, then click <strong>Refresh</strong> on the Dashboard.</p>
+<p class="q"><strong>The same learner appears twice under Mastery Gaps.</strong></p>
+<p>They have two failed assessments. Each is listed until they are certified.</p>
+<p class="q"><strong>Issues get an unexpected priority or assignee.</strong></p>
+<p>App-created issues take the MENTOR project's defaults. Adjust the project's default priority and assignee in Jira.</p>
+<p class="q"><strong>A review card's title doesn't match what you asked.</strong></p>
+<p>Rovo writes the card title. Check the fields on the card before confirming.</p>
+      <div class="help-box">
+        <p><strong>Still stuck?</strong> Email us and include the agent, what you asked and the reply you got.</p>
+        <a class="button button--outline button--small" href="mailto:support@kindo.ai?subject=Kindo%2FMentor%20help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> support@kindo.ai</a>
+      </div>
+      <nav class="guide-nextprev" aria-label="More for Kindo/Mentor">
+        <a href="./"><small>Previous</small>Setup &amp; Videos</a>
+        <a class="next" href="security-policy.html"><small>Next</small>Security Policy</a>
+      </nav>
+    </article>
+  </div>
+</main>
+<!-- chrome:footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div>
+        <div class="site-footer__logo"><span class="logo-mark">K</span>Kindo Apps Help Center</div>
+        <p>Setup guides, user guides and security documentation for Kindo's apps for Jira and Rovo on the Atlassian Marketplace.</p>
+      </div>
+      <div><h4>Apps</h4><ul><li><a href="../change-setup/">Kindo/Change</a></li><li><a href="../waldo-setup/">Kindo/Governance</a></li><li><a href="../mentor-setup/">Kindo/Mentor</a></li><li><a href="../hr-setup/">Kindo/HR</a></li><li><a href="../compliance-setup/">Kindo/Compliance</a></li><li><a href="../legal-setup/">Kindo/Legal</a></li></ul></div>
+      <div><h4>Trust</h4><ul>
+        <li><a href="../security/index.html">Security &amp; trust</a></li>
+        <li><a href="../security/vulnerability-disclosure-policy.html">Report a vulnerability</a></li>
+        <li><a href="../security/incident-response-plan.html">Incident response</a></li>
+        <li><a href="https://www.kindo.ai/legal/privacy-policy" rel="noopener">Privacy policy</a></li>
+      </ul></div>
+      <div><h4>Support</h4><ul>
+        <li><a href="mailto:support@kindo.ai">support@kindo.ai</a></li>
+        <li><a href="mailto:security@kindo.ai">security@kindo.ai</a></li>
+        <li><a href="https://www.kindo.ai" rel="noopener">kindo.ai</a></li>
+      </ul></div>
+    </div>
+    <div class="site-footer__bottom">
+      <span>&copy; 2026 Kindo. All rights reserved.</span>
+      <span>Atlassian, Jira and Rovo are trademarks of Atlassian.</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<!-- /chrome:footer -->
+</body>
+</html>
