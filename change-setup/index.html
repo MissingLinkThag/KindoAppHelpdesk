@@ -140,7 +140,7 @@
                 <h3>Accessing the Agents</h3>
                 <ol>
                     <li>Click <strong>"Ask Rovo"</strong> in the top navigation bar of any Jira page</li>
-                    <li>Select any Kindo agent from the list: <strong>KNOT</strong>, <strong>MARSHAL</strong>, <strong>BLAST</strong>, <strong>QUORUM</strong>, or <strong>REWIND</strong></li>
+                    <li>Select any Kindo agent from the list: <strong>MARSHAL</strong>, <strong>BLAST</strong>, <strong>QUORUM</strong>, <strong>REWIND</strong> or <strong>KNOT</strong>. Each one ends in “(Kindo Change)”.</li>
                     <li>Describe what you want to do — the agent handles the rest</li>
                 </ol>
                 <h3>Where to Find App Data</h3>
@@ -160,8 +160,8 @@
             <div class="step-section__body">
                 <p><strong>MARSHAL</strong> is your change lifecycle agent:</p>
                 <ol>
-                    <li>Click <strong>"Ask Rovo"</strong> in the top navigation bar, then select <strong>MARSHAL (Kindo)</strong></li>
-                    <li>Example: <em>"Create a new change request: Upgrade the staging web server from Ubuntu 20.04 to 22.04. Standard change, medium risk."</em></li>
+                    <li>Click <strong>"Ask Rovo"</strong> in the top navigation bar, then select <strong>MARSHAL (Kindo Change)</strong></li>
+                    <li>Example: <em>"Create a new change request: Upgrade the staging web server from Ubuntu 20.04 to 22.04. Standard change, medium risk. Rollback plan: restore the VM snapshot taken before the upgrade, then confirm the site passes its health check."</em></li>
                 </ol>
                 <h3>ITIL Requirements Enforced</h3>
                 <p>MARSHAL requires a <strong>rollback plan</strong> before the change can advance past Draft.</p>
@@ -185,7 +185,7 @@
             <div class="step-section__body">
                 <p><strong>BLAST</strong> performs AI-powered impact assessments:</p>
                 <ol>
-                    <li>Select <strong>BLAST (Kindo)</strong> in Rovo Chat</li>
+                    <li>Select <strong>BLAST (Kindo Change)</strong> in Rovo Chat</li>
                     <li>Example: <em>"Run an impact assessment on KCM-3."</em></li>
                 </ol>
                 <h3>Assessment Output</h3>
@@ -211,7 +211,7 @@
             <div class="step-section__body">
                 <p><strong>QUORUM</strong> manages the approval workflow:</p>
                 <ol>
-                    <li>Select <strong>QUORUM (Kindo)</strong> → <em>"Route KCM-3 for approval."</em></li>
+                    <li>Select <strong>QUORUM (Kindo Change)</strong> → <em>"Route KCM-3 for approval."</em></li>
                 </ol>
                 <h3>Approval Rules</h3>
                 <table class="data-table"><thead><tr><th>Change Type + Risk</th><th>Approval Requirement</th></tr></thead>
@@ -236,7 +236,7 @@
             <div class="step-section__body">
                 <p><strong>REWIND</strong> closes the change lifecycle with a post-implementation review:</p>
                 <ol>
-                    <li>Select <strong>REWIND (Kindo)</strong></li>
+                    <li>Select <strong>REWIND (Kindo Change)</strong></li>
                     <li>Example: <em>"Record a post-implementation review for KCM-3. The upgrade completed successfully with no downtime."</em></li>
                 </ol>
                 <h3>PIR Output</h3>
