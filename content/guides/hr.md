@@ -115,11 +115,11 @@ Counts come from Jira search, which can take a few minutes to catch up after a c
 
 ## 5. Agents
 
-Open **Ask Rovo**, click the agent name at the top of the chat panel, and type the agent's name in **Search agents**. If several Kindo apps are installed you'll see more than one KNOT. HR's is **Kindo Knot** ("Your HR domain expert…").
+Open **Ask Rovo**, click the agent name at the top of the chat panel, and type the agent's name in **Search agents**. If several Kindo apps are installed you'll see more than one KNOT. HR's is **KNOT (Kindo HR)**.
 
 Actions that change Jira show a **Please review** card. Read it, then click **Confirm selected**. The action names below are the names Rovo shows on these cards.
 
-### HARPER — Kindo Harper
+### HARPER (Kindo HR)
 
 **Role:** "Employee records manager - creates, updates, and queries employee profiles stored as Jira issues in the KHR project."
 
@@ -138,7 +138,7 @@ Actions that change Jira show a **Please review** card. Read it, then click **Co
 **Tips**
 - Case types are complaint, investigation, corrective, grievance, workplace conduct and retaliation. Rovo picks the closest one from your words: "policy violation" becomes "workplace conduct". Multi-word types get hyphens in the label, for example `type-workplace-conduct`.
 
-### ONYX — Kindo Onyx
+### ONYX (Kindo HR)
 
 **Role:** "Lifecycle workflow agent - manages onboarding, offboarding, transitions, and leave by creating structured plans in the KHR project."
 
@@ -157,7 +157,7 @@ Actions that change Jira show a **Please review** card. Read it, then click **Co
 **Tips**
 - Compliance tasks depend on the location you give. A New York plan, for example, includes "NY Wage Theft Prevention Act notice".
 
-### PULSE — Kindo Pulse
+### PULSE (Kindo HR)
 
 **Role:** "Workforce analytics - aggregate capacity insights, workload distribution, and team health indicators. Team-level data only."
 
@@ -169,7 +169,7 @@ Actions that change Jira show a **Please review** card. Read it, then click **Co
 - PULSE reports totals only, never individual issues.
 - An employee counts as departed once their offboarding plan exists, even if the last day is still ahead.
 
-### KNOT — Kindo Knot
+### KNOT (Kindo HR)
 
 **Role:** "Your HR domain expert. Advises on people management, employee lifecycle decisions, HR compliance, and workforce planning." KNOT is also the setup guide and the link to other Kindo apps.
 
@@ -224,7 +224,7 @@ Without a GOV project, HR installs and runs on its own and creates nothing in GO
 | HARPER or ONYX: "Blocked (LIFECYCLE_VIOLATION)" with policies pending | Policy gate closed | Move every `[POLICY]` issue in KHR to Done. |
 | Dashboard: "No required policies found." right after install, or counts that change between refreshes | Jira search hasn't caught up | Wait a few minutes and Refresh. Check the issues in KHR before reinstalling. |
 | Searches say project KHR doesn't exist right after install | Same indexing delay for new projects | Wait and retry. |
-| You chatted with the wrong KNOT | Several Kindo apps each have a KNOT | Pick **Kindo Knot** ("Your HR domain expert…"). |
+| You chatted with the wrong KNOT | Several Kindo apps each have a KNOT | Pick **KNOT (Kindo HR)**. |
 | KNOT refuses to accept or reopen a policy | By design | The HR Director changes policy status in Jira. |
 | A colleague can't use the HR agents | Not listed in Configure → HR Team | Add them there. |
 | An agent doesn't answer or the review card doesn't respond | Several cards stacked in one chat | Use the newest card, or start a new chat. |

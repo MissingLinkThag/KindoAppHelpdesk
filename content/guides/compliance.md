@@ -6,11 +6,11 @@ Kindo Compliance runs compliance work inside Jira Cloud: frameworks and their co
 
 | Agent | What it does |
 |---|---|
-| **Kindo CANON** | Framework management: compliance frameworks, control libraries and gap analysis. |
-| **Kindo VIGIL** | Evidence and monitoring: evidence collection, evidence status and control testing. |
-| **Kindo RELIC** | Audit management: audits, findings, corrective actions and their verification. |
-| **Kindo GAUGE** | Reporting and risk: the compliance dashboard and risk scores. It measures and reports only and never certifies compliance. |
-| **Kindo KNOT** | Your guide to setting up and running Kindo Compliance, including health checks. |
+| **CANON (Kindo Compliance)** | Framework management: compliance frameworks, control libraries and gap analysis. |
+| **VIGIL (Kindo Compliance)** | Evidence and monitoring: evidence collection, evidence status and control testing. |
+| **RELIC (Kindo Compliance)** | Audit management: audits, findings, corrective actions and their verification. |
+| **GAUGE (Kindo Compliance)** | Reporting and risk: the compliance dashboard and risk scores. It measures and reports only and never certifies compliance. |
+| **KNOT (Kindo Compliance)** | Your guide to setting up and running Kindo Compliance, including health checks. |
 
 Everyone with a Kindo Compliance license can use the app and all five agents. The team list in Configure is a directory, not an access list.
 
@@ -129,7 +129,7 @@ Open **Jira settings → Apps → Kindo/Compliance**. Use **Refresh** to reload 
 
 ## 5. Agents
 
-To talk to an agent, open **Ask Rovo** in Jira, open the agent menu at the top of the chat panel and search for "Kindo CANON", "Kindo RELIC" and so on. Typing an @mention in the message box does not switch agents.
+To talk to an agent, open **Ask Rovo** in Jira, open the agent menu at the top of the chat panel and search for the agent's name, for example "CANON (Kindo Compliance)". If you have several Kindo apps, each has its own KNOT; pick **KNOT (Kindo Compliance)**. Typing an @mention in the message box does not switch agents.
 
 Actions that change data show a **Please review** card first. The card's title is the action's name. Check the values on the card and click **Confirm** once. If the same card appears again, see Troubleshooting.
 

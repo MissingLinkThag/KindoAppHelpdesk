@@ -83,7 +83,7 @@ A new install shows zeros until the agents create records.
 
 ## 5. Agents
 
-Open **Ask Rovo**, then use the agent switcher at the top of the chat panel and search for the agent ("ATTICUS (Kindo)"). Typing @ATTICUS in the message box does not switch agents.
+Open **Ask Rovo**, then use the agent switcher at the top of the chat panel and search for the agent ("ATTICUS (Kindo Legal)"). Typing @ATTICUS in the message box does not switch agents.
 
 Actions that create or change something show a **"Please review"** card first; the action runs only when you click **Confirm selected**. The card titles below are the action names as Rovo shows them. Read-only actions run without a card and are described by what they do. The agent profile pages list conversation starters.
 
@@ -200,7 +200,7 @@ Rovo sometimes shows the same card twice for one request. Confirm one card only,
 Write actions and all LEDGER actions are limited to people on Configure → Legal Team. Add the person to the team.
 
 **The agent can't be found, or an @mention doesn't work.**
-Use the agent switcher at the top of the Rovo chat panel and search "ATTICUS (Kindo)" (or the other agent names). The Dashboard's Agents panel shows when each was last used.
+Use the agent switcher at the top of the Rovo chat panel and search "ATTICUS (Kindo Legal)" (or the other agent names). The Dashboard's Agents panel shows when each was last used.
 
 **The Dashboard shows zeros.**
 It only shows records the agents created. Create a matter through ATTICUS and click **Refresh**.

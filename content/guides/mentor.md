@@ -99,11 +99,11 @@ Learners are shown by display name.
 
 ## 5. Agents
 
-Pick agents in Rovo with the agent switcher at the top of the chat panel. Search "MENTOR (Kindo)", "VERIFIER (Kindo)" and so on; an @mention in the message does not switch agents.
+Pick agents in Rovo with the agent switcher at the top of the chat panel. Search "MENTOR (Kindo Mentor)", "VERIFIER (Kindo Mentor)" and so on; an @mention in the message does not switch agents.
 
 Actions that change data show a **Please review** card before they run. Rovo writes the card title, so read the details, not just the title. While an agent works, Rovo shows "Invoking tool: …" with the action's name; those names are used below.
 
-### MENTOR (Kindo)
+### MENTOR (Kindo Mentor)
 
 **Role:** teaches a learner their assigned curriculum, one objective at a time, and checks understanding before moving on.
 
@@ -119,7 +119,7 @@ Actions that change data show a **Please review** card before they run. Rovo wri
 
 MENTOR then offers **Request assessment**, and after confirmation replies "Assignment Status: Marked as ready for VERIFIER assessment."
 
-### VERIFIER (Kindo)
+### VERIFIER (Kindo Mentor)
 
 **Role:** assesses a learner against each objective, records the result, and issues the certification.
 
@@ -148,7 +148,7 @@ Then ask it to issue the certification. A **"[CERTIFICATION] <program> - <learne
 - Certification is two steps. **Record assessment** scores the learner; **Record assessment result** issues the certification. Always run the second step.
 - VERIFIER's growth summary is a narrative written for the learner; the scores are the record.
 
-### SENSEI (Kindo)
+### SENSEI (Kindo Mentor)
 
 **Role:** creates training programs and assigns them to learners, and reports on program status.
 
@@ -165,7 +165,7 @@ Then ask it to issue the certification. A **"[CERTIFICATION] <program> - <learne
 
 **Tip:** SENSEI may offer a cycle for **"all staff"** straight after creating a program. Read the Target Group on the review card and cancel if it isn't who you meant.
 
-### COACH (Kindo)
+### COACH (Kindo Mentor)
 
 **Role:** answers ad-hoc learning questions outside any assigned curriculum, within your source policy.
 
@@ -177,7 +177,7 @@ Then ask it to issue the certification. A **"[CERTIFICATION] <program> - <learne
 
 **Tip:** ad-hoc sessions create no Jira issue and don't count toward certification.
 
-### KNOT (Kindo)
+### KNOT (Kindo Mentor)
 
 **Role:** setup guide and configuration helper for Kindo Mentor.
 
@@ -192,7 +192,7 @@ Then ask it to issue the certification. A **"[CERTIFICATION] <program> - <learne
 
 **Tips:**
 - KNOT replaces a whole section when it saves, so ask it to keep every existing value. Check the card's data before you confirm.
-- Rovo also lists "Kindo KNOT" and "Kindo Knot" agents from other Kindo apps. Pick **KNOT (Kindo)** for Kindo Mentor.
+- Other Kindo apps have their own KNOT. Pick **KNOT (Kindo Mentor)** for Kindo Mentor.
 
 ## 6. Workflows
 
@@ -250,7 +250,7 @@ KNOT refused a configuration change because you aren't on the Training Team. Add
 The Training Team form couldn't match the person in Jira. Check the address or account ID.
 
 **The agent can't be found, or the wrong KNOT answers.**
-Search for the exact name with "(Kindo)" in the agent switcher; typing @MENTOR in a message doesn't switch agents.
+Search for the exact name, ending in "(Kindo Mentor)", in the agent switcher; typing @MENTOR in a message doesn't switch agents.
 
 **Agents show Idle on the Dashboard.**
 Normal until each agent has been used.

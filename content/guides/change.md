@@ -12,7 +12,7 @@ Kindo Change runs IT change management inside Jira. Five Rovo agents take a chan
 - Labels on each change: `change-type-<type>` and `risk-<level>` (for example `change-type-standard`, `risk-medium`).
 - Jira priority set from the change's risk level (Medium risk → priority Medium).
 - Three admin pages under **Jira settings → Apps**: **Get Started**, **Configure** and the **Dashboard**.
-- The five agents above in Rovo (KNOT is listed as "Kindo KNOT").
+- The five agents above in Rovo, listed as **MARSHAL (Kindo Change)**, **BLAST (Kindo Change)**, **QUORUM (Kindo Change)**, **REWIND (Kindo Change)** and **KNOT (Kindo Change)**.
 
 **The change lifecycle**
 
@@ -138,7 +138,7 @@ Agent Status shows when each agent last ran an action ("2 min ago", "Just now").
 
 ## 5. Agents
 
-Open **Ask Rovo**, then pick the agent with the switcher at the top of the chat panel. Search for "Kindo MARSHAL", "Kindo BLAST" and so on. Typing an @mention in the message does not switch agents. If you have several Kindo apps, there will be several KNOT agents; the Kindo Change one introduces itself as "Your guide to Kindo Change".
+Open **Ask Rovo**, then pick the agent with the switcher at the top of the chat panel. Search for the agent's name, for example "MARSHAL (Kindo Change)". Typing an @mention in the message does not switch agents. If you have several Kindo apps, each has its own KNOT; pick **KNOT (Kindo Change)**.
 
 Actions that change something show a **Please review** card first. Read the card and click **Confirm selected** or **Cancel**. Cancel creates nothing. Read-only actions run straight away.
 

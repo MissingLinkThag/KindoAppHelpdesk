@@ -4,7 +4,7 @@
 
 Kindo Governance keeps a register of the projects, apps and AI components on your Jira site, scores how far each one can be trusted, and records policies and access rules about them. The work is done by five Rovo agents, and every decision they make is written to a Jira project called **GOV**, so the GOV project is your audit trail.
 
-In Jira the app appears under several names: **Kindo/Waldo** in the admin sidebar, **Configure Kindo Governance** on its settings page, and **Kindo/Governance** on the Atlassian Marketplace. In Rovo the agents appear as **Waldo (Kindo)**, **CENSUS (Kindo)**, **EMBER (Kindo)**, **DECREE (Kindo)** and **VISTA (Kindo)**.
+In Jira the app appears under several names: **Kindo/Waldo** in the admin sidebar, **Configure Kindo Governance** on its settings page, and **Kindo/Governance** on the Atlassian Marketplace. In Rovo the agents appear as **WALDO (Kindo Governance)**, **CENSUS (Kindo Governance)**, **EMBER (Kindo Governance)**, **DECREE (Kindo Governance)** and **VISTA (Kindo Governance)**.
 
 | Agent | Job |
 |---|---|
