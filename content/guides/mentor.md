@@ -235,13 +235,40 @@ Ask COACH a question, then confirm **Record ad-hoc outcome**. No issue is create
 
 ## 7. Ecosystem Integration
 
+Cross-app integration needs **Kindo Governance**, which creates and owns the GOV project. Without it, Kindo Mentor works fully on its own, and KNOT says: "Install Kindo/Governance to enable cross-app integration."
+
 Kindo Mentor works fully standalone. When other Kindo apps are installed and a GOV project exists, switch on **Cross-App Integration (Tier 2)** on Configure → Ecosystem.
 
 **Outgoing:** Kindo Mentor publishes training completions and certification expiries to other Kindo apps through the GOV project. Kindo HR records them against the employee, and Kindo Compliance can use completions as training evidence.
 
 **Incoming:** Kindo Mentor reacts to events from other Kindo apps via the GOV project — for example compliance-triggered retraining when a Kindo Compliance finding shows a training gap, and preserving training records when Kindo HR announces a departure.
 
-## 8. Troubleshooting
+## 8. Security & Permissions
+
+Kindo Mentor keeps its records as issues in the **MENTOR** Jira project, and posts cross-app events to **GOV** when Kindo Governance is installed. Jira's permission scheme decides who can open those issues. Jira doesn't let an app change a project's permission scheme, so a Jira admin sets it once after install.
+
+**Who should see the data.** Only the people who run training, plus Jira admins. A new project uses your site's default permission scheme, which usually lets everyone with Jira access browse it.
+
+**What Kindo Mentor does for you**
+
+- Keeps a project role called **Kindo Team** on MENTOR in step with your team on **Configure → Training Team**, when you save the team (on Configure or through KNOT) and once a day: people you add are added to the role, and people you remove are removed. Kindo creates the role the first time it's needed.
+- Adds the same people to the Kindo Team role on GOV. It never removes anyone there, because every Kindo app adds its own team to GOV. Remove people from GOV yourself in **Project settings → People** for GOV.
+- Checks MENTOR's permission scheme each time you open **Get Started** and shows a **Data access** message. Green: "MENTOR is restricted: only the Kindo Team role, Administrators and app accounts can browse it." A warning names who else can browse it and the scheme in use.
+- Writes to GOV, and reads events from it, only when Kindo Governance set it up. A GOV project that someone else created is left alone.
+
+**Set a restricted scheme (Jira admin, once per project)**
+
+1. Go to **Jira settings → Issues → Permission schemes** and copy the default scheme. Give it a clear name, for example "Kindo restricted".
+2. On **Browse Projects**, remove broad grants such as Application access, Any logged in user and groups. Grant **Project Role: Kindo Team**, **Project Role: Administrators** and **Project Role: atlassian-addons-project-access**.
+3. Give the other permissions you use (create, edit, comment, transition) to the same holders.
+4. Open **Project settings → Permissions** for MENTOR, choose **Actions → Use a different scheme**, and pick the restricted scheme. If you use Kindo Governance, do the same for GOV.
+5. Open **Get Started** and click **Refresh Checks**. The Data access message turns green.
+
+Keep **atlassian-addons-project-access** in the scheme. Jira gives app accounts, including Kindo's, their project access through that role.
+
+---
+
+## 9. Troubleshooting
 
 **"Only training team members can change Kindo Mentor configuration. Ask a Jira admin to add you on Configure > Training Team."**
 KNOT refused a configuration change because you aren't on the Training Team. Add yourself on Configure → Training Team and save. If you're already listed, remove yourself and add yourself again so your account is matched.

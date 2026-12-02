@@ -185,13 +185,40 @@ After steps 2–5, the matter carries one comment from each agent — ATTICUS, S
 
 ## 7. Ecosystem Integration
 
+Cross-app integration needs **Kindo Governance**, which creates and owns the GOV project. Without it, Kindo Legal works fully on its own, and BENCH says: "Install Kindo/Governance to enable cross-app integration."
+
 When Kindo Governance is installed, a `GOV` project exists and Kindo Legal registers itself there on install. Other Kindo apps register in the same project, and BENCH lists them.
 
 **What Kindo Legal sends.** Issuing a litigation hold posts a GOV issue titled `[EVENT] litigation_hold_issued — from kindo-legal`, labelled `ecosystem-event`, `event-litigation_hold_issued` and `source-kindo-legal`. It carries the hold and matter keys, scope, date range and the custodian count. Kindo Legal also sends `contract_executed` and `regulatory_filing_submitted` when a contract or filing issue reaches a signed or filed status.
 
 **What it listens for.** `employee_departure` from Kindo HR (flagging matters and holds involving the person), `finding_opened` and `finding_closed` from Kindo Compliance (an advisory matter when the finding has legal implications), and `change_implemented` / `change_rejected` from Kindo Change (logged). BENCH's event log shows the events received.
 
-## 8. Troubleshooting
+## 8. Security & Permissions
+
+Kindo Legal keeps its records as issues in the **KLG** Jira project, and posts cross-app events to **GOV** when Kindo Governance is installed. Jira's permission scheme decides who can open those issues. Jira doesn't let an app change a project's permission scheme, so a Jira admin sets it once after install.
+
+**Who should see the data.** Only the people who run legal, plus Jira admins. A new project uses your site's default permission scheme, which usually lets everyone with Jira access browse it.
+
+**What Kindo Legal does for you**
+
+- Keeps a project role called **Kindo Team** on KLG in step with your team on **Configure → Legal Team**, when you save the team and once a day: people you add are added to the role, and people you remove are removed. Kindo creates the role the first time it's needed.
+- Adds the same people to the Kindo Team role on GOV. It never removes anyone there, because every Kindo app adds its own team to GOV. Remove people from GOV yourself in **Project settings → People** for GOV.
+- Checks KLG's permission scheme each time you open **Get Started** and shows a **Data access** message. Green: "KLG is restricted: only the Kindo Team role, Administrators and app accounts can browse it." A warning names who else can browse it and the scheme in use.
+- Writes to GOV, and reads events from it, only when Kindo Governance set it up. A GOV project that someone else created is left alone.
+
+**Set a restricted scheme (Jira admin, once per project)**
+
+1. Go to **Jira settings → Issues → Permission schemes** and copy the default scheme. Give it a clear name, for example "Kindo restricted".
+2. On **Browse Projects**, remove broad grants such as Application access, Any logged in user and groups. Grant **Project Role: Kindo Team**, **Project Role: Administrators** and **Project Role: atlassian-addons-project-access**.
+3. Give the other permissions you use (create, edit, comment, transition) to the same holders.
+4. Open **Project settings → Permissions** for KLG, choose **Actions → Use a different scheme**, and pick the restricted scheme. If you use Kindo Governance, do the same for GOV.
+5. Open **Get Started** and click **Refresh Checks**. The Data access message turns green.
+
+Keep **atlassian-addons-project-access** in the scheme. Jira gives app accounts, including Kindo's, their project access through that role.
+
+---
+
+## 9. Troubleshooting
 
 **A "Please review" card appears twice.**
 Rovo sometimes shows the same card twice for one request. Confirm one card only, the newest; only one record is created.

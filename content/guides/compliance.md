@@ -263,6 +263,8 @@ In those cases the Jira column and the app status no longer match, so move the i
 
 ## 7. Ecosystem Integration
 
+Cross-app integration needs **Kindo Governance**, which creates and owns the GOV project. Without it, Kindo Compliance works fully on its own, and KNOT says: "Install Kindo/Governance to enable cross-app integration."
+
 When a **GOV** project exists (it is created by Kindo Governance), Kindo Compliance registers itself there and shares events as GOV issues labelled `ecosystem-event`. Configure → Advanced → **Connected Apps** shows the peer apps it has found. Without GOV, the app works on its own.
 
 **Events sent**
@@ -282,7 +284,34 @@ RELIC's reply includes the GOV event key separately from the record's own KCC ke
 - `risk_tier_changed` (Kindo Governance)
 - `training_completed` (Kindo Mentor)
 
-## 8. Troubleshooting
+## 8. Security & Permissions
+
+Kindo Compliance keeps its records as issues in the **KCC** Jira project, and posts cross-app events to **GOV** when Kindo Governance is installed. Jira's permission scheme decides who can open those issues. Jira doesn't let an app change a project's permission scheme, so a Jira admin sets it once after install.
+
+**Who should see the data.** Only the people who run compliance, plus Jira admins. A new project uses your site's default permission scheme, which usually lets everyone with Jira access browse it.
+
+**What Kindo Compliance does for you**
+
+- Keeps a project role called **Kindo Team** on KCC in step with your team on **Configure → Your Team**, when you save the team and once a day: people you add are added to the role, and people you remove are removed. Kindo creates the role the first time it's needed.
+- Adds the same people to the Kindo Team role on GOV. It never removes anyone there, because every Kindo app adds its own team to GOV. Remove people from GOV yourself in **Project settings → People** for GOV.
+- Checks KCC's permission scheme each time you open **Get Started** and shows a **Data access** message. Green: "KCC is restricted: only the Kindo Team role, Administrators and app accounts can browse it." A warning names who else can browse it and the scheme in use.
+- Writes to GOV, and reads events from it, only when Kindo Governance set it up. A GOV project that someone else created is left alone.
+
+**Set a restricted scheme (Jira admin, once per project)**
+
+1. Go to **Jira settings → Issues → Permission schemes** and copy the default scheme. Give it a clear name, for example "Kindo restricted".
+2. On **Browse Projects**, remove broad grants such as Application access, Any logged in user and groups. Grant **Project Role: Kindo Team**, **Project Role: Administrators** and **Project Role: atlassian-addons-project-access**.
+3. Give the other permissions you use (create, edit, comment, transition) to the same holders.
+4. Open **Project settings → Permissions** for KCC, choose **Actions → Use a different scheme**, and pick the restricted scheme. If you use Kindo Governance, do the same for GOV.
+5. Open **Get Started** and click **Refresh Checks**. The Data access message turns green.
+
+Keep **atlassian-addons-project-access** in the scheme. Jira gives app accounts, including Kindo's, their project access through that role.
+
+Anyone with a Kindo Compliance license can still use the agents in Rovo chat. A restricted scheme limits who can open the KCC issues directly in Jira.
+
+---
+
+## 9. Troubleshooting
 
 **The agent asks you to confirm the same "Please review" card again.**
 - Cause: the action returned an error, and Rovo asks again instead of showing it.

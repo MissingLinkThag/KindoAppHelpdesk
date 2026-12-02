@@ -228,7 +228,31 @@ Events are processed as they arrive; events posted before Governance was install
 
 All agents and admin pages work without other Kindo apps installed.
 
-## 8. Troubleshooting
+## 8. Security & Permissions
+
+Kindo Governance writes its records, and the events other Kindo apps exchange, to the **GOV** Jira project. Jira's permission scheme decides who can open those issues. Jira doesn't let an app change a project's permission scheme, so a Jira admin sets it once after install.
+
+**Who should see the data.** Only the people who run governance, plus Jira admins. A new project uses your site's default permission scheme, which usually lets everyone with Jira access browse it.
+
+**What Kindo Governance does for you**
+
+- Keeps a project role called **Kindo Team** on GOV up to date with your team on **Configure → Team**: people you add are added to the role when you save the team. It never removes anyone from the role, because every Kindo app adds its own team to GOV. Remove people from the role yourself in **Project settings → People** for GOV.
+- Checks GOV's permission scheme each time you open **Get Started** and shows a **Data access** message. Green: "GOV is restricted: only the Kindo Team role, Administrators and app accounts can browse it." A warning names who else can browse it and the scheme in use.
+- Marks the GOV project it creates as Kindo's. If a project called GOV already exists on your site and wasn't set up by Kindo Governance, the app never writes to it, and Get Started shows a **GOV project conflict** message. Change that project's key in its project settings, then refresh Get Started.
+
+**Set a restricted scheme (Jira admin, once per project)**
+
+1. Go to **Jira settings → Issues → Permission schemes** and copy the default scheme. Give it a clear name, for example "Kindo restricted".
+2. On **Browse Projects**, remove broad grants such as Application access, Any logged in user and groups. Grant **Project Role: Kindo Team**, **Project Role: Administrators** and **Project Role: atlassian-addons-project-access**.
+3. Give the other permissions you use (create, edit, comment, transition) to the same holders.
+4. Open **Project settings → Permissions** for GOV, choose **Actions → Use a different scheme**, and pick the restricted scheme.
+5. Open **Get Started** and click **Refresh Checks**. The Data access message turns green.
+
+Keep **atlassian-addons-project-access** in the scheme. Jira gives app accounts, including Kindo's, their project access through that role.
+
+---
+
+## 9. Troubleshooting
 
 | What you see | Cause | What to do |
 |---|---|---|
