@@ -99,7 +99,7 @@ window.SELLER_DATA = {
       talk: [
         'Employees learn by explaining the topic back to MENTOR (the Feynman method), not by clicking through slides.',
         'VERIFIER assesses and certifies, and every certification is a searchable Jira record ready for an audit.',
-        'With Compliance installed, a completed course is recorded as evidence on the controls it\'s mapped to.',
+        'With Compliance and Governance installed, a completed course is recorded as evidence on the controls it\'s mapped to.',
       ],
       discovery: [
         'How do you prove today that people finished their required training?',
@@ -164,7 +164,7 @@ window.SELLER_DATA = {
       ],
       talk: [
         'Requests to legal move out of email and into a tracked queue the business already knows how to use.',
-        'With Change installed, a litigation hold freezes changes to the systems it covers until Legal releases it.',
+        'With Change and Governance installed, a litigation hold freezes changes to the systems it covers until Legal releases it.',
         'The agents track and flag but never make legal decisions, which keeps counsel in control.',
       ],
       discovery: [
@@ -244,6 +244,11 @@ window.SELLER_DATA = {
       q: 'AI governance sounds scary.',
       a: 'The agents do the work and people make every decision. Agents ask for confirmation before they change anything, every action is a comment on a Jira issue, and the apps run on Atlassian Forge with data kept in the customer\'s Atlassian site.',
       say: '"The agents do the paperwork, your people make the calls, and Jira keeps the receipts."',
+    },
+    {
+      q: 'Who can see the data?',
+      a: 'The data stays in the customer\'s own Atlassian site: the apps run on Atlassian Forge, and every record is an issue in that app\'s Jira project. Jira permissions decide who can open those issues. Each app keeps a Kindo Team project role in step with the team the customer lists on its Configure page, and its Get Started page warns the admin if the project is open to everyone. A Jira admin sets a restricted permission scheme once after install; the user guides walk through it. Apps share events only through the GOV project that Kindo Governance creates, and those events identify people by Atlassian account ID, never by name.',
+      say: '"It stays in your Jira, behind your Jira permissions. Kindo tells your admin if a project is too open, and the guide shows the five-minute fix."',
     },
     {
       q: 'They\'re a small team.',

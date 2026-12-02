@@ -211,19 +211,20 @@
   };
   function svg() {
     var sel = APPS.filter(function (a) { return selected[a.id]; });
+    var hasGov = !!selected.governance;
     var out = '<title id="sx-eco-title">Selected Kindo apps and the shared GOV project</title>' +
       '<ellipse class="ring" cx="280" cy="205" rx="200" ry="150"/>';
     APPS.forEach(function (a, i) {
       var p = POS[a.id];
       var on = !!selected[a.id];
       out += '<line class="spoke' + (on ? '' : ' is-off') + '" x1="280" y1="205" x2="' + p[0] + '" y2="' + p[1] + '"/>';
-      if (on && sel.length > 1) {
+      if (on && hasGov && sel.length > 1) {
         out += '<circle class="pulse" r="3.5"><animateMotion dur="' + (3 + (i % 3)) + 's" repeatCount="indefinite" path="M' + p[0] + ',' + p[1] + ' L280,205"/></circle>' +
           '<circle class="pulse" r="3.5"><animateMotion dur="' + (4.5 + (i % 3)) + 's" repeatCount="indefinite" path="M280,205 L' + p[0] + ',' + p[1] + '"/></circle>';
       }
     });
-    out += '<circle class="hub" cx="280" cy="205" r="50"/><text class="hub-text" x="280" y="207" text-anchor="middle">GOV</text>' +
-      '<text class="hub-sub" x="280" y="223" text-anchor="middle">shared project</text>';
+    out += '<g class="hub-g' + (hasGov ? '' : ' is-off') + '"><circle class="hub" cx="280" cy="205" r="50"/><text class="hub-text" x="280" y="207" text-anchor="middle">GOV</text>' +
+      '<text class="hub-sub" x="280" y="223" text-anchor="middle">' + (hasGov ? 'shared project' : 'needs Governance') + '</text></g>';
     APPS.forEach(function (a) {
       var p = POS[a.id];
       out += '<g class="node' + (selected[a.id] ? ' is-on' : ' is-off') + '"><rect x="' + (p[0] - 66) + '" y="' + (p[1] - 24) + '" width="132" height="48" rx="10"/>' +
@@ -243,8 +244,12 @@
     store('kindo-sellers-eco', ids.join(','));
     $('#sx-eco-svg').innerHTML = svg();
 
-    var live = D.flows.filter(function (f) { return selected[f.from] && selected[f.to]; });
-    var unlock = D.flows.filter(function (f) { return !!selected[f.from] !== !!selected[f.to]; });
+    // The apps talk through the GOV project, and only Kindo/Governance creates it.
+    // Without Governance, no connection works, even between two apps the customer has.
+    var hasGov = !!selected.governance;
+    var both = D.flows.filter(function (f) { return selected[f.from] && selected[f.to]; });
+    var live = hasGov ? both : [];
+    var unlock = D.flows.filter(function (f) { return (selected[f.from] || selected[f.to]) && live.indexOf(f) === -1; });
 
     // Working together today
     var liveEl = $('#sx-eco-live');
@@ -252,6 +257,9 @@
       liveEl.innerHTML = '<p class="text-steel">Tick the apps the customer already has. You\'ll see what those apps do for each other, and what the next app would add.</p>';
     } else if (ids.length === 1) {
       liveEl.innerHTML = '<p class="text-steel">' + esc(byId[ids[0]].name) + ' works fully on its own. Add a second app to see them work together.</p>';
+    } else if (!hasGov) {
+      liveEl.innerHTML = '<p class="sx-needs"><strong>Needs Kindo/Governance.</strong> The apps talk to each other through the GOV project, and only Kindo/Governance creates it. Without it, each app still works fully on its own.</p>' +
+        (both.length ? '<p class="text-steel sx-small">With Governance added, these apps would:</p><ul class="sx-flows sx-flows--waiting">' + both.map(flowRow).join('') + '</ul>' : '');
     } else {
       liveEl.innerHTML = live.length
         ? '<ul class="sx-flows">' + live.map(flowRow).join('') + '</ul>'
@@ -266,6 +274,12 @@
     } else {
       var seen = {};
       var recs = [];
+      if (!hasGov) {
+        seen.governance = true;
+        recs.push('<li><strong>' + esc(byId.governance.name) + '</strong> ' + statusPill(byId.governance) + '<span>' +
+          (ids.length > 1 ? 'It\'s what connects the apps they already have: it creates the shared GOV project the apps use to tell each other what happened.'
+            : 'It creates the shared GOV project every Kindo app uses to work with the others, so it comes before any second app.') + '</span></li>');
+      }
       ids.forEach(function (id) {
         (D.expand[id] || []).forEach(function (x) {
           if (selected[x.to] || seen[x.to]) return;

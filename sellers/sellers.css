@@ -176,6 +176,12 @@ button.sx-video:hover { border-color: var(--accent); }
 .sx-suite p { color: var(--band-muted); max-width: 820px; margin: 0; font-size: 16px; }
 .sx-suite .placard { color: var(--accent); }
 
+/* Governance gate */
+.eco-svg .hub-g.is-off .hub { fill: var(--panel); stroke: var(--line-strong); stroke-dasharray: 5 4; }
+.eco-svg .hub-g.is-off .hub-text, .eco-svg .hub-g.is-off .hub-sub { fill: var(--muted); }
+.sx-needs { margin: 0 0 10px; padding: 10px 12px; border-radius: var(--radius-s); background: var(--accent-bg); border: 1px solid var(--accent-line); color: var(--ink); font-size: 14.5px; }
+.sx-flows--waiting li { opacity: 0.7; }
+
 /* Mode 3 */
 .sx-objections { display: grid; gap: 10px; margin: 18px 0 28px; }
 .sx-obj { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); box-shadow: var(--shadow); }
