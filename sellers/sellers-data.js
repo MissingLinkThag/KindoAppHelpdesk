@@ -109,7 +109,7 @@ window.SELLER_DATA = {
       arr: null, incentive: null,
     },
     {
-      id: 'hr', name: 'Kindo/HR', short: 'HR', dir: 'hr-setup', key: 'KHR', status: 'review',
+      id: 'hr', name: 'Kindo/HR', short: 'HR', dir: 'hr-setup', key: 'KHR', status: 'live',
       agents: ['HARPER', 'ONYX', 'PULSE', 'KNOT'],
       buyer: 'VP of HR', buyerAlt: 'Chief People Officer',
       pitch: 'Kindo/HR runs onboarding, offboarding, employee records and employee-relations cases in Jira, with jurisdiction-specific compliance tasks built in. HR operations get a structured, auditable home next to the HR system the customer already has.',

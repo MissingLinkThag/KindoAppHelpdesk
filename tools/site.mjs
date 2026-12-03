@@ -9,7 +9,7 @@ export const SITE = {
   privacy: 'https://www.kindo.ai/legal/privacy-policy',
   vendor: 'https://www.kindo.ai',
   year: 2026,
-  updated: 'November 2026',
+  updated: 'December 2026',
 };
 
 // Order = order on the home page.
@@ -30,7 +30,7 @@ export const APPS = [
     blurb: 'Workforce training with the Feynman method: programs, one-to-one teaching, assessment and certification.',
   },
   {
-    id: 'hr', name: 'Kindo/HR', short: 'HR', dir: 'hr-setup', key: 'KHR', status: 'review',
+    id: 'hr', name: 'Kindo/HR', short: 'HR', dir: 'hr-setup', key: 'KHR', status: 'live',
     agents: ['HARPER', 'ONYX', 'PULSE', 'KNOT'], icon: 'users',
     blurb: 'HR operations: employee records, onboarding and offboarding plans, employee-relations cases and workforce analytics.',
   },
