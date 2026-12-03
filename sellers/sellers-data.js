@@ -6,7 +6,7 @@
 
 window.SELLER_DATA = {
   DRAFT: true,
-  draftNote: 'Draft: pricing, the $20K incentive and quota-credit terms are waiting on confirmation from Kindo. Don\'t quote them to customers yet.',
+  draftNote: 'Draft: pricing details are still being confirmed by Kindo. Don\'t quote them to customers yet.',
 
   // Rob's three pillars. `pending: true` marks a claim that still needs confirming.
   pillars: [
@@ -21,8 +21,7 @@ window.SELLER_DATA = {
     {
       title: 'Easy to sell',
       points: [
-        { text: 'Counts toward your quota as a Marketplace sale.', pending: true },
-        { text: 'Eligible for the Marketplace sales incentive on deals over $20K ARR.', pending: true },
+        { text: 'Earns you a SPIFF on deals over $20K ARR. One Kindo app at a customer with more than 250 users clears that on its own.' },
         { text: 'Drives Rovo usage: every Kindo agent runs in Rovo.' },
         { text: 'Opens new buyers beyond IT: HR, Legal, Compliance, Learning.' },
         { text: 'Kindo supports the deal: bring Rob in when you need a demo or a technical answer.' },
