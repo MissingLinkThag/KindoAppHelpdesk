@@ -145,7 +145,7 @@
       '<div class="sx-facts">' +
         '<div><span class="mono-label">Who buys</span><b>' + esc(a.buyer) + '</b><span>or ' + esc(a.buyerAlt) + '</span></div>' +
         '<div><span class="mono-label">ARR range</span><b>' + (arr ? esc(arr) : 'Pricing to come') + '</b>' + (arr ? '' : pendingTag()) + '</div>' +
-        '<div><span class="mono-label">$20K incentive</span><b>' + incentive + '</b></div>' +
+        '<div><span class="mono-label">SPIFF over $20K ARR</span><b>' + incentive + '</b></div>' +
       '</div>' +
       '<div class="sx-cols">' +
         '<section class="sx-block"><h3>Week one, with install only</h3><ul class="sx-checks">' +
