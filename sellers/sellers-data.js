@@ -152,7 +152,7 @@ window.SELLER_DATA = {
       arr: null, incentive: null,
     },
     {
-      id: 'legal', name: 'Kindo/Legal', short: 'Legal', dir: 'legal-setup', key: 'KLG', status: 'review',
+      id: 'legal', name: 'Kindo/Legal', short: 'Legal', dir: 'legal-setup', key: 'KLG', status: 'live',
       agents: ['ATTICUS', 'CLAUSE', 'SENTINEL', 'LEDGER', 'BENCH'],
       buyer: 'General Counsel', buyerAlt: 'Head of Legal Operations',
       pitch: 'Kindo/Legal gives an in-house legal team one place in Jira for matters, contract reviews, litigation holds, regulatory deadlines and outside counsel spend. The agents track and flag, and the lawyers make the decisions.',

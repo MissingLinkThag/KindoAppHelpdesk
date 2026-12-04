@@ -40,7 +40,7 @@ export const APPS = [
     blurb: 'Compliance frameworks, evidence, control testing, audits, findings and corrective actions.',
   },
   {
-    id: 'legal', name: 'Kindo/Legal', short: 'Legal', dir: 'legal-setup', key: 'KLG', status: 'review',
+    id: 'legal', name: 'Kindo/Legal', short: 'Legal', dir: 'legal-setup', key: 'KLG', status: 'live',
     agents: ['ATTICUS', 'CLAUSE', 'SENTINEL', 'LEDGER', 'BENCH'], icon: 'scale',
     blurb: 'Legal operations: matters, contract reviews, litigation holds, regulatory filings and outside counsel spend.',
   },

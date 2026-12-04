@@ -230,7 +230,7 @@ GAUGE reports and never states that you are compliant.
 
 1. Activate the framework in Configure → Frameworks.
 2. RELIC: **Create audit engagement**. This creates a KCC issue and the audit starts in planning.
-3. RELIC: **Create audit finding**. This creates a KCC issue with a finding code such as F-F7D7-001. The audit moves to in progress.
+3. RELIC: **Create audit finding**. This creates a KCC issue with a finding code in the form F-XXXX-001. The audit moves to in progress.
 4. RELIC: **Create Corrective Action** with an owner and target date. This creates a KCC issue. The finding moves to in remediation and the corrective action starts as not_started.
 5. RELIC: **Update Corrective Action Status** to in_progress, then to complete.
 6. RELIC: **Verify Corrective Action** with result effective. The corrective action becomes verified and its issue moves to Done. The finding closes and its issue moves to Done.
