@@ -42,13 +42,13 @@ Open **Jira admin settings → Marketplace apps → Kindo/Governance → Get Sta
 | Governance team assigned | "1 member" | Configure → Team: add at least one governance admin. |
 | Components classified | "2/2 classified" | Give each governed component a risk tier (T1–T4) with CENSUS. |
 | Component owners assigned | "2/2 with owners" | Assign owners through CENSUS. |
-| Peer apps connected | "0 peers connected" | Install other Kindo apps. See the limitation below. |
+| Peer apps connected | "0 peers connected" | Install other Kindo apps. See the note below. |
 
 When all seven pass, the page reads "All checks passed — Your governance platform is fully configured. All agents are ready."
 
 Every row also suggests a question to ask WALDO, such as "Ask WALDO to prioritize which components to classify first".
 
-**Limitation:** "Peer apps connected" shows "0 peers connected" and still counts as complete, even when other Kindo apps are installed and have registered in GOV. Their registrations appear as "App Registration" issues in GOV. The **Registered Peer Apps** list on Configure → Ecosystem is empty for the same reason.
+**Seeing which Kindo apps are connected:** "Peer apps connected" counts as complete whatever number it shows. Each connected Kindo app registers itself in GOV as an "App Registration" issue, so look there (or ask WALDO to discover peer apps) for the current list. The same applies to the **Registered Peer Apps** list on Configure → Ecosystem.
 
 ### Starter policies
 
@@ -276,8 +276,8 @@ Keep **atlassian-addons-project-access** in the scheme. Jira gives app accounts,
 | "Policies become active only through approval. Use Approve governance policy (decree-approve-policy)." | You asked DECREE to change a policy's status to active | Ask DECREE to approve the policy |
 | An event comment reads "Processed by Kindo Governance (none). Event has no accountId; ownership cannot be checked." | The sending app did not include the person's Atlassian account (for example, an employee without one) | No action needed; the event was received but there was no account to match |
 | An [EVENT] issue in GOV has no "Processed by Kindo Governance" comment | Governance does not receive that event type, or the event was posted before Governance could process it | Check the received-events list in section 7 |
-| "Peer apps connected: 0 peers connected" though other Kindo apps are installed | The peer list is not filled from the apps' GOV registrations | Known limitation; the registrations are still visible as "App Registration" issues in GOV |
-| "Recent WALDO Actions: No recent WALDO actions." after using WALDO | The panel does not list WALDO's read-only requests | Known limitation; nothing is wrong |
+| "Peer apps connected: 0 peers connected" though other Kindo apps are installed | That count doesn't include apps registered in GOV | Check the "App Registration" issues in GOV, or ask WALDO to discover peer apps |
+| "Recent WALDO Actions: No recent WALDO actions." after using WALDO | The panel lists actions that change GOV; WALDO is read-only | Nothing to do |
 | Dashboard doesn't show work an agent just did | Panels load only when the page opens | Click Refresh or reload |
 | EMBER refuses an event type | The type is not one EMBER accepts | Use one of EMBER's event types, such as policy_violation |
 | The agent replies but nothing changes in GOV | The Please review card was not confirmed | Confirm the newest card |

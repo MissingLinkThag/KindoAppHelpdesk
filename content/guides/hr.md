@@ -4,7 +4,7 @@
 
 Kindo HR adds four Rovo agents to Jira that run day-to-day HR operations in a dedicated Jira project, **KHR**. HARPER keeps employee records and opens employee-relations (ER) cases, ONYX builds onboarding and offboarding plans with jurisdiction-specific compliance tasks, PULSE reports team-level workforce numbers, and KNOT is the setup and integration guide.
 
-Kindo HR installs in Jira. Connecting Confluence is optional and isn't needed for any current feature.
+Kindo HR installs in Jira. Connecting Confluence is optional.
 
 Everything the agents create is an ordinary Jira issue in KHR. Records and plans can't be created until your HR Director has accepted the seeded policies (the *policy gate*, below).
 
@@ -93,7 +93,7 @@ What HR does when other Kindo apps are installed.
 
 - **Offboarding Cascade Rules** (all **Enabled** by default): Legal hold check on offboarding; Training record preservation on offboarding; Compliance deactivation on offboarding.
 - **Timing:** the tab describes these rules as running "When an employee offboarding completes", but the departure is announced to other Kindo apps as soon as the offboarding plan is created, so they have time to act before the employee's last day.
-- **Connected apps:** the tab's **Connected Peer Apps** panel may say "No peer apps detected" for Kindo apps installed after HR. For the current list of connected Kindo apps, ask KNOT for its **Integration status**.
+- **Connected apps:** for the current list of connected Kindo apps, ask KNOT for its **Integration status**.
 
 ### Organization
 
@@ -257,7 +257,7 @@ Keep **atlassian-addons-project-access** in the scheme. Jira gives app accounts,
 | HARPER or ONYX: "Blocked (LIFECYCLE_VIOLATION)" with policies pending | Policy gate closed | Move every `[POLICY]` issue in KHR to Done. |
 | Dashboard: "No required policies found. Reinstall the app or ask KNOT to seed the policy framework." right after install, or counts that change between refreshes | Jira search hasn't caught up | Wait a few minutes and Refresh. Check the issues in KHR before reinstalling. |
 | Searches say project KHR doesn't exist right after install | Same indexing delay for new projects | Wait and retry. |
-| Ecosystem tab: "No peer apps detected" although other Kindo apps are installed | That panel doesn't reflect apps installed after HR | Use KNOT's Integration status. |
+| Ecosystem tab: "No peer apps detected" although other Kindo apps are installed | The panel lists apps connected when HR was installed | Ask KNOT for its Integration status. |
 | You chatted with the wrong KNOT | Several Kindo apps each have a KNOT | Pick **KNOT (Kindo HR)**. |
 | KNOT refuses to accept or reopen a policy | By design | The HR Director changes policy status in Jira. |
 | A colleague can't use the HR agents | Not listed in Configure → HR Team | Add them there. |
