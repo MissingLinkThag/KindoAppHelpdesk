@@ -4,6 +4,8 @@
 
 Kindo HR adds four Rovo agents to Jira that run day-to-day HR operations in a dedicated Jira project, **KHR**. HARPER keeps employee records and opens employee-relations (ER) cases, ONYX builds onboarding and offboarding plans with jurisdiction-specific compliance tasks, PULSE reports team-level workforce numbers, and KNOT is the setup and integration guide.
 
+Kindo HR installs in Jira. Connecting Confluence is optional and isn't needed for any current feature.
+
 Everything the agents create is an ordinary Jira issue in KHR. Records and plans can't be created until your HR Director has accepted the seeded policies (the *policy gate*, below).
 
 ## 2. Getting Started

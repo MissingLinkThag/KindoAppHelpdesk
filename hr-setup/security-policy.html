@@ -125,12 +125,13 @@
       <tr><td><code>manage:jira-configuration</code></td><td>Configure HR project settings, issue types, and workflows</td></tr>
       <tr><td><code>manage:jira-project</code></td><td>Manage KHR project setup and configuration</td></tr>
       <tr><td><code>storage:app</code></td><td>Persist HR data, ER cases, analytics, and configuration in Forge KVS/SQL</td></tr>
-      <tr><td><code>read:confluence-content.all</code></td><td>Read-only access to Confluence page content in the customer's site; no Confluence write access</td></tr>
-      <tr><td><code>read:confluence-content.summary</code></td><td>Read-only access to Confluence content summaries</td></tr>
-      <tr><td><code>read:confluence-space.summary</code></td><td>Read-only access to Confluence space summaries</td></tr>
-      <tr><td><code>search:confluence</code></td><td>Search Confluence content (read-only)</td></tr>
+      <tr><td><code>read:confluence-content.all</code></td><td>Read-only access to Confluence page content in the customer's site; no Confluence write access. Not used by any current feature</td></tr>
+      <tr><td><code>read:confluence-content.summary</code></td><td>Read-only access to Confluence content summaries. Not used by any current feature</td></tr>
+      <tr><td><code>read:confluence-space.summary</code></td><td>Read-only access to Confluence space summaries. Not used by any current feature</td></tr>
+      <tr><td><code>search:confluence</code></td><td>Search Confluence content (read-only). Not used by any current feature</td></tr>
     </tbody>
   </table>
+  <p>Kindo/HR installs in Jira. Connecting Confluence to the same installation is optional and isn't needed for any current feature. The Confluence scopes are read-only.</p>
 
   <h2>8. Pre-Uninstall Handler</h2>
   <p>Kindo/HR includes a <strong>pre-uninstall handler</strong> that removes all app-managed data from Forge storage (KVS and SQL) when the app is uninstalled. Jira issues in the KHR project remain under the customer's control.</p>
