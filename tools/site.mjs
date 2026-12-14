@@ -35,7 +35,7 @@ export const APPS = [
     blurb: 'HR operations: employee records, onboarding and offboarding plans, employee-relations cases and workforce analytics.',
   },
   {
-    id: 'compliance', name: 'Kindo/Compliance', short: 'Compliance', dir: 'compliance-setup', key: 'KCC', status: 'review',
+    id: 'compliance', name: 'Kindo/Compliance', short: 'Compliance', dir: 'compliance-setup', key: 'KCC', status: 'live',
     agents: ['CANON', 'VIGIL', 'RELIC', 'GAUGE', 'KNOT'], icon: 'clipboard',
     blurb: 'Compliance frameworks, evidence, control testing, audits, findings and corrective actions.',
   },

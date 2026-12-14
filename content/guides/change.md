@@ -42,7 +42,7 @@ Open **Jira settings → Apps → Get Started** (Kindo Change). The page shows "
 
 Use **Refresh Checks** after you change something, and **Configure App** to jump to the Configure page.
 
-On a fresh install, six of seven checks are green; only the team check needs you. Without a team the agents still work and you can route and approve changes yourself, but emergency authorization needs emergency approvers (see Troubleshooting).
+On a fresh install, six of seven checks are green; only the team check needs you. Without a team the agents still work, but approval decisions need people: only a CAB Chair or CAB Member on the Team tab can record a decision (a CAB Chair or Change Manager for emergency changes). Add the team before you route changes for approval.
 
 ---
 
@@ -56,7 +56,7 @@ Default: empty — "No team members / Add at least one team member to enable app
 
 Each member has a Display Name, Email, Role and a CAB Member tick box. Roles: **Change Manager**, **CAB Chair**, **CAB Member**, **Technical Lead**, **Requestor**.
 
-What to change: add your change manager, CAB chair and CAB members. Only Change Managers and CAB Chairs may authorize an emergency change.
+What to change: add your change manager, CAB chair and CAB members. Only CAB Chairs and CAB Members can record approval decisions, and only Change Managers and CAB Chairs may authorize an emergency change.
 
 ### Windows & Freezes
 
@@ -80,7 +80,9 @@ Approvers are set per change type **and** risk level, under "Required approvers 
 
 A Standard Medium change routes to a single approver; a Normal Medium change goes to CAB Review with a quorum of 2.
 
-Tip: there are no Standard/High or Standard/Critical rows by default. A change with no matching row goes to 1 approver, and QUORUM notes this on the routing comment. Add rows for any combination you use.
+Tip: there are no Standard/High or Standard/Critical rows by default. A change with no matching row is routed with the ITIL default for its type and risk level, and the routing comment says so. Add rows for any combination you use.
+
+Tip: "all" means every CAB Chair and CAB Member on the Team tab. If the matrix asks for more approvers than your team has, QUORUM still routes the change and warns that the quorum can't be met.
 
 ### Classification
 
@@ -105,7 +107,7 @@ Confluence spaces are not scanned; that needs an additional Confluence scope.
 
 ### Ecosystem
 
-Shows which other Kindo apps are connected, any cross-app rules, and the Governance Integration switch (**Disabled** by default). See section 7.
+Shows which other Kindo apps are connected, any cross-app rules, and the Governance Integration switch (**Enabled** by default). Turn it off to stop Kindo Change publishing events to GOV. See section 7.
 
 ### Configure and KNOT stay in sync
 
@@ -150,9 +152,11 @@ Actions: **Create Change Request**, **Update Change Request**, **Get Change Deta
 
 MARSHAL creates the change, moves it through the lifecycle and schedules it. It cannot set Pending Approval, Approved or Rejected; those belong to QUORUM, and MARSHAL says so if asked.
 
+Risk level: you can change a change's risk level with **Update Change Request** (for example, to accept BLAST's recommendation) until QUORUM routes it, that is while it is Draft, Submitted or Impact Review. The change is recorded as a comment ("Risk level changed: Medium → High by …"), and the issue's risk label and priority follow. After routing, MARSHAL refuses and the routed quorum stands.
+
 Example: asked to check a window, MARSHAL replies "CLEAR", Conflicts 0, "Maintenance Window: Within window." Each status change posts a comment such as:
 
-> [MARSHAL] Status changed: Approved → Scheduled
+> [MARSHAL] Status changed: Approved → Scheduled by …
 
 with the window, any notes and the next allowed status.
 
@@ -166,22 +170,30 @@ Tips:
 
 Actions: **Assess Change Impact**, **Get Change History**, **Map Dependencies**.
 
-BLAST recommends a risk level; it never decides. The assessment is posted as a `[BLAST Impact Assessment]` comment with a factor table (Blast Radius, Reversibility, Service Criticality, Historical Failure Rate) and the line "Risk acceptance is a human decision."
+BLAST recommends a risk level; it never decides. Service criticality comes from Kindo Governance's component catalog (tier T1 low, T2 medium, T3 high, T4 critical). A system Governance doesn't list is not scored, and the change gets the label `system-not-in-catalog`. When BLAST assesses a Submitted change, it moves the change to Impact Review, ready for QUORUM. The assessment is posted as a `[BLAST Impact Assessment]` comment with a factor table (Blast Radius, Reversibility, Service Criticality, Historical Failure Rate) and the line "Risk acceptance is a human decision."
 
 Example: "BLAST recommends a risk level of LOW (currently set to Medium)".
 
 Tips:
 
-- QUORUM will not route a change until BLAST has assessed it.
+- QUORUM will not route a change until BLAST has assessed it, and MARSHAL will not move a change to Impact Review by hand without an assessment.
+- To accept BLAST's recommended risk level, ask MARSHAL to change the risk level before the change is routed.
 - **Map Dependencies** needs services in the service registry. With none, it replies that the service "was not found in the service catalog".
-- **Get Change History** lists each change's scheduled window separately from the date it was raised. For a change's current status, ask MARSHAL.
+- **Get Change History** lists each change's scheduled window separately from the date it was raised. Its status can be out of date for older changes; for a change's current status, ask MARSHAL.
 - BLAST may propose an **Assess Change Impact** card even for questions that only need an answer. Cancel it if you don't want an assessment.
 
 ### QUORUM — approvals
 
 Actions: **Route for approval**, **Record Approval Decision**, **Get Approval Status**, **Get CAB Agenda**, **Emergency Authorization**.
 
-QUORUM routes and tracks approvals; it never approves on its own. Routing moves the change to Pending Approval and @-mentions the approvers, and a recorded decision moves it to Approved or Rejected.
+QUORUM routes and tracks approvals; it never approves on its own. Routing moves the change to Pending Approval and the routing comment lists the approvers; a recorded decision moves it to Approved or Rejected.
+
+Who may decide:
+
+- The decision is always recorded for the person signed in. Nobody can record a decision for someone else, and QUORUM never votes.
+- Standard and Normal changes: a **CAB Chair** or **CAB Member** on the Team tab. Emergency changes: a **CAB Chair** or **Change Manager**. Anyone else is refused, with the names of who may decide.
+- The number of approvals needed comes from the Approval Matrix row for the change's type and risk level. One rejection rejects the change.
+- Routing happens once. Asking QUORUM to route a change that is already waiting for approval returns the current routing and changes nothing.
 
 Example: "1 of 3 required approvals received (Quorum not yet met)". The change stays at Pending Approval until quorum is reached.
 
@@ -212,9 +224,9 @@ KNOT explains the app, reports health and reads or edits settings. **Edit config
 
 ### Happy path: a Standard change
 
-1. **MARSHAL** — create the change with a rollback plan → Draft. Then submit → Submitted → Impact Review.
-2. **BLAST** — assess impact. The assessment comment is added.
-3. **QUORUM** — route for approval → Pending Approval (Single Approver, quorum 1). Record the approval → Approved.
+1. **MARSHAL** — create the change with a rollback plan → Draft. Then submit → Submitted.
+2. **BLAST** — assess impact. The assessment comment is added and the change moves to Impact Review.
+3. **QUORUM** — route for approval → Pending Approval (Single Approver, quorum 1). A CAB Chair or CAB Member records the approval → Approved.
 4. **MARSHAL** — schedule inside a maintenance window → Scheduled → In Progress → Implemented.
 5. **REWIND** — create the PIR → PIR.
 6. **MARSHAL** — close → Closed.
@@ -227,7 +239,7 @@ All of this happens on one issue, as comments. No extra issues are created.
 2. A reject is recorded with **Record Approval Decision**. A single rejection makes the final decision "Rejected"; the comment reads "Quorum: 0/2 (NOT MET) Final Decision: Rejected".
 3. MARSHAL moves it from Rejected back to Draft with a note, for example "Notes: needs data owner sign-off. / Next: Submitted".
 
-The rejection also posts a `change_rejected` event to GOV when other Kindo apps are connected (see section 7).
+The rejection also posts a `change_rejected` event to GOV when Kindo Governance is installed (see section 7).
 
 ### Secondary path: a freeze
 
@@ -251,6 +263,8 @@ When several Kindo apps are installed, they share a Jira project called **GOV**.
 
 - `change_rejected` — when a change is rejected. The GOV issue is titled "[EVENT] change_rejected — from kindo-change" and labelled `ecosystem-event`, `event-change_rejected`, `source-kindo-change`. It carries the change key, summary, who rejected it, the reason and the risk level.
 - `change_implemented` — when a change reaches Implemented.
+
+Kindo Change publishes these only while **Governance Integration** is on (**Configure → Ecosystem**; on by default).
 
 **Events Kindo Change receives:** `employee_departure` (from Kindo HR), `litigation_hold_issued` (from Kindo Legal), `risk_tier_changed` and `security_incident` (from Kindo Governance). Kindo Change subscribes to these through GOV.
 
@@ -303,9 +317,17 @@ Anyone with a Kindo Change license can still use the agents in Rovo chat. A rest
 - Cause: QUORUM's **Emergency Authorization** needs emergency approvers on the Team tab.
 - Fix: add a Change Manager or CAB Chair on **Configure → Team**. The change's status is unchanged.
 
-**QUORUM won't route a change.**
-- Cause: QUORUM requires a BLAST impact assessment first.
-- Fix: ask BLAST to **Assess Change Impact**, then route.
+**QUORUM won't route a change, or MARSHAL won't move it to Impact Review.**
+- Cause: both need a BLAST impact assessment first. MARSHAL replies "Ask BLAST to assess it".
+- Fix: ask BLAST to **Assess Change Impact**. BLAST moves a Submitted change to Impact Review itself; then route with QUORUM.
+
+**"… is not on the change team as CAB Chair or CAB Member, so this decision was not recorded."** (`NOT_AN_APPROVER`)
+- Cause: the signed-in person is not a CAB Chair or CAB Member (Emergency: CAB Chair or Change Manager) on the Team tab. Nothing is recorded.
+- Fix: the named approvers sign in and record their own decisions, or a Jira admin updates **Configure → Team**.
+
+**"Cannot change the risk level: the change is 'Pending Approval'"** (`LIFECYCLE_VIOLATION`)
+- Cause: the risk level can only change before QUORUM routes the change.
+- Fix: the routed quorum stands. To use a different risk level, reject the change and resubmit it from Draft.
 
 **MARSHAL won't approve or reject.**
 - Cause: approval states are set by QUORUM, not MARSHAL.

@@ -13,6 +13,10 @@ Kindo Mentor runs workforce training inside Jira. You define a training program,
   - **"Configure Training App - Team & Sources"**: a setup reminder (labels `kindo-config`, `kindo-setup`, `onboarding`, `training`).
   - **"[AGENT PROMPT] … Operating Instructions"**: one each for SENSEI, MENTOR, COACH, VERIFIER and KNOT (labels `kindo-agent-prompt`, `kindo-config`). These issues hold each agent's working instructions. The issue text says "Edit this issue to customize VERIFIER's behavior. Changes take effect immediately." Edit them carefully: the agents read them on every action.
 
+### Connect Confluence
+
+Kindo Mentor installs in Jira. To use Confluence spaces as training sources, connect Confluence to the same installation in **Atlassian Administration** (Apps → Kindo/Mentor). Get Started then lists the Confluence spaces the app can read. Until Confluence is connected, Get Started says it can't read Confluence on this site; Jira sources work as usual.
+
 ### The Get Started checks
 
 Open **Manage apps → Kindo/Mentor → Get Started**. Each check expands to show What, Why and Action.
@@ -20,10 +24,10 @@ Open **Manage apps → Kindo/Mentor → Get Started**. Each check expands to sho
 | Check | What turns it green |
 |---|---|
 | **Project created** | Automatic on install. Shows "Project: MENTOR". |
-| **Learning framework applied** | Automatic. Shows "Framework: Kindo Training Framework". |
+| **Learning framework applied** | Automatic. Shows the training framework in use. |
 | **Discovery scan complete** | Automatic on install. Shows what it found, for example "1 curricula, 0 learners found". |
 | **Training team assigned** | Add at least one person on **Configure → Training Team**. |
-| **Curriculum sources configured** | At least one source on **Configure → Curriculum Sources**. Install pre-fills your Jira projects. |
+| **Curriculum sources configured** | At least one source on **Configure → Curriculum Sources**. Sources start empty; this check suggests a few Confluence spaces and Jira projects to add. |
 | **Certification requirements defined** | Created automatically each time SENSEI creates a program, or add them on **Configure → Certification Requirements**. |
 | **Peer apps connected** | Shows "No peers (standalone mode)" and still counts as complete. Kindo Mentor works fully on its own. |
 
@@ -45,7 +49,7 @@ Nothing is added in either case. Click **Save** after adding.
 
 ### Curriculum Sources
 
-Where MENTOR draws organisational knowledge from. Install fills this with your Jira projects, each refreshed **Weekly**. To add a source, pick a Source Type (the form defaults to Confluence), then enter the Identifier (space key, project key or URL), a Display Name and a Refresh Frequency. Trim the list to the projects that actually hold training material.
+Where MENTOR draws organisational knowledge from. Jira projects and Confluence spaces can be sources. The list starts empty; the Get Started sources check suggests a few Confluence spaces and Jira projects. To add a source, pick a Source Type (the form defaults to Confluence), then enter the Identifier (space key, project key or URL), a Display Name and a Refresh Frequency. Add only the spaces and projects that hold training material.
 
 ### Certification Requirements
 
@@ -55,7 +59,7 @@ One block per program, each with:
 - Assessment Types: Written, Oral, Practical.
 - Recertification Triggers: Content Change, Time Expiry, Policy Update.
 
-Blocks are listed in the order SENSEI created the programs.
+The blocks don't show which program they belong to. They are added in the order SENSEI creates programs.
 
 ### Feynman Method
 
@@ -74,7 +78,7 @@ How SENSEI watches your sources:
 - **SENSEI Alert Routing**: a switch per team member. Off by default.
 - **Monitored Sources**: mirrors Curriculum Sources.
 
-To check for changes now, ask SENSEI "Any content changes?".
+This tab has no re-scan button. To check for changes now, ask SENSEI "Any content changes?".
 
 ### Ecosystem
 
@@ -105,19 +109,23 @@ Actions that change data show a **Please review** card before they run. Rovo wri
 
 ### MENTOR (Kindo Mentor)
 
-**Role:** teaches a learner their assigned curriculum, one objective at a time, and checks understanding before moving on.
+**Role:** teaches a learner their assigned curriculum, one objective at a time, and checks understanding before moving on. MENTOR can also create a curriculum and assign it.
 
 **Key actions:**
+- **Create curriculum**: title, description, modules, source references, recertification period and optional extra labels. Creates a `[CURRICULUM]` issue and returns its key. If a curriculum with the same title exists, MENTOR reports that one instead. Asks for confirmation.
+- **Assign curriculum to learner**: takes the curriculum's issue key or exact title and the learner's name or email address. Anyone on the site can be a learner. If more than one person matches the name, MENTOR lists them and asks which one. If the curriculum doesn't exist, MENTOR says so and offers to create it. Asks for confirmation.
 - **Start curriculum session**: loads the assignment and begins teaching.
 - **Update session progress**: records cleared mastery gates and completed modules. Asks for confirmation.
 - **Request assessment**: marks the assignment ready for VERIFIER. Asks for confirmation.
-- **Start baseline assessment** and **Assign curriculum to learner**.
+- **Start baseline assessment**: a starting-point check for a new learner.
 
-**Example:** ask MENTOR to start the session for your assignment on visitor safety. It teaches "Use the visitor sign-in process" and asks a check question. Answer, then ask it to record progress. After you confirm, the assignment moves to **In Progress** with a comment for each cleared gate and completed module:
+**Example:** ask MENTOR to start the session for your assignment on visitor safety. It teaches "Use the visitor sign-in process" and asks a check question. Answer, then ask it to record progress. After you confirm, the assignment moves to **In Progress** with a comment for each cleared gate and completed module (one of each per objective), for example:
 - `✅ Mastery gate cleared: Use the visitor sign-in process`
 - `📘 Module completed: Use the visitor sign-in process. Progress: 2 modules.`
 
 MENTOR then offers **Request assessment**, and after confirmation replies "Assignment Status: Marked as ready for VERIFIER assessment."
+
+**Tip:** Request assessment adds no comment to the issue; the reply in chat is the confirmation.
 
 ### VERIFIER (Kindo Mentor)
 
@@ -193,10 +201,13 @@ Then ask it to issue the certification. A **"[CERTIFICATION] <program> - <learne
 **Tips:**
 - KNOT replaces a whole section when it saves, so ask it to keep every existing value. Check the card's data before you confirm.
 - Other Kindo apps have their own KNOT. Pick **KNOT (Kindo Mentor)** for Kindo Mentor.
+- In standalone mode KNOT's health check can report "6 of 7 checks passed" with peers pending while Get Started shows 7 of 7. Both mean standalone mode is fine.
 
 ## 6. Workflows
 
 ### Primary: program to certification
+
+MENTOR can replace steps 1 and 2: **MENTOR → Create curriculum**, then **MENTOR → Assign curriculum to learner** by name.
 
 1. **SENSEI → Create training program** creates a `[PROGRAM]` issue.
 2. **SENSEI → Create training cycle** creates one `[ASSIGNMENT]` issue per learner, status Not Started.
@@ -211,6 +222,7 @@ App-created issues are Tasks:
 | Issue | Summary prefix | Labels |
 |---|---|---|
 | Program | `[PROGRAM]` | `curriculum`, `kindo-training`, `program` |
+| Curriculum (MENTOR) | `[CURRICULUM]` | `curriculum`, `kindo-training` |
 | Assignment | `[ASSIGNMENT]` | `assignment`, `kindo-training`, `training-assignment` |
 | Certification | `[CERTIFICATION]` | `assessment-record`, `certification`, `kindo-training` |
 

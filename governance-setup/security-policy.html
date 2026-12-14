@@ -43,7 +43,7 @@
 <section>
   <div class="container content-area">
     <span class="placard">Security Policy</span>
-    <h1>Kindo/Waldo — Security Policy</h1>
+    <h1>Kindo/Governance — Security Policy</h1>
     <p>Version 1.0 · October 2026 · Annual Review Cycle</p>
   </div>
 </section>
@@ -52,7 +52,7 @@
   <div class="container content-area">
     <span class="placard">Overview</span>
     <h2>1. Overview</h2>
-    <p><strong>Kindo/Waldo</strong> is an AI governance application built on Atlassian Forge. It provides automated governance assessments, risk scoring, trust tracking, and policy enforcement across Jira projects. Waldo operates with <strong>5 Rovo agents</strong>, <strong>31 actions</strong>, and <strong>44 functions</strong>.</p>
+    <p><strong>Kindo/Governance</strong> is an AI governance application built on Atlassian Forge. It provides automated governance assessments, risk scoring, trust tracking, and policy enforcement across Jira projects. It operates with <strong>5 Rovo agents</strong>, <strong>38 actions</strong>, and <strong>49 functions</strong>.</p>
   </div>
 </section>
 
@@ -80,7 +80,7 @@
       </thead>
       <tbody>
         <tr><td><strong>Waldo</strong></td><td>Governance advisor</td><td>Primary conversational agent; provides governance guidance based on customer's own Jira data; never modifies data without explicit user action</td></tr>
-        <tr><td><strong>CENSUS</strong></td><td>Component inventory</td><td>Discovers and catalogues AI/software components from Jira issues; read-only analysis; all derived data stored in Forge SQL</td></tr>
+        <tr><td><strong>CENSUS</strong></td><td>Component inventory</td><td>Registers and catalogues AI/software components found in the customer's Jira site; changes records only after the user confirms them; all derived data stored in Forge SQL</td></tr>
         <tr><td><strong>EMBER</strong></td><td>Risk assessment</td><td>Calculates risk scores and trust decay; all assessments derived from customer Jira data; no external data sources</td></tr>
         <tr><td><strong>DECREE</strong></td><td>Policy enforcement</td><td>Monitors compliance with configured governance policies; advisory-only — flags violations but does not block workflows</td></tr>
         <tr><td><strong>VISTA</strong></td><td>Analytics &amp; reporting</td><td>Generates governance dashboards and trend analysis; aggregate metrics only; data classification labels applied per policy</td></tr>
@@ -93,7 +93,7 @@
   <div class="container content-area">
     <span class="placard">Governance Data</span>
     <h2>4. Governance Data</h2>
-    <p>All governance data is <strong>derived exclusively from the customer's existing Jira data</strong>. Waldo does not import, collect, or generate data from external sources.</p>
+    <p>All governance data is <strong>derived exclusively from the customer's existing Jira data</strong>. Kindo/Governance does not import, collect, or generate data from external sources.</p>
     <table class="data-table">
       <thead>
         <tr><th>Data Type</th><th>Storage</th><th>Description</th></tr>
@@ -114,7 +114,7 @@
   <div class="container content-area">
     <span class="placard">Scheduled Operations</span>
     <h2>5. Scheduled Operations</h2>
-    <p>Waldo runs <strong>4 daily scheduled governance checks</strong>:</p>
+    <p>Kindo/Governance runs <strong>4 daily scheduled governance checks</strong>:</p>
     <table class="data-table">
       <thead>
         <tr><th>Check</th><th>Frequency</th><th>Purpose</th></tr>

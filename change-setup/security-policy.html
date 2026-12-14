@@ -165,7 +165,6 @@
     <h3>Event-Driven Triggers</h3>
     <ul>
       <li><strong>Tier 2 cross-app:</strong> structured event exchange with other Kindo apps via KNOT</li>
-      <li><strong>Web triggers:</strong> external system integration for change request intake</li>
     </ul>
   </div>
 </section>
@@ -196,7 +195,7 @@
   <div class="container content-area">
     <span class="placard">Uninstall</span>
     <h2>8. Pre-Uninstall Handler</h2>
-    <p>Kindo/Change includes a <strong>pre-uninstall handler</strong> that removes all app-managed data from Forge storage and <strong>deregisters the app from peer Kindo apps</strong> via Tier 2 notifications. Jira issues remain under the customer's control.</p>
+    <p>Kindo/Change includes a <strong>pre-uninstall handler</strong> that removes all app-managed data from Forge storage and <strong>marks the app as Uninstalled</strong> in the shared GOV project, so peer Kindo apps see it has gone while the audit trail is kept. Jira issues remain under the customer's control.</p>
   </div>
 </section>
 
@@ -237,7 +236,7 @@
     <span class="placard">Access Control</span>
     <h2>11. Access Control</h2>
     <ul>
-      <li><strong>QUORUM approval matrix routing</strong> — approval requests are routed based on change type, risk level, and affected services; the matrix is customer-configurable</li>
+      <li><strong>QUORUM approval matrix routing</strong> — approval requests are routed based on change type and risk level; the matrix is customer-configurable, and only CAB Chairs and CAB Members on the change team (Change Managers and CAB Chairs for emergency changes) can record a decision</li>
       <li><strong>Admin pages restricted</strong> via Atlassian's built-in admin controls</li>
       <li><strong>Confirmation gates</strong> for destructive operations</li>
       <li><strong>Per-handler permission checks</strong></li>

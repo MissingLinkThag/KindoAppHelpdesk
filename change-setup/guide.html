@@ -46,7 +46,7 @@
       <p class="lede">ITIL change management in Jira: intake, impact analysis, CAB approval and post-implementation review.</p>
       <div class="guide-meta">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>9 sections</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>14 min read</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>16 min read</span>
         <span>Updated December 2026</span>
       </div>
     </div>
@@ -74,13 +74,13 @@
 <p>Open <strong>Jira settings → Apps → Get Started</strong> (Kindo Change). The page shows &quot;Setup Progress: <em>n</em> of 7 complete&quot; and seven checks. Click the arrow on any row to see what it is, why it matters and what to do.</p>
 <div class="table-wrap"><table><thead><tr><th>Check</th><th>What a green result looks like</th><th>How to make it green</th></tr></thead><tbody><tr><td>Change project created</td><td><code>Project: KCM</code></td><td>Created at install.</td></tr><tr><td>ITIL framework applied</td><td><code>Framework: ITIL</code></td><td>Applied at install.</td></tr><tr><td>Discovery scan complete</td><td><code>5 change-relevant items found</code></td><td>Runs at install; see <strong>Configure → Discovery</strong>.</td></tr><tr><td>Change management team assigned</td><td>—</td><td>Starts as <strong>Action needed — No team assigned</strong>. Add people on <strong>Configure → Team</strong>, or ask KNOT to help set up the team.</td></tr><tr><td>Change windows configured</td><td><code>3 windows configured</code></td><td>Default windows are seeded at install.</td></tr><tr><td>Approval matrix configured</td><td><code>7 tiers defined</code></td><td>Seeded at install.</td></tr><tr><td>Peer apps connected</td><td><code>Standalone mode</code></td><td>Shows connected Kindo apps, or Standalone mode when there are none.</td></tr></tbody></table></div>
 <p>Use <strong>Refresh Checks</strong> after you change something, and <strong>Configure App</strong> to jump to the Configure page.</p>
-<p>On a fresh install, six of seven checks are green; only the team check needs you. Without a team the agents still work and you can route and approve changes yourself, but emergency authorization needs emergency approvers (see Troubleshooting).</p>
+<p>On a fresh install, six of seven checks are green; only the team check needs you. Without a team the agents still work, but approval decisions need people: only a CAB Chair or CAB Member on the Team tab can record a decision (a CAB Chair or Change Manager for emergency changes). Add the team before you route changes for approval.</p>
 <h2 id="configure"><span class="num">03</span>Configure</h2>
 <p>Open <strong>Jira settings → Apps → Configure</strong>. There are seven tabs. Each tab has its own save; a successful save shows a message such as &quot;Windows settings saved successfully.&quot;</p>
 <h3 id="team">Team</h3>
 <p>Default: empty — &quot;No team members / Add at least one team member to enable approval routing.&quot;</p>
 <p>Each member has a Display Name, Email, Role and a CAB Member tick box. Roles: <strong>Change Manager</strong>, <strong>CAB Chair</strong>, <strong>CAB Member</strong>, <strong>Technical Lead</strong>, <strong>Requestor</strong>.</p>
-<p>What to change: add your change manager, CAB chair and CAB members. Only Change Managers and CAB Chairs may authorize an emergency change.</p>
+<p>What to change: add your change manager, CAB chair and CAB members. Only CAB Chairs and CAB Members can record approval decisions, and only Change Managers and CAB Chairs may authorize an emergency change.</p>
 <h3 id="windows-freezes">Windows &amp; Freezes</h3>
 <p>Defaults: three maintenance windows named &quot;Default maintenance window&quot; — Tuesday, Wednesday and Thursday, 02:00–06:00 (UTC). No freeze periods.</p>
 <p>The tab also shows <strong>Emergency Override Rules</strong>: &quot;Justification required: Yes&quot; and &quot;Authorized roles: Change Manager, CAB Chair&quot;.</p>
@@ -90,7 +90,8 @@
 <p>Approvers are set per change type <strong>and</strong> risk level, under &quot;Required approvers by risk level&quot;. QUORUM routes with exactly these counts. Use 0 for pre-approved and &quot;all&quot; for every CAB member.</p>
 <div class="table-wrap"><table><thead><tr><th>Change type</th><th>Risk level: approvers</th><th>Timeout</th><th>On timeout</th></tr></thead><tbody><tr><td>Standard</td><td>Low 0, Medium 1</td><td>24 h</td><td>Auto-approve (Max Risk Score 30)</td></tr><tr><td>Normal</td><td>Low 1, Medium 2, High 3, Critical all</td><td>48 h</td><td>Escalate</td></tr><tr><td>Emergency</td><td>All risk levels 1</td><td>4 h</td><td>Escalate</td></tr></tbody></table></div>
 <p>A Standard Medium change routes to a single approver; a Normal Medium change goes to CAB Review with a quorum of 2.</p>
-<p>Tip: there are no Standard/High or Standard/Critical rows by default. A change with no matching row goes to 1 approver, and QUORUM notes this on the routing comment. Add rows for any combination you use.</p>
+<p>Tip: there are no Standard/High or Standard/Critical rows by default. A change with no matching row is routed with the ITIL default for its type and risk level, and the routing comment says so. Add rows for any combination you use.</p>
+<p>Tip: &quot;all&quot; means every CAB Chair and CAB Member on the Team tab. If the matrix asks for more approvers than your team has, QUORUM still routes the change and warns that the quorum can't be met.</p>
 <h3 id="classification">Classification</h3>
 <p>Defaults:</p>
 <ul><li>Categories: Infrastructure, Application, Database, Network, Security, Process. You can add your own.</li><li>Risk weights: Impact 0.4, Likelihood 0.3, Complexity 0.2, Urgency 0.1. Weights must sum to 1.0; they drive BLAST's risk calculation.</li><li>BLAST Assessment Threshold: 70. A risk score above this requires mandatory impact review.</li><li>Service registry: empty until you run a discovery scan or add services.</li></ul>
@@ -101,7 +102,7 @@
 <p>Defaults: Source Type <strong>None</strong> (options: None, Jira Project, Confluence Space, JSM Assets). The tab lists your Jira projects, flags the ones that look change-relevant, and shows when the last scan ran.</p>
 <p>Confluence spaces are not scanned; that needs an additional Confluence scope.</p>
 <h3 id="ecosystem">Ecosystem</h3>
-<p>Shows which other Kindo apps are connected, any cross-app rules, and the Governance Integration switch (<strong>Disabled</strong> by default). See section 7.</p>
+<p>Shows which other Kindo apps are connected, any cross-app rules, and the Governance Integration switch (<strong>Enabled</strong> by default). Turn it off to stop Kindo Change publishing events to GOV. See section 7.</p>
 <h3 id="configure-and-knot-stay-in-sync">Configure and KNOT stay in sync</h3>
 <p>You can change settings on the Configure page or by asking KNOT, and both see the same values:</p>
 <ul><li>A freeze added on the Configure page is visible to KNOT.</li><li>A maintenance window added through KNOT appears on the Windows &amp; Freezes tab after a reload.</li></ul>
@@ -117,20 +118,23 @@
 <h3 id="marshal-change-lifecycle"><span class="agent-name">MARSHAL</span> — change lifecycle</h3>
 <p>Actions: <strong>Create Change Request</strong>, <strong>Update Change Request</strong>, <strong>Get Change Details</strong>, <strong>Get Change Board</strong>, <strong>Check Implementation Window</strong>.</p>
 <p>MARSHAL creates the change, moves it through the lifecycle and schedules it. It cannot set Pending Approval, Approved or Rejected; those belong to QUORUM, and MARSHAL says so if asked.</p>
+<p>Risk level: you can change a change's risk level with <strong>Update Change Request</strong> (for example, to accept BLAST's recommendation) until QUORUM routes it, that is while it is Draft, Submitted or Impact Review. The change is recorded as a comment (&quot;Risk level changed: Medium → High by …&quot;), and the issue's risk label and priority follow. After routing, MARSHAL refuses and the routed quorum stands.</p>
 <p>Example: asked to check a window, MARSHAL replies &quot;CLEAR&quot;, Conflicts 0, &quot;Maintenance Window: Within window.&quot; Each status change posts a comment such as:</p>
-<blockquote><p>[MARSHAL] Status changed: Approved → Scheduled</p></blockquote>
+<blockquote><p>[MARSHAL] Status changed: Approved → Scheduled by …</p></blockquote>
 <p>with the window, any notes and the next allowed status.</p>
 <p>Tips:</p>
 <ul><li><strong>A rollback plan is required to create a change.</strong> Without one, MARSHAL replies &quot;I need a rollback plan before I can proceed&quot; and creates nothing. MARSHAL will not draft the rollback plan for you; it has to come from the person who owns the change.</li><li>Business justification is optional. Without one, the issue shows &quot;Business Justification: Not provided&quot;.</li><li><strong>Get Change Board</strong> gives counts by status plus alerts: Upcoming Scheduled, Overdue Implementations, Active Freezes, Awaiting PIR.</li></ul>
 <h3 id="blast-impact-analysis"><span class="agent-name">BLAST</span> — impact analysis</h3>
 <p>Actions: <strong>Assess Change Impact</strong>, <strong>Get Change History</strong>, <strong>Map Dependencies</strong>.</p>
-<p>BLAST recommends a risk level; it never decides. The assessment is posted as a <code>[BLAST Impact Assessment]</code> comment with a factor table (Blast Radius, Reversibility, Service Criticality, Historical Failure Rate) and the line &quot;Risk acceptance is a human decision.&quot;</p>
+<p>BLAST recommends a risk level; it never decides. Service criticality comes from Kindo Governance's component catalog (tier T1 low, T2 medium, T3 high, T4 critical). A system Governance doesn't list is not scored, and the change gets the label <code>system-not-in-catalog</code>. When BLAST assesses a Submitted change, it moves the change to Impact Review, ready for QUORUM. The assessment is posted as a <code>[BLAST Impact Assessment]</code> comment with a factor table (Blast Radius, Reversibility, Service Criticality, Historical Failure Rate) and the line &quot;Risk acceptance is a human decision.&quot;</p>
 <p>Example: &quot;BLAST recommends a risk level of LOW (currently set to Medium)&quot;.</p>
 <p>Tips:</p>
-<ul><li>QUORUM will not route a change until BLAST has assessed it.</li><li><strong>Map Dependencies</strong> needs services in the service registry. With none, it replies that the service &quot;was not found in the service catalog&quot;.</li><li><strong>Get Change History</strong> lists each change's scheduled window separately from the date it was raised. For a change's current status, ask MARSHAL.</li><li>BLAST may propose an <strong>Assess Change Impact</strong> card even for questions that only need an answer. Cancel it if you don't want an assessment.</li></ul>
+<ul><li>QUORUM will not route a change until BLAST has assessed it, and MARSHAL will not move a change to Impact Review by hand without an assessment.</li><li>To accept BLAST's recommended risk level, ask MARSHAL to change the risk level before the change is routed.</li><li><strong>Map Dependencies</strong> needs services in the service registry. With none, it replies that the service &quot;was not found in the service catalog&quot;.</li><li><strong>Get Change History</strong> lists each change's scheduled window separately from the date it was raised. Its status can be out of date for older changes; for a change's current status, ask MARSHAL.</li><li>BLAST may propose an <strong>Assess Change Impact</strong> card even for questions that only need an answer. Cancel it if you don't want an assessment.</li></ul>
 <h3 id="quorum-approvals"><span class="agent-name">QUORUM</span> — approvals</h3>
 <p>Actions: <strong>Route for approval</strong>, <strong>Record Approval Decision</strong>, <strong>Get Approval Status</strong>, <strong>Get CAB Agenda</strong>, <strong>Emergency Authorization</strong>.</p>
-<p>QUORUM routes and tracks approvals; it never approves on its own. Routing moves the change to Pending Approval and @-mentions the approvers, and a recorded decision moves it to Approved or Rejected.</p>
+<p>QUORUM routes and tracks approvals; it never approves on its own. Routing moves the change to Pending Approval and the routing comment lists the approvers; a recorded decision moves it to Approved or Rejected.</p>
+<p>Who may decide:</p>
+<ul><li>The decision is always recorded for the person signed in. Nobody can record a decision for someone else, and QUORUM never votes.</li><li>Standard and Normal changes: a <strong>CAB Chair</strong> or <strong>CAB Member</strong> on the Team tab. Emergency changes: a <strong>CAB Chair</strong> or <strong>Change Manager</strong>. Anyone else is refused, with the names of who may decide.</li><li>The number of approvals needed comes from the Approval Matrix row for the change's type and risk level. One rejection rejects the change.</li><li>Routing happens once. Asking QUORUM to route a change that is already waiting for approval returns the current routing and changes nothing.</li></ul>
 <p>Example: &quot;1 of 3 required approvals received (Quorum not yet met)&quot;. The change stays at Pending Approval until quorum is reached.</p>
 <p>Tips:</p>
 <ul><li><strong>Get CAB Agenda</strong> lists every change at Pending Approval or Approved, with its status.</li><li><strong>Emergency Authorization</strong> needs emergency approvers on the Team tab (see Troubleshooting).</li></ul>
@@ -144,11 +148,11 @@
 <p>KNOT explains the app, reports health and reads or edits settings. <strong>Edit configuration</strong> shows the setting and its full new value on the card before anything is saved.</p>
 <h2 id="workflows"><span class="num">06</span>Workflows</h2>
 <h3 id="happy-path-a-standard-change">Happy path: a Standard change</h3>
-<ol><li><strong>MARSHAL</strong> — create the change with a rollback plan → Draft. Then submit → Submitted → Impact Review.</li><li><strong>BLAST</strong> — assess impact. The assessment comment is added.</li><li><strong>QUORUM</strong> — route for approval → Pending Approval (Single Approver, quorum 1). Record the approval → Approved.</li><li><strong>MARSHAL</strong> — schedule inside a maintenance window → Scheduled → In Progress → Implemented.</li><li><strong>REWIND</strong> — create the PIR → PIR.</li><li><strong>MARSHAL</strong> — close → Closed.</li></ol>
+<ol><li><strong>MARSHAL</strong> — create the change with a rollback plan → Draft. Then submit → Submitted.</li><li><strong>BLAST</strong> — assess impact. The assessment comment is added and the change moves to Impact Review.</li><li><strong>QUORUM</strong> — route for approval → Pending Approval (Single Approver, quorum 1). A CAB Chair or CAB Member records the approval → Approved.</li><li><strong>MARSHAL</strong> — schedule inside a maintenance window → Scheduled → In Progress → Implemented.</li><li><strong>REWIND</strong> — create the PIR → PIR.</li><li><strong>MARSHAL</strong> — close → Closed.</li></ol>
 <p>All of this happens on one issue, as comments. No extra issues are created.</p>
 <h3 id="secondary-path-rejection-a-normal-change">Secondary path: rejection (a Normal change)</h3>
 <ol><li>QUORUM routes the change to &quot;CAB Review&quot; with a quorum of 2.</li><li>A reject is recorded with <strong>Record Approval Decision</strong>. A single rejection makes the final decision &quot;Rejected&quot;; the comment reads &quot;Quorum: 0/2 (NOT MET) Final Decision: Rejected&quot;.</li><li>MARSHAL moves it from Rejected back to Draft with a note, for example &quot;Notes: needs data owner sign-off. / Next: Submitted&quot;.</li></ol>
-<p>The rejection also posts a <code>change_rejected</code> event to GOV when other Kindo apps are connected (see section 7).</p>
+<p>The rejection also posts a <code>change_rejected</code> event to GOV when Kindo Governance is installed (see section 7).</p>
 <h3 id="secondary-path-a-freeze">Secondary path: a freeze</h3>
 <p>With a freeze covering 15 December, MARSHAL reports a 15 December window as NOT CLEAR, naming the freeze, and refuses to schedule into it. Pick a window after the freeze and scheduling goes ahead.</p>
 <h3 id="when-something-goes-wrong">When something goes wrong</h3>
@@ -158,6 +162,7 @@
 <p>When several Kindo apps are installed, they share a Jira project called <strong>GOV</strong>. Each app registers there, and apps post events to it as issues labelled <code>ecosystem-event</code>.</p>
 <p class="q"><strong>Events Kindo Change sends</strong></p>
 <ul><li><code>change_rejected</code> — when a change is rejected. The GOV issue is titled &quot;[EVENT] change_rejected — from kindo-change&quot; and labelled <code>ecosystem-event</code>, <code>event-change_rejected</code>, <code>source-kindo-change</code>. It carries the change key, summary, who rejected it, the reason and the risk level.</li><li><code>change_implemented</code> — when a change reaches Implemented.</li></ul>
+<p>Kindo Change publishes these only while <strong>Governance Integration</strong> is on (<strong>Configure → Ecosystem</strong>; on by default).</p>
 <p><strong>Events Kindo Change receives:</strong> <code>employee_departure</code> (from Kindo HR), <code>litigation_hold_issued</code> (from Kindo Legal), <code>risk_tier_changed</code> and <code>security_incident</code> (from Kindo Governance). Kindo Change subscribes to these through GOV.</p>
 <p>Kindo Change works fully on its own without GOV.</p>
 <h2 id="security-permissions"><span class="num">08</span>Security &amp; Permissions</h2>
@@ -178,8 +183,12 @@
 <ul><li>Cause: the requested window overlaps a freeze on <strong>Configure → Windows &amp; Freezes</strong>.</li><li>Fix: pick another window. Use <strong>Check Implementation Window</strong> first.</li></ul>
 <p><strong>&quot;No emergency approvers configured. Configure emergency approvers in the change management settings.&quot;</strong> (<code>NOT_FOUND</code>)</p>
 <ul><li>Cause: QUORUM's <strong>Emergency Authorization</strong> needs emergency approvers on the Team tab.</li><li>Fix: add a Change Manager or CAB Chair on <strong>Configure → Team</strong>. The change's status is unchanged.</li></ul>
-<p class="q"><strong>QUORUM won't route a change.</strong></p>
-<ul><li>Cause: QUORUM requires a BLAST impact assessment first.</li><li>Fix: ask BLAST to <strong>Assess Change Impact</strong>, then route.</li></ul>
+<p class="q"><strong>QUORUM won't route a change, or MARSHAL won't move it to Impact Review.</strong></p>
+<ul><li>Cause: both need a BLAST impact assessment first. MARSHAL replies &quot;Ask BLAST to assess it&quot;.</li><li>Fix: ask BLAST to <strong>Assess Change Impact</strong>. BLAST moves a Submitted change to Impact Review itself; then route with QUORUM.</li></ul>
+<p><strong>&quot;… is not on the change team as CAB Chair or CAB Member, so this decision was not recorded.&quot;</strong> (<code>NOT_AN_APPROVER</code>)</p>
+<ul><li>Cause: the signed-in person is not a CAB Chair or CAB Member (Emergency: CAB Chair or Change Manager) on the Team tab. Nothing is recorded.</li><li>Fix: the named approvers sign in and record their own decisions, or a Jira admin updates <strong>Configure → Team</strong>.</li></ul>
+<p><strong>&quot;Cannot change the risk level: the change is 'Pending Approval'&quot;</strong> (<code>LIFECYCLE_VIOLATION</code>)</p>
+<ul><li>Cause: the risk level can only change before QUORUM routes the change.</li><li>Fix: the routed quorum stands. To use a different risk level, reject the change and resubmit it from Draft.</li></ul>
 <p class="q"><strong>MARSHAL won't approve or reject.</strong></p>
 <ul><li>Cause: approval states are set by QUORUM, not MARSHAL.</li><li>Fix: use QUORUM.</li></ul>
 <p class="q"><strong>The Jira issue still says &quot;To Do&quot;.</strong></p>

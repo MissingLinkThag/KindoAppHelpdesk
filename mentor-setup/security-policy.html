@@ -116,9 +116,9 @@
 <h3>Admin Pages</h3>
 <p>Mentor provides <strong>3 admin pages</strong> accessible only to Jira administrators:</p>
 <ol>
-<li>Training configuration and curriculum management</li>
-<li>Learner progress dashboard</li>
-<li>Certification and compliance settings</li>
+<li>Get Started: setup checklist and data-access check</li>
+<li>Configure: training team, curriculum sources, certification requirements and cross-app settings</li>
+<li>Dashboard: learner progress, certifications and alerts</li>
 </ol>
 
 <h3>Scheduled Operations</h3>
@@ -141,7 +141,7 @@
 <h2>6. Access Control</h2>
 <ul>
 <li><strong><code>asApp()</code> context</strong> — all API calls execute under the app's identity, not individual users</li>
-<li><strong>Team-based permissions</strong> — access to training data is scoped via <code>getTeamList</code>; only members of configured teams can view/interact with training content</li>
+<li><strong>Team-based permissions</strong> — only members of the configured Training Team can change app configuration through KNOT; any site user can be a learner. Who can open training issues in the MENTOR project is governed by the project's Jira permission scheme</li>
 <li><strong>No credential handling</strong> — the app never stores, processes, or transmits user credentials</li>
 <li><strong>Learner identity</strong> — users are identified solely by Atlassian <code>accountId</code>; no external identity providers</li>
 </ul>

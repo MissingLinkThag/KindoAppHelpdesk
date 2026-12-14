@@ -46,7 +46,7 @@
   <p class="placard">Effective: October 21, 2026 · Publisher: Kindo · Quarterly Review Cycle</p>
 
   <h2>1. Overview</h2>
-  <p><strong>Kindo/Legal</strong> is a legal operations application built on Atlassian Forge. It provides contract lifecycle management, legal hold tracking, compliance monitoring, and legal analytics within Jira and Confluence. The app is <strong>Forge-native</strong> with no external servers, inheriting Atlassian's <strong>SOC 2 Type II</strong> and <strong>ISO 27001</strong> certifications.</p>
+  <p><strong>Kindo/Legal</strong> is a legal operations application built on Atlassian Forge. It provides contract lifecycle management, legal hold tracking, compliance monitoring, and legal analytics within Jira. The app is <strong>Forge-native</strong> with no external servers, inheriting Atlassian's <strong>SOC 2 Type II</strong> and <strong>ISO 27001</strong> certifications.</p>
 
   <h2>2. Platform Architecture</h2>
   <div class="notice notice--info">
@@ -68,28 +68,28 @@
     </thead>
     <tbody>
       <tr>
-        <td><span class="placard">KNOT</span></td>
-        <td>Cross-app integration router</td>
-        <td>Routes structured event payloads between Kindo apps; validates source/destination identity; no raw data forwarding</td>
+        <td><span class="placard">BENCH</span></td>
+        <td>Setup, health &amp; cross-app status</td>
+        <td>Reports configuration health and cross-app status; exchanges structured event issues with other Kindo apps through the GOV project only when Kindo Governance is installed</td>
       </tr>
       <tr>
         <td><span class="placard">ATTICUS</span></td>
-        <td>Contract lifecycle management</td>
-        <td>Manages contract workflows in Jira; tracks obligations and deadlines; read/write scoped to legal project</td>
+        <td>Legal matter management</td>
+        <td>Opens, routes and tracks legal matters in Jira; read/write scoped to the legal project</td>
       </tr>
       <tr>
         <td><span class="placard">CLAUSE</span></td>
-        <td>Document analysis</td>
-        <td>Analyzes Confluence documents for legal clauses and terms; read-only Confluence access; no content modification without explicit action</td>
+        <td>Contract reviews &amp; renewals</td>
+        <td>Records contracts for review, checks terms against the configured playbook and signing authority, tracks renewals; no Confluence access; no change without explicit confirmation</td>
       </tr>
       <tr>
         <td><span class="placard">SENTINEL</span></td>
-        <td>Legal hold &amp; compliance</td>
-        <td>Manages legal holds and compliance monitoring; flags issues requiring legal review; advisory-only — does not enforce holds automatically</td>
+        <td>Regulatory alerts, litigation holds &amp; filing deadlines</td>
+        <td>Tracks litigation holds, regulatory alerts and filing deadlines; flags issues requiring legal review; advisory-only — does not enforce holds automatically</td>
       </tr>
       <tr>
         <td><span class="placard">LEDGER</span></td>
-        <td>Legal analytics &amp; reporting</td>
+        <td>Outside counsel spend &amp; reporting</td>
         <td>Generates legal operations metrics and reports; aggregate data; tracks matter costs and timelines</td>
       </tr>
     </tbody>
@@ -114,12 +114,16 @@
         <td>Create/update legal matters, contract tasks, and compliance items</td>
       </tr>
       <tr>
-        <td><code>read:confluence-content.all</code></td>
-        <td>Read Confluence pages for contract document analysis and legal clause extraction</td>
+        <td><code>read:jira-user</code></td>
+        <td>Look up the Atlassian accounts of Legal team members</td>
       </tr>
       <tr>
-        <td><code>write:confluence-content.all</code></td>
-        <td>Create/update Confluence pages for generated legal summaries and contract registers</td>
+        <td><code>manage:jira-project</code></td>
+        <td>Create the KLG project on install and keep its Kindo Team project role in step with the Legal team</td>
+      </tr>
+      <tr>
+        <td><code>manage:jira-configuration</code></td>
+        <td>Set up the Kindo Team project role and read the KLG permission scheme for the Get Started data-access check</td>
       </tr>
       <tr>
         <td><code>storage:app</code></td>
@@ -170,7 +174,7 @@
   <ul>
     <li><strong>Data residency:</strong> all data resides within the Atlassian Forge environment; residency is governed by the customer's Atlassian configuration</li>
     <li><strong>Pre-uninstall handler:</strong> removes all app-managed data from Forge storage on uninstall</li>
-    <li><strong>Customer content:</strong> Jira issues and Confluence pages created by the app remain under the customer's control after uninstall</li>
+    <li><strong>Customer content:</strong> Jira issues created by the app remain under the customer's control after uninstall</li>
     <li><strong>Key management:</strong> Kindo does not manage encryption keys — key management is handled by Atlassian</li>
   </ul>
 
@@ -200,7 +204,7 @@
         <td>Atlassian</td>
       </tr>
       <tr>
-        <td>At rest — Confluence/Jira</td>
+        <td>At rest — Jira</td>
         <td>Encrypted</td>
         <td>Atlassian</td>
       </tr>
@@ -227,7 +231,7 @@
 
   <h2>10. Access Control</h2>
   <ul>
-    <li><strong>Admin install:</strong> app installation restricted to Jira/Confluence administrators</li>
+    <li><strong>Admin install:</strong> app installation restricted to Jira administrators</li>
     <li><strong><code>asApp()</code> scoped:</strong> all API calls execute under the app's identity with defined scopes</li>
     <li><strong><code>getTeamList</code> validation:</strong> team-based access controls enforce visibility boundaries</li>
     <li><strong>GitHub branch protection:</strong> protected branches with required PR reviews; individual authentication only (no shared credentials)</li>

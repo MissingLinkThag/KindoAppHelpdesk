@@ -18,7 +18,7 @@ Installing Kindo HR creates:
 - **The installer as the first HR team member**, listed as "Installer" with the role HR Director.
 - If a Governance project (`GOV`) exists, an **App Registration** issue there ("App Registration: Kindo HR"). See section 7.
 
-> **Allow a few minutes after install.** Jira's search can take a few minutes to index a new project. In that window, searches may report that project KHR doesn't exist and the Dashboard may say "No required policies found." Wait and refresh before reinstalling.
+> **Allow a few minutes after install.** Jira's search can take a few minutes to index a new project. In that window, searches may report that project KHR doesn't exist and the Dashboard may say "No required policies found. Reinstall the app or ask KNOT to seed the policy framework.", even though the issues already exist. Wait and refresh before reinstalling.
 
 ### The Get Started checks
 
@@ -90,8 +90,8 @@ Settings for PULSE.
 What HR does when other Kindo apps are installed.
 
 - **Offboarding Cascade Rules** (all **Enabled** by default): Legal hold check on offboarding; Training record preservation on offboarding; Compliance deactivation on offboarding.
-- **Timing:** the departure is announced to other Kindo apps when the offboarding plan is created, so they have time to act before the employee's last day.
-- **Connected apps:** for the current list of connected Kindo apps, ask KNOT for its **Integration status**.
+- **Timing:** the tab describes these rules as running "When an employee offboarding completes", but the departure is announced to other Kindo apps as soon as the offboarding plan is created, so they have time to act before the employee's last day.
+- **Connected apps:** the tab's **Connected Peer Apps** panel may say "No peer apps detected" for Kindo apps installed after HR. For the current list of connected Kindo apps, ask KNOT for its **Integration status**.
 
 ### Organization
 
@@ -103,7 +103,7 @@ Open **Apps → Kindo HR** (the main app page).
 
 | Panel | What it shows |
 |---|---|
-| Banner | Before the gate opens: "Limited Mode … 0/12 policies accepted … Agents operate in limited mode until all required policies are accepted", plus the pending policies. Afterwards: "Complete — HR Policy Framework — 12/12 required policies accepted". |
+| Banner | Before the gate opens: "Limited Mode … 0/12 policies accepted … Agents operate in limited mode until all required policies are accepted", plus the pending policies with their issue keys. Afterwards: "Complete — HR Policy Framework — 12/12 required policies accepted". |
 | Headcount | Active employees. |
 | Positions / Vacancies | From Configure → Organization. |
 | Lifecycle | Open onboarding and offboarding plans, e.g. "1 onboarding". |
@@ -125,25 +125,27 @@ Actions that change Jira show a **Please review** card. Read it, then click **Co
 
 **Key actions**
 - **Create employee record** — name, job title, department, location, employment type, status, start date and reporting manager. Creates `Employee Record: <name>`. Needs the policy gate open.
-- **Create ER case** — case type, severity, subject employees, description and an anonymous flag. Creates `[ER Case] <type> -- <severity>`, labelled `er-case`, `severity-<level>` and `type-<type>`, assigned to an HR team member. Available even before the policy gate opens.
+- **Create HR case** — case type, severity, subject employees, description and an anonymous flag. Available even before the policy gate opens. Kindo HR doesn't set an assignee; the KHR project's default assignee applies.
+  - A benefits, leave or policy question becomes an **HR inquiry**: `[HR Inquiry] <question>`, labelled `hr-inquiry`. No severity or subject employee is needed.
+  - A complaint, conduct issue or dispute becomes an **ER case**: `[ER Case] <type> -- <severity>`, labelled `er-case`, `severity-<level>` and `type-<type>`. HARPER asks for the severity and the employees involved.
 - **Look up HR policy** and **Read KHR project issue** — answer policy questions from the `[POLICY]` issues.
 
 **Example**
 - *"Create an employee record for a new hire with no Atlassian account yet: Dana Guide, Support Specialist, Customer Support department, start date 2027-01-11, full_time, location US-CA, manager is me."* After you confirm, HARPER creates "Employee Record: Dana Guide". Because the hire has no Atlassian account, it notes that a temporary ID (`pending-…`) was generated.
-- *"Open a low-severity ER case … case type complaint"* creates "[ER Case] complaint -- low" with Confidentiality Level "Standard", assigned to the HR team.
+- *"Open a low-severity ER case … case type complaint"* creates "[ER Case] complaint -- low" with Confidentiality Level "Standard".
 - *"What does our Code of Conduct policy say, and is it accepted?"* returns a summary of the policy and its status.
 
 **Setup:** you must be on the HR team. Records need the policy gate open.
 
 **Tips**
-- Case types are complaint, investigation, corrective, grievance, workplace conduct and retaliation. Rovo picks the closest one from your words: "policy violation" becomes "workplace conduct". Multi-word types get hyphens in the label, for example `type-workplace-conduct`.
+- ER case types are complaint, investigation, corrective, grievance, workplace conduct, retaliation, harassment and discrimination. They are a different list from the categories in Configure → ER Case Configuration. Rovo picks the closest one from your words: "policy violation" becomes "workplace conduct". Multi-word types get hyphens in the label, for example `type-workplace-conduct`.
 
 ### ONYX (Kindo HR)
 
 **Role:** "Lifecycle workflow agent - manages onboarding, offboarding, transitions, and leave by creating structured plans in the KHR project."
 
 **Key actions**
-- **Create onboarding plan** — employee, start date, department, manager, employment type and location. Creates `[ONBOARDING] <name> - <department>` with compliance sub-tasks.
+- **Create onboarding plan** — employee, start date, department, manager (optional, by name), employment type and location. Creates `[ONBOARDING] <name> - <department>` with compliance sub-tasks.
 - **Create offboarding plan** — employee (an employee record key works), departure type, last day and jurisdiction. Creates `[OFFBOARDING] …` with sub-tasks.
 - **Get employee lifecycle** and **Check lifecycle compliance** — current plans and pending or overdue items.
 
@@ -156,6 +158,7 @@ Actions that change Jira show a **Please review** card. Read it, then click **Co
 
 **Tips**
 - Compliance tasks depend on the location you give. A New York plan, for example, includes "NY Wage Theft Prevention Act notice".
+- Kindo HR never assumes a state. Give the state (for example "Austin, TX" or "US-NY") whenever state rules apply. With a country only ("US"), the plan has federal tasks only and says that state tasks need the state.
 
 ### PULSE (Kindo HR)
 
@@ -167,6 +170,7 @@ Actions that change Jira show a **Please review** card. Read it, then click **Co
 
 **Tips**
 - PULSE reports totals only, never individual issues.
+- Headcount counts HARPER employee records with status Active. An onboarding plan doesn't count until an employee record exists for that person.
 - An employee counts as departed once their offboarding plan exists, even if the last day is still ahead.
 
 ### KNOT (Kindo HR)
@@ -199,8 +203,8 @@ Actions that change Jira show a **Please review** card. Read it, then click **Co
 
 ### Employee-relations case
 
-1. **HARPER → Create ER case.**
-2. The case is assigned to an HR team member; the Dashboard shows only the count of open cases.
+1. **HARPER → Create HR case** for a complaint, conduct issue or dispute. (A benefits, leave or policy question becomes an HR inquiry instead.)
+2. The case goes to the KHR project's default assignee; the Dashboard shows only the count of open cases.
 
 ### When something goes wrong
 
@@ -213,7 +217,7 @@ Cross-app integration needs **Kindo Governance**, which creates and owns the GOV
 
 **With other Kindo apps.** When the Kindo Governance app has created the shared `GOV` project, Kindo HR registers itself there as "App Registration: Kindo HR". It does this on install, or later from KNOT's Integration status check if Governance arrives after HR. On uninstall the registration is moved to Done with a comment ("Registration preserved for audit."), not deleted. A reinstall reuses and reopens it.
 
-**What HR sends.** When ONYX creates an offboarding plan and at least one cascade rule is enabled, HR posts **`[EVENT] employee_departure — from kindo-hr`** in GOV. It carries the HR record key, role, department and effective date — **never the employee's name**. For someone without an Atlassian account, other apps receive the HR record key only. The cascade rules match what each receiving app does: a legal hold check (Kindo Legal), training record preservation (Kindo Mentor) and compliance deactivation (Kindo Compliance).
+**What HR sends.** When ONYX creates an offboarding plan and at least one cascade rule is enabled, HR posts **`[EVENT] employee_departure — from kindo-hr`** in GOV. It identifies the person by their Atlassian account ID, or by the HR record key when they don't have an Atlassian account yet, and carries their role, department and effective date — **never the employee's name**. The cascade rules match what each receiving app does: a legal hold check (Kindo Legal), training record preservation (Kindo Mentor) and compliance deactivation (Kindo Compliance).
 
 **What HR listens for.** HR records training completions and certifications announced by Kindo Mentor in GOV.
 
@@ -249,8 +253,9 @@ Keep **atlassian-addons-project-access** in the scheme. Jira gives app accounts,
 | What you see | Cause | Fix |
 |---|---|---|
 | HARPER or ONYX: "Blocked (LIFECYCLE_VIOLATION)" with policies pending | Policy gate closed | Move every `[POLICY]` issue in KHR to Done. |
-| Dashboard: "No required policies found." right after install, or counts that change between refreshes | Jira search hasn't caught up | Wait a few minutes and Refresh. Check the issues in KHR before reinstalling. |
+| Dashboard: "No required policies found. Reinstall the app or ask KNOT to seed the policy framework." right after install, or counts that change between refreshes | Jira search hasn't caught up | Wait a few minutes and Refresh. Check the issues in KHR before reinstalling. |
 | Searches say project KHR doesn't exist right after install | Same indexing delay for new projects | Wait and retry. |
+| Ecosystem tab: "No peer apps detected" although other Kindo apps are installed | That panel doesn't reflect apps installed after HR | Use KNOT's Integration status. |
 | You chatted with the wrong KNOT | Several Kindo apps each have a KNOT | Pick **KNOT (Kindo HR)**. |
 | KNOT refuses to accept or reopen a policy | By design | The HR Director changes policy status in Jira. |
 | A colleague can't use the HR agents | Not listed in Configure → HR Team | Add them there. |

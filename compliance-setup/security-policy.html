@@ -32,7 +32,7 @@
     <div class="app-bar__top">
       <a class="app-bar__crumb" href="../index.html#apps">All apps /</a>
       <img class="app-logo app-logo--sm" src="../assets/logos/compliance.png" alt="" width="36" height="36"><p class="app-bar__name">Kindo/Compliance</p>
-      <div class="app-bar__meta"><span class="pill pill--review">In Review</span><span class="app-bar__agents">5 agents · KCC project</span></div>
+      <div class="app-bar__meta"><span class="pill pill--live">Published</span><span class="app-bar__agents">5 agents · KCC project</span></div>
     </div>
     <ul class="app-tabs"><li><a href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>Setup &amp; Videos</a></li><li><a href="guide.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>User Guide</a></li><li><a href="security-policy.html" class="active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Security Policy</a></li></ul>
   </div>
@@ -86,7 +86,7 @@
     </thead>
     <tbody>
       <tr><td>Evidence Validity</td><td>Expired evidence <strong>automatically flags</strong> the associated control as uncovered; dashboard metrics reflect real-time coverage gaps</td></tr>
-      <tr><td>CA Verification</td><td><strong>Complete ≠ Closed</strong> — BENCH enforces verification that corrective actions are effective before closure; self-certification is prevented</td></tr>
+      <tr><td>CA Verification</td><td><strong>Complete ≠ Closed</strong> — RELIC enforces verification that corrective actions are effective before closure; self-certification is prevented</td></tr>
       <tr><td>N/A Justification</td><td>Marking a control as not-applicable <strong>requires documented justification</strong>; unjustified N/A entries are flagged as compliance gaps</td></tr>
       <tr><td>Repeat Finding Weighting</td><td>Repeat audit findings are tracked at <strong>2× weight</strong> in risk score calculations, ensuring recurring issues receive escalated attention</td></tr>
       <tr><td>Measurement Boundary</td><td>GAUGE <strong>measures compliance posture</strong> but <strong>never certifies</strong> — certification is an external auditor function, not an app function</td></tr>
@@ -101,7 +101,7 @@
     <tbody>
       <tr><td><span class="placard">CANON</span></td><td>Framework &amp; control management</td><td>Manages framework definitions and control libraries; pre-seeded data is read-only; customer customizations are isolated per tenant</td></tr>
       <tr><td><span class="placard">VIGIL</span></td><td>Evidence &amp; monitoring</td><td>Tracks evidence artifacts and validity periods; triggers expiry alerts; read-only access to evidence content — never modifies source artifacts</td></tr>
-      <tr><td><span class="placard">BENCH</span></td><td>Audit &amp; corrective action</td><td>Manages audit engagements and corrective actions; <strong>enforces CA verification</strong> — Complete ≠ Closed; tracks findings with repeat-finding detection</td></tr>
+      <tr><td><span class="placard">RELIC</span></td><td>Audit &amp; corrective action</td><td>Manages audit engagements and corrective actions; <strong>enforces CA verification</strong> — Complete ≠ Closed; tracks findings with repeat-finding detection</td></tr>
       <tr><td><span class="placard">GAUGE</span></td><td>Risk scoring &amp; analytics</td><td>Calculates compliance risk scores and dashboard metrics; <strong>measures but never certifies</strong>; applies 2× weighting to repeat findings</td></tr>
       <tr><td><span class="placard">KNOT</span></td><td>Cross-app integration router</td><td>Tier 2 event bus communication; routes only structured payloads; validates app identity</td></tr>
     </tbody>
@@ -114,7 +114,7 @@
     </thead>
     <tbody>
       <tr><td>Evidence Expiry Check</td><td>Daily</td><td><code>appIsLicensed</code> required</td><td>Identifies expired evidence and flags associated controls as uncovered</td></tr>
-      <tr><td>Control Testing Check</td><td>Hourly</td><td><code>appIsLicensed</code> required</td><td>Identifies controls due for testing based on configured schedules</td></tr>
+      <tr><td>Control Testing Check</td><td>Daily</td><td><code>appIsLicensed</code> required</td><td>Identifies controls due for testing based on configured schedules</td></tr>
       <tr><td>Policy Review Check</td><td>Daily</td><td><code>appIsLicensed</code> required</td><td>Flags policies approaching or past review dates</td></tr>
       <tr><td>CA Deadline Check</td><td>Daily</td><td><code>appIsLicensed</code> required</td><td>Identifies corrective actions approaching or past remediation deadlines</td></tr>
     </tbody>

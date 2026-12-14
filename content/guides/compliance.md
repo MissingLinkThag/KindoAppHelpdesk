@@ -41,6 +41,8 @@ Go to **Jira settings → Apps → Kindo/Compliance → Get Started**. The page 
 
 The footer lists other Kindo apps found on the site, for example "Other Kindo apps: Kindo Governance".
 
+While the database setup is still running, or if it stopped on an error, a **Finishing setup** message shows how far it got. Setup retries by itself in the background and once a day. **Retry setup** starts it again now; reload the page after a minute or two to see the result.
+
 ## 3. Configure
 
 Configure has three tabs, **Your Team**, **Frameworks** and **Your Projects**, plus an **Advanced Configuration** section. Each section of Advanced has a "Need help? Discuss this section with KNOT." link.
@@ -110,15 +112,15 @@ The tab shows when the last scan ran and how many projects and spaces it found. 
 | Finding Severity SLA: Observation | 180 days |
 | RELIC Prep Automation Lead Time | 30 days |
 
-**Connected Apps.** **Registered Peer Apps** lists the other Kindo apps on the site, with their status and when each was last seen (for example "Kindo Governance — Active"). **Cross-App Evidence Sources** reads "No evidence sources configured. Connect peer apps first." until you set one up.
+**Connected Apps.** **Governance Integration** is **On** unless an admin turns it off. When it is off, Kindo Compliance sends no events to GOV and ignores events from other Kindo apps; click the button, then save the section. **Registered Peer Apps** lists the other Kindo apps on the site, with their status and when each was last seen (for example "Kindo Governance — Active"). **Cross-App Evidence Sources** reads "No evidence sources configured. Connect peer apps first." until you set one up.
 
 ## 4. Dashboard
 
 Open **Jira settings → Apps → Kindo/Compliance**. Use **Refresh** to reload the figures and **Configure** to go to the settings.
 
 - **Active Standards**: the number of active frameworks ("No standards activated" when there are none).
-- **Requirements**: the controls across your frameworks and how many have evidence, for example "0% Covered — 0 covered, 223 gaps".
-- **Proof Collected**: how fresh your collected evidence is. It says "No standards configured" until you activate a framework, and "No evidence collected" until VIGIL records some.
+- **Requirements**: the controls in your active frameworks and how many have evidence, for example "0% Covered — 0 covered, 64 gaps" with only SOC 2 Type II active.
+- **Proof Collected**: how much of the evidence on file is still in date, with a status (for example "100% On Track"). It says "No standards configured" while no framework is active, and "No evidence collected" when a framework is active but nothing has been collected. It measures freshness, not coverage: one valid record shows 100% even while **Requirements** shows 0% covered, so use **Requirements** to judge coverage.
 - **Issues Found**: findings from active audits ("No active audits" when there are none).
 - **How Ready Are You?**: readiness for each active framework. Until you activate one, it says to go to Configure.
 - **What Needs Attention**:
@@ -131,9 +133,9 @@ Open **Jira settings → Apps → Kindo/Compliance**. Use **Refresh** to reload 
 
 To talk to an agent, open **Ask Rovo** in Jira, open the agent menu at the top of the chat panel and search for the agent's name, for example "CANON (Kindo Compliance)". If you have several Kindo apps, each has its own KNOT; pick **KNOT (Kindo Compliance)**. Typing an @mention in the message box does not switch agents.
 
-Actions that change data show a **Please review** card first. The card's title is the action's name. Check the values on the card and click **Confirm** once. If the same card appears again, see Troubleshooting.
+Actions that change data show a **Please review** card first. The card's title is the action's name. Check the values on the card and click **Confirm** once. Rovo sometimes shows the same card two or three times; see Troubleshooting.
 
-Actions that only read data show no card, so they are described below by what they do.
+Agent profiles in Rovo do not list actions. Actions that only read data show no card, so they are described below by what they do.
 
 ### CANON — frameworks and controls
 
@@ -141,12 +143,16 @@ Actions that only read data show no card, so they are described below by what th
 
 **Key actions**
 - Activate a framework (a framework activated in chat shows as Active in Configure).
-- Gap analysis.
+- Gap analysis. It only reads: it reports the gaps and how many gap issues it would create, and changes nothing in Jira.
+- **Create Gap Issues**, a separate step with its own **Please review** card. It runs in the background and creates one sub-task for each high or critical risk control that isn't implemented (at most 20), under one `[Gap Analysis] <framework>` issue. A control that already has an open gap issue keeps it; running the step again adds no copies. Ask CANON for the gap issue status to see what the last run created.
 - **Update Control Status**.
 - **Build Framework Crosswalk**.
 
+Control counts in every agent cover active frameworks only.
+
 **Examples**
 - With SOC 2 active, a gap analysis lists all 64 controls and how many are covered.
+- When every high and critical gap already has an open gap issue, gap analysis reports them as open with 0 to create, and creates nothing.
 - Asking to move control CC8.1 to in progress returns `not_implemented → in_progress`.
 
 **Setup:** activate at least one framework.
@@ -260,12 +266,13 @@ In those cases the Jira column and the app status no longer match, so move the i
   - `Cannot transition from 'in_progress' to 'in_progress'. Allowed: complete`
   - `Cannot transition from 'verified' to 'in_progress'. Allowed: none (terminal state)`
 - **Inactive frameworks.** Asking about a framework that isn't active returns `NOT_FOUND: No active framework matches '<name>'.`
+- **A save that fails.** When the record itself can't be saved, the action returns an error that starts with what was not saved, for example `The finding was not saved: …. Nothing else was changed.` When the record is saved but a later step fails (for example creating its KCC issue), the reply says "Saved, with problems" and lists each step that failed.
 
 ## 7. Ecosystem Integration
 
 Cross-app integration needs **Kindo Governance**, which creates and owns the GOV project. Without it, Kindo Compliance works fully on its own, and KNOT says: "Install Kindo/Governance to enable cross-app integration."
 
-When a **GOV** project exists (it is created by Kindo Governance), Kindo Compliance registers itself there and shares events as GOV issues labelled `ecosystem-event`. Configure → Advanced → **Connected Apps** shows the peer apps it has found. Without GOV, the app works on its own.
+When a **GOV** project exists (it is created by Kindo Governance), Kindo Compliance registers itself there and shares events as GOV issues labelled `ecosystem-event`. Configure → Advanced → **Connected Apps** shows the peer apps it has found. Turning **Governance Integration** off there stops both sending and receiving events. Without GOV, the app works on its own.
 
 **Events sent**
 
@@ -336,10 +343,18 @@ Anyone with a Kindo Compliance license can still use the agents in Rovo chat. A 
 **Get Started still shows a step as not done after you changed Configure.**
 - Fix: click **Refresh Checks**.
 
+**Proof Collected shows 100% while Requirements shows 0% covered.**
+- Cause: Proof Collected measures whether the evidence you have is in date, not how many controls it covers.
+- Fix: use **Requirements** (covered vs gaps) for coverage.
+
+**An admin page still looks the same after an app update.**
+- Cause: a Jira tab that was already open can keep showing the page from before the update, even when you navigate to it again.
+- Fix: open the page in a new browser tab.
+
 **The Dashboard shows no readiness or coverage.**
 - Cause: no framework is active yet.
 - Fix: activate a framework in Configure → Frameworks, then click **Refresh**.
 
 **New KCC issues are assigned to someone unexpected.**
 - Cause: they are assigned to the KCC project lead.
-- Fix: reassign the issues in Jira, or change the KCC project lead.
+- Fix: reassign the issues in Jira.
