@@ -67,14 +67,14 @@ window.SELLER_DATA = {
       id: 'governance', name: 'Kindo/Governance', alt: 'WALDO', short: 'Governance', dir: 'governance-setup', key: 'GOV', status: 'live',
       agents: ['CENSUS', 'EMBER', 'DECREE', 'VISTA', 'WALDO'],
       buyer: 'CISO', buyerAlt: 'Head of AI Governance',
-      pitch: 'Kindo/Governance keeps one register of the apps, projects and AI tools on a customer\'s Jira site, with a risk tier, an owner and a trust score for each. It gives the customer a starting point for AI governance without buying a separate platform.',
+      pitch: 'Kindo/Governance keeps one register in Jira of the Kindo agents, the AI agents the customer registers, and the projects and apps on their site, with a risk tier, an owner and a trust score for each. It gives the customer a starting point for AI governance without buying a separate platform.',
       dayOne: [
         'At install it scans the site and lists the Jira projects and Forge apps it finds.',
         'A governance framework is applied, and one click on Get Started creates six starter draft policies to adapt.',
         'Owners and risk tiers are assigned by asking CENSUS in Rovo chat, and VISTA reports on risk posture.',
       ],
       talk: [
-        'Customers adopting Rovo and AI get asked "what AI is running here, and who owns it?" Governance answers that from inside Jira.',
+        'Customers adopting Rovo and AI get asked "which AI agents do we use, and who owns them?" Governance gives them one register in Jira to answer that for the agents they govern.',
         'Each system in the register has an owner, a trust score and a risk tier from T1 (low scrutiny) to T4 (critical), and the tier sets how often it is reviewed.',
         'Policies take effect only when a person with the Admin or Reviewer role approves them. Agents never approve.',
         'Governance hosts the shared GOV project that lets the other Kindo apps work together, which makes it the anchor for the suite.',
@@ -194,7 +194,6 @@ window.SELLER_DATA = {
     { from: 'governance', to: 'compliance', what: 'A security incident, risk change or new policy', result: 'Compliance flags the controls in scope, or records the policy as evidence.' },
     { from: 'governance', to: 'hr', what: 'A security incident', result: 'HR flags offboardings of people who have access to the affected system.' },
     { from: 'governance', to: 'legal', what: 'A critical security incident or new policy', result: 'Legal opens a breach assessment, or links the policy to its regulatory alerts.' },
-    { from: 'mentor', to: 'compliance', what: 'Someone completes a course', result: 'Compliance records it as evidence on the controls the course covers.' },
     { from: 'mentor', to: 'governance', what: 'An owner completes training', result: 'Governance raises the trust score of the components they own.' },
     { from: 'compliance', to: 'governance', what: 'An audit finding is opened', result: 'Governance lowers the trust score of the affected component.' },
     { from: 'compliance', to: 'mentor', what: 'A finding shows a training gap', result: 'Mentor opens retraining alerts for the learners concerned.' },
@@ -214,7 +213,6 @@ window.SELLER_DATA = {
       { to: 'change', why: 'risky changes to governed systems get flagged automatically' },
     ],
     mentor: [
-      { to: 'compliance', why: 'completed training becomes audit evidence without anyone collecting it' },
       { to: 'hr', why: 'new roles get the right training assigned, and leavers\' training is paused' },
     ],
     hr: [

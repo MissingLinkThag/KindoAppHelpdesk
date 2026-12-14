@@ -118,7 +118,7 @@ This tab shows the active framework, "Generalized KGF", version 1.0, status Appl
 | Auto-Scan Interval | Weekly |
 | Include Patterns (project key patterns, comma-separated) | `*` |
 | Exclude Patterns | empty |
-| Shadow AI Detection | on |
+| Shadow AI Detection (marks apps found by the scan that aren't Kindo apps) | on |
 | Sensitivity | Medium |
 
 **Last Scan** shows the result of the most recent scan, for example "Found 28 projects, 27 apps". **Scan Now** runs a scan immediately.

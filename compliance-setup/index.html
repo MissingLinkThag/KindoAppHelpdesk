@@ -114,7 +114,7 @@
             <tr><td>&#9989; Compliance framework applied</td><td>SOC 2, ISO 27001, HIPAA, and PCI-DSS frameworks are configured.</td></tr>
             <tr><td>&#9989; Control library loaded</td><td>223 controls are seeded across all frameworks (SOC 2: 64, ISO 27001: 93, HIPAA: 18, PCI-DSS: 48).</td></tr>
             <tr><td>&#9989; Discovery scan complete</td><td>Your Atlassian site is scanned for compliance-relevant content.</td></tr>
-            <tr><td>&#9989; Peer apps connected</td><td>Shows green in standalone mode and activates automatically when other Kindo apps are installed.</td></tr>
+            <tr><td>&#9989; Peer apps connected</td><td>Shows green in standalone mode. Other Kindo apps appear once they register in the GOV project.</td></tr>
           </tbody>
         </table>
 
@@ -221,7 +221,7 @@
           <tbody>
             <tr><td>Audit Configuration</td><td>Define audit types (Internal, External, Certification, Surveillance) and finding severity SLAs. RELIC uses these when managing audit engagements. Default SLAs are Critical: 7 days, Major: 30 days, Minor: 90 days, and Observation: 180 days.</td></tr>
             <tr><td>Discovery &amp; Monitoring</td><td>View discovered Jira projects and configure which ones VIGIL should scan for evidence artifacts. This tab shows results from the initial discovery scan.</td></tr>
-            <tr><td>Ecosystem</td><td>View connected Kindo peer apps. The app operates in standalone mode if no other Kindo apps are installed. Cross-app features such as change impact assessment and HR offboarding ownership checks activate automatically when peers are detected.</td></tr>
+            <tr><td>Ecosystem</td><td>View connected Kindo peer apps. The app operates in standalone mode if no other Kindo apps are installed. When Kindo/Governance has created the GOV project, Kindo/Compliance shares events with the other Kindo apps there. The <strong>Governance Integration</strong> switch under Connected Apps controls this.</td></tr>
           </tbody>
         </table>
       </div>
@@ -388,7 +388,7 @@
           <li><strong>Compliance guidance, not legal advice</strong> &mdash; Agents provide operational support grounded in your data. Formal compliance determinations are made by qualified professionals.</li>
           <li><strong>Plain language first</strong> &mdash; Every control requirement is explained in terms anyone can understand, with the technical control code shown second.</li>
           <li><strong>Complete &ne; Closed</strong> &mdash; Corrective actions must be verified for effectiveness, not just marked done. This is enforced at the system level.</li>
-          <li><strong>Standalone by default, ecosystem-ready</strong> &mdash; Kindo/Compliance works fully as a single app. When other Kindo apps are installed (Governance, HR, Legal, Change, Training), cross-app features activate automatically.</li>
+          <li><strong>Standalone by default, ecosystem-ready</strong> &mdash; Kindo/Compliance works fully as a single app. When other Kindo apps are installed, they share context through the GOV project that Kindo/Governance creates.</li>
           <li><strong>Team membership controls access</strong> &mdash; Agents read the team list on every interaction. Team members get full access; non-members receive general guidance only.</li>
           <li><strong>Every action creates a Jira issue</strong> &mdash; KCC provides a full audit trail for all audits, findings, corrective actions, and evidence records.</li>
         </ul>

@@ -251,7 +251,7 @@ Cross-app integration needs **Kindo Governance**, which creates and owns the GOV
 
 Kindo Mentor works fully standalone. When other Kindo apps are installed and a GOV project exists, switch on **Cross-App Integration (Tier 2)** on Configure → Ecosystem.
 
-**Outgoing:** Kindo Mentor publishes training completions and certification expiries to other Kindo apps through the GOV project. Kindo HR records them against the employee, and Kindo Compliance can use completions as training evidence.
+**Outgoing:** Kindo Mentor publishes training completions and certification expiries to other Kindo apps through the GOV project. Kindo HR records them against the employee.
 
 **Incoming:** Kindo Mentor reacts to events from other Kindo apps via the GOV project — for example compliance-triggered retraining when a Kindo Compliance finding shows a training gap, and preserving training records when Kindo HR announces a departure.
 

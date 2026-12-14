@@ -95,7 +95,7 @@
           <tr><td>&#x2705; Legal framework applied</td><td>The Kindo Legal Framework is configured</td></tr>
           <tr><td>&#x2705; Discovery scan complete</td><td>Your Atlassian site is scanned for legal-relevant content</td></tr>
           <tr><td>&#x2705; Matter types seeded</td><td>Default types created: Litigation, Regulatory, Advisory, Transactional</td></tr>
-          <tr><td>&#x2705; Peer apps connected</td><td>Shows green in standalone mode; activates automatically when other Kindo apps are installed</td></tr>
+          <tr><td>&#x2705; Peer apps connected</td><td>Shows green in standalone mode. Other Kindo apps appear once they register in the GOV project</td></tr>
         </tbody>
       </table>
       <p>Two items require your configuration:</p>
@@ -217,7 +217,7 @@
         <tbody>
           <tr><td>Regulatory Configuration</td><td>Define operating jurisdictions, regulatory bodies, and filing categories. SENTINEL uses this to route regulatory alerts and track filing deadlines. Add any state or country where you are incorporated, have offices, have employees, or do significant business.</td></tr>
           <tr><td>Outside Counsel &amp; Billing</td><td>Add your law firm panel with contact info. LEDGER uses this for spend analytics and invoice routing. Optional &mdash; LEDGER works without it but spend reports are more useful when firms are named.</td></tr>
-          <tr><td>Ecosystem</td><td>View connected Kindo peer apps. The app operates in standalone mode if no other Kindo apps are installed. Cross-app features (HR offboarding triggers, compliance audit triggers) activate automatically when peers are detected.</td></tr>
+          <tr><td>Ecosystem</td><td>View connected Kindo peer apps. The app operates in standalone mode if no other Kindo apps are installed. When Kindo/Governance has created the GOV project, Kindo/Legal shares events with the other Kindo apps there, such as HR offboarding and compliance audit events.</td></tr>
         </tbody>
       </table>
     </div>
@@ -422,7 +422,7 @@
       <li><strong>All data stays in your Atlassian environment</strong> &mdash; Forge Storage and Jira issues. No external data storage.</li>
       <li><strong>Legal operations guidance, not legal advice</strong> &mdash; Agents provide operational support grounded in your data. Substantive legal questions are always referred to qualified counsel.</li>
       <li><strong>Advisory boundaries are enforced</strong> &mdash; Active litigation, regulatory investigations, and sensitive personnel matters get factual status only, never strategic recommendations.</li>
-      <li><strong>Standalone by default, ecosystem-ready</strong> &mdash; Works fully as a single app. When other Kindo apps are installed (Governance, HR, Compliance, Change, Training), cross-app features activate automatically.</li>
+      <li><strong>Standalone by default, ecosystem-ready</strong> &mdash; Works fully as a single app. When other Kindo apps are installed, they share context through the GOV project that Kindo/Governance creates.</li>
       <li><strong>Team membership controls access</strong> &mdash; Agents read the team list on every interaction. Team members get full access; non-members get general guidance only.</li>
       <li><strong>Every action creates a Jira issue</strong> &mdash; Full audit trail in KLG for all matters, contracts, filings, and invoices.</li>
     </ul>
