@@ -17,6 +17,7 @@ Run it from the repo root after changing anything below, then commit the generat
 | Home page or security index | `tools/gen-home.mjs` | run the build |
 | Setup & Videos pages, security policies | the HTML file itself, between `<main>` tags | nothing — but run the build if you touched the chrome markers |
 | Colours, type, spacing, both themes | `styles/main.css` (tokens at the top) | nothing |
+| An app video | `assets/videos/` + `VIDEOS` in `tools/site.mjs` | run the build — see **App videos** below |
 
 ## How pages share chrome
 
@@ -39,6 +40,32 @@ A line that is entirely bold (`**Like this.**`) renders as a troubleshooting que
 An `###` heading that starts with an agent name in capitals (`### MARSHAL — …`) gets the agent badge.
 
 Keep guides customer-facing: no test-site issue keys, no "not yet verified", no internal names.
+
+## App videos
+
+App videos live in this repo and play from GitHub Pages with a plain `<video>` element: no third-party
+player, script or tracker. Kindo/Change's is the example.
+
+To add another app's video (Kindo/HR shown):
+
+1. **Files**, in `assets/videos/`:
+   - `hr-hero.mp4`: H.264 MP4, 1920 × 1080, silent, with faststart (`ffmpeg -i in.mp4 -c copy -movflags +faststart hr-hero.mp4`). Keep it to a few MB.
+   - `hr-hero.jpg`: the poster, 1920 × 1080 JPEG under 200 KB, from the frame that best shows what the app does
+     (`ffmpeg -i frame.png -q:v 4 hr-hero.jpg`).
+2. **Register it** in `VIDEOS` in `tools/site.mjs` with its caption:
+   `'hr-hero': { caption: 'Kindo/HR in 60 seconds: …' },`
+3. **Place it**:
+   - On a setup page, near the top:
+     ```
+     <section><div class="container">
+         <span class="placard">Watch</span>
+         <h2>See it in action</h2>
+         <!-- video:hr-hero --><!-- /video:hr-hero -->
+     </div></section>
+     ```
+   - In a guide (`content/guides/<app>.md`), on a line of its own: `{{video:hr-hero}}`
+4. **Run the build.** It fills each marker with the video, poster, caption and a link to the MP4 for browsers
+   that can't play it. The video never autoplays. Styles are `.app-video` in `styles/main.css`.
 
 ## Themes
 

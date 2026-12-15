@@ -2,6 +2,8 @@
 
 Kindo Change runs IT change management inside Jira. Five Rovo agents take a change from request to closure: MARSHAL records it, BLAST assesses impact, QUORUM routes it for approval, REWIND reviews it afterwards, and KNOT helps you set the app up. Every change is one Jira issue in the **KCM** project, and every agent action is added to that issue as a comment, so the issue is the audit trail.
 
+{{video:change-hero}}
+
 ---
 
 ## 1. Overview

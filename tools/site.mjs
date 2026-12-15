@@ -173,3 +173,25 @@ export function footerChrome(root) {
 </footer>
 <script src="${root}assets/site.js" defer></script>`;
 }
+
+// ------------------------------------------------------------------
+// App videos, hosted in assets/videos/ and played from GitHub Pages.
+// Add an entry here, then put <!-- video:NAME --><!-- /video:NAME -->
+// in a page, or a line {{video:NAME}} in a guide. The build fills them in.
+// ------------------------------------------------------------------
+export const VIDEOS = {
+  'change-hero': { caption: 'Kindo/Change in 60 seconds: request, risk, approval, freeze' },
+};
+
+export function videoBlock(name, root) {
+  const v = VIDEOS[name];
+  if (!v) throw new Error(`Unknown video "${name}": add it to VIDEOS in tools/site.mjs`);
+  const src = `${root}assets/videos/${name}.mp4`;
+  return `<figure class="app-video">
+  <video controls muted playsinline preload="metadata" poster="${root}assets/videos/${name}.jpg" width="1920" height="1080">
+    <source src="${src}" type="video/mp4">
+    <p>Your browser can't play this video. <a href="${src}">Download the video (MP4)</a>.</p>
+  </video>
+  <figcaption>${esc(v.caption)} <a href="${src}">Open the video file</a></figcaption>
+</figure>`;
+}

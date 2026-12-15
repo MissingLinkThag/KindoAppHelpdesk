@@ -5,7 +5,8 @@
 //
 // 1. Converts content/guides/<app>.md into <app-dir>/guide.html.
 // 2. Refreshes the shared head, header, app tab bar and footer on every
-//    page that carries the <!-- chrome:* --> markers.
+//    page that carries the <!-- chrome:* --> markers, and fills in any
+//    <!-- video:NAME --> blocks (see VIDEOS in tools/site.mjs).
 // 3. Writes assets/search-index.js for the home page search box.
 // (It also regenerates index.html and security/index.html from tools/gen-home.mjs.)
 //
@@ -14,7 +15,7 @@
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { APPS, SITE, esc, icon, appById, headChrome, headerChrome, appBar, footerChrome, statusPill } from './site.mjs';
+import { APPS, SITE, esc, icon, appById, headChrome, headerChrome, appBar, footerChrome, statusPill, videoBlock } from './site.mjs';
 
 await import('./gen-home.mjs'); // home page + security index
 
@@ -78,6 +79,10 @@ export function markdown(md) {
   while (i < lines.length) {
     const line = lines[i];
     if (!line.trim() || /^-{3,}\s*$/.test(line)) { i++; continue; }
+
+    // App video: a line {{video:NAME}} becomes a marker that applyChrome fills in
+    const vid = line.trim().match(/^\{\{video:([a-z0-9-]+)\}\}$/);
+    if (vid) { out.push(`<!-- video:${vid[1]} --><!-- /video:${vid[1]} -->`); i++; continue; }
 
     // Fenced code
     if (/^```/.test(line)) {
@@ -190,6 +195,8 @@ export function applyChrome(file, html) {
   const active = meta.nav || (app ? 'apps' : '');
   html = setRegion(html, 'header', headerChrome(root, active) + (app ? '\n' + appBar(app, meta.tab, root) : ''));
   html = setRegion(html, 'footer', footerChrome(root));
+  html = html.replace(/<!-- video:([a-z0-9-]+) -->[\s\S]*?<!-- \/video:\1 -->/g,
+    (_, name) => `<!-- video:${name} -->\n${videoBlock(name, root)}\n<!-- /video:${name} -->`);
   return html;
 }
 
