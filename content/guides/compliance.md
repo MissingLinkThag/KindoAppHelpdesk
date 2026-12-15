@@ -2,6 +2,8 @@
 
 Kindo Compliance runs compliance work inside Jira Cloud: frameworks and their controls, evidence, control tests, audits, findings and corrective actions. You work with it through five Rovo agents and three Jira admin pages. Every record the agents create is a Jira issue in the **KCC** project, and changes to a record are written as comments on that same issue, so each audit, finding and corrective action has one timeline.
 
+{{video:compliance-hero}}
+
 ## 1. Overview
 
 | Agent | What it does |

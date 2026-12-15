@@ -1,5 +1,7 @@
 # Kindo Legal — User Guide
 
+{{video:legal-hero}}
+
 ## 1. Overview
 
 Kindo Legal is a set of Rovo agents for an in-house legal team, working inside a dedicated Jira project. It covers four areas of legal operations: legal matters (ATTICUS), contract reviews (CLAUSE), regulatory alerts, litigation holds and filing deadlines (SENTINEL), and outside counsel spend (LEDGER). A fifth agent, BENCH, helps you set the app up and reports its health.

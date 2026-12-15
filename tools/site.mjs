@@ -181,6 +181,8 @@ export function footerChrome(root) {
 // ------------------------------------------------------------------
 export const VIDEOS = {
   'change-hero': { caption: 'Kindo/Change in 60 seconds: request, risk, approval, freeze' },
+  'compliance-hero': { caption: 'Kindo/Compliance in about a minute: gap analysis, evidence with an expiry date, an audit finding and its corrective action, risk score' },
+  'legal-hero': { caption: 'Kindo/Legal in about a minute: matter intake, outside counsel, NDA terms and approval level, filing deadlines, a litigation hold, an invoice check' },
 };
 
 export function videoBlock(name, root) {
