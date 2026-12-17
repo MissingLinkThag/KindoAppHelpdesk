@@ -65,7 +65,7 @@ window.SELLER_DATA = {
       arr: null, incentive: null,
     },
     {
-      id: 'governance', name: 'Kindo/Governance', alt: 'WALDO', short: 'Governance', dir: 'governance-setup', key: 'GOV', status: 'live',
+      id: 'governance', name: 'Kindo/Governance', short: 'Governance', dir: 'governance-setup', key: 'GOV', status: 'live',
       agents: ['CENSUS', 'EMBER', 'DECREE', 'VISTA', 'WALDO'],
       buyer: 'CISO', buyerAlt: 'Head of AI Governance',
       pitch: 'Kindo/Governance keeps one register in Jira of the Kindo agents, the AI agents the customer registers, and the projects and apps on their site, with a risk tier, an owner and a trust score for each. It gives the customer a starting point for AI governance without buying a separate platform.',
