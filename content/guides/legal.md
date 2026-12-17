@@ -17,7 +17,7 @@ On install, Kindo Legal sets up the following without any input from you:
 - **A Jira project, `KLG` ("Kindo Legal").** Everything the agents create goes here.
 - **An "Assign Legal Team" issue**, labelled `kindo-team-assignment`, `legal`, `onboarding`.
 - **One "Operating Instructions" issue per agent** — "ATTICUS Operating Instructions", "CLAUSE Operating Instructions", and so on for SENTINEL, LEDGER and BENCH — labelled `kindo-agent-prompt` plus `kindo-<agent>`.
-- **You, as the first team member.** The person who installs the app is added to the Legal team as "Installer (site admin)" with the role General Counsel.
+- **You, as the first team member.** The person who installs the app is added to the Legal team with the role General Counsel.
 - **Four matter types** with default response and resolution times (see Configure).
 - **If a `GOV` project exists** (it does when Kindo Governance is installed), an "App Registration: Kindo Legal" issue in GOV.
 
@@ -32,15 +32,15 @@ Open **Jira settings → Apps → Kindo/Legal → Get Started**. The page shows 
 | **Discovery scan complete** | Shows "N legal-relevant projects found" | Runs once on install; it can't be re-run from the admin pages. |
 | **Legal team assigned** | At least one member | Configure → Legal Team. |
 | **Matter types configured** | Shows "4 types defined" | Defaults count; edit in Configure → Matter Types & Routing. |
-| **Contract standards set** | Shows "Action needed" and "Not configured" until you add a playbook and authority matrix | Configure → Contract Standards. |
-| **Peer apps connected** | Shows the number of connected Kindo apps | Install other Kindo apps to connect them. |
+| **Contract standards set** | Shows "Playbook linked" once you add a playbook link, or "Signing authority set, no playbook link" when only the authority matrix is filled in. Shows "Not configured" until you add either. | Configure → Contract Standards. |
+| **Peer apps connected** | Shows how many other Kindo apps are registered in the GOV project right now, or "No peers (standalone mode)" | Install other Kindo apps to connect them. |
 
 ## 3. Configure
 
 **Jira settings → Apps → Kindo/Legal → Configure** has six tabs. Each has its own **Save** and **Reset to Defaults** button. Changes reach the agents straight away: a jurisdiction added on the Regulatory Configuration tab is reported back by BENCH on the next question.
 
 ### Legal Team
-Who uses the app. Each member has an email or account ID, a name and a role (the add form defaults to Attorney). The installer is pre-filled as General Counsel. Only people on this list can use the actions that create or change records, and the LEDGER spend actions. Add everyone on the legal team who will work with the agents.
+Who uses the app. Add each member by email address, with a name and a role (the add form defaults to Attorney). The person who installed the app is pre-filled as General Counsel. Only people on this list can use the actions that create or change records, and the LEDGER spend actions. Add everyone on the legal team who will work with the agents.
 
 ### Matter Types & Routing
 Defaults:
@@ -70,21 +70,21 @@ Close variants are mapped to these values: "contract issue" or "NDA" becomes tra
 ### Contract Standards
 Empty by default except **Renewal Tracking Window: 90 days**. Fill in:
 - **Standard Terms Playbook** — a Confluence link or URL.
-- **Non-Standard Term Flags** — terms CLAUSE should flag.
+- **Non-Standard Term Flags** — the clauses CLAUSE lists for an attorney to check.
 - **Signing Authority Matrix** — dollar thresholds by seniority.
 
-Until you do, CLAUSE can record contracts but can't check terms or signing authority, and it tells you so.
+Until you do, CLAUSE can record contracts but can't list clauses to review or check signing authority, and it tells you so.
 
 ### Regulatory Configuration
-Applicable jurisdictions, a filing deadline calendar, a litigation hold template, and **SENTINEL Alert Routing** (account IDs, comma-separated). All empty by default.
+Applicable jurisdictions, a filing deadline calendar, a litigation hold template, and **SENTINEL Alert Routing**. All empty by default.
 
 ### Outside Counsel & Billing
-Approved firms, rate cards by seniority, billing guideline templates, and spend alert thresholds per matter type. All empty by default. ATTICUS recommends counsel from the approved firms, and LEDGER uses this tab for invoice review and cost analysis. Without spend thresholds, invoices are reported as "within budget" with "No budget".
+Approved firms, rate cards by seniority, billing guideline templates, and spend alert thresholds per matter type. All empty by default. ATTICUS suggests approved firms whose practice areas match a matter's type, and LEDGER uses this tab for invoice review and cost analysis. Without spend thresholds, invoices are reported as "within budget" with "No budget".
 
 ### Ecosystem
 Shows **Connected Peer Apps** and **Cross-App Cascade Rules** ("These rules are managed by BENCH"). Kindo Legal shares events with other Kindo apps through the GOV project; there is nothing to switch on — it happens when GOV exists.
 
-This tab lists only apps registered through BENCH, so it can say **"Standalone mode"** and "No peer apps detected" even when other Kindo apps are installed and registered in GOV. For the full list of Kindo apps registered in GOV, ask BENCH for status.
+**Connected Peer Apps** lists the other Kindo apps registered in the GOV project, read from GOV each time you open the tab, so an app installed later appears without any action from you. With no other Kindo apps registered, the tab shows **"Standalone mode"**.
 
 ## 4. Dashboard
 
@@ -92,7 +92,7 @@ This tab lists only apps registered through BENCH, so it can say **"Standalone m
 
 - **Needs Your Attention** — items that need action, for example "2 litigation holds with pending acknowledgments".
 - **Tiles:** Active Matters (with a breakdown by type), Legal Spend (total outside counsel), Contracts (pending review), Filing Deadlines, Closed (30d) (matters resolved in the last 30 days).
-- **Litigation Holds → Pending Acknowledgments** — each hold with the custodians who haven't confirmed and the issue date.
+- **Litigation Holds → Pending Acknowledgments** — each hold with the custodians who haven't acknowledged, how many have ("Acknowledged: 1 of 3"), and the issue date.
 - **Agents** — ATTICUS, CLAUSE, SENTINEL, LEDGER and BENCH, each "Active" or "Idle" with when it was last used. Idle means the agent hasn't been used for about a day, not that it's broken.
 - **Recent Activity** (click **Show**) — the Configure change history ("Updated: regulatory", "Reset: ecosystem") with who made each change. Agent activity lives in the issue comments.
 
@@ -115,9 +115,9 @@ Actions that change a matter, or create a hold, contract or invoice for one, pos
 **Role:** opens, tracks and updates legal matters.
 
 **Key actions:**
-- **Create Legal Matter** — type, jurisdiction, exposure, parties, description. Creates a `[ADVISORY] US-NY -- …` style issue, status Intake, and suggests counsel from your approved firms.
+- **Create Legal Matter** — type, jurisdiction, exposure, parties, description. Creates a `[ADVISORY] US-NY -- …` style issue, status Intake. If you give the matter a title, the title follows the type and jurisdiction in the issue summary; otherwise the description does. Exposure can be a level (low, medium, high or critical), which is stored as that level, or an estimated amount. ATTICUS also suggests approved firms whose practice areas match the matter's type.
 - **Update Legal Matter** — status, privilege flag, notes, resolution summary.
-- Read-only: matter details with status history, a legal dashboard by type, status and exposure, counsel routing for a matter, and a privilege reminder.
+- Read-only: matter details with status history, a legal dashboard by type, status and exposure, counsel routing for a matter (the same firm suggestions as at create, best match first), and a privilege reminder.
 
 **Example:** ask ATTICUS to create an advisory matter in US-NY with low exposure. The "Create Legal Matter" card lists the values; after you confirm, ATTICUS replies "Matter Created: KLG-… Status: Intake". Ask it to open the matter, and the "Update Legal Matter" card is followed by a comment on the matter: "[ATTICUS] Status changed: Intake → Open / Note: intake reviewed". The legal dashboard then counts it as an active matter.
 
@@ -126,14 +126,15 @@ Actions that change a matter, or create a hold, contract or invoice for one, pos
 **Tips:**
 - Matter statuses (Intake, Open, On Hold, Closed) belong to the app. The Jira workflow status of the issue stays **To Do**. Use ATTICUS or the Dashboard for the real status.
 - Matters don't follow a fixed order: a declined or withdrawn matter can be closed straight from Intake, and an Open matter can go On Hold and back. Only backward moves from Closed are refused.
-- With no approved firms, counsel routing returns "No matching counsel was found in your panel for Advisory matters in US-NY."
+- When no approved firm fits, counsel routing says so ("No firm on the panel lists advisory or US-NY.") and lists the firms on your panel with their practice areas. Counsel selection is always yours; the suggestions are advisory.
+- If a new request matches a matter that is already open, ATTICUS doesn't create a second one. It adds a comment to the existing matter and tells you that only a comment was added and nothing else on it changed. To change that matter, use **Update Legal Matter**; to open a separate one, say so and change the description.
 
 ### CLAUSE — contracts
 **Role:** records contracts for review and tracks renewals.
 
 **Key actions:**
 - **Submit Contract for Review** — type, counterparty, value, effective and expiry dates, and optionally **Related Matter**. Creates `[MSA] … -- Contract Review`.
-- Read-only: contract details, renewals grouped by 30/60/90 days, signing authority check, and a terms check against your playbook.
+- Read-only: contract details, renewals grouped by 30/60/90 days, signing authority check, and a terms check. The terms check lists the clauses your Contract Standards say an attorney must review for that type of contract. It doesn't read the contract's text, so it doesn't say whether a clause in the contract differs from your standards; that review is your attorney's.
 
 **Example:** submit an MSA with "Ad Agency LLC" for $12,000, related to an open matter. CLAUSE creates the contract issue and confirms "An audit comment has been posted to this matter". The matter gets "[CLAUSE] Contract review submitted: MSA with Ad Agency LLC ($12,000)".
 
@@ -146,21 +147,25 @@ Actions that change a matter, or create a hold, contract or invoice for one, pos
 
 **Key actions:**
 - **Create Regulatory Alert** — regulation, jurisdiction, change type, effective date. Creates `[REGULATORY] AMENDED -- …`, status Identified.
-- **Issue Litigation Hold** — related matter, custodians, scope, date range. Creates `[HOLD] Litigation Hold -- <matter>`, priority Highest.
+- **Issue Litigation Hold** — related matter, custodians, scope, date range. Creates `[HOLD] Litigation Hold -- <matter>`, priority Highest. The hold issue's description tells custodians how to acknowledge it.
+- **Acknowledge Litigation Hold** — a custodian asks SENTINEL to acknowledge a hold by its issue key ("Acknowledge litigation hold <key>"). SENTINEL recognises them from their Atlassian account, so custodians don't need to be on the Legal team. Anyone who isn't a custodian on that hold is told so. Acknowledging twice changes nothing. The hold gets a comment: "[SENTINEL] Acknowledged by <name> (<date>)."
+- **Record Hold Acknowledgment** — a Legal team member records that a custodian acknowledged another way, for example by email, with an optional note on how it was received. The hold gets a comment saying who recorded it.
 - **Manage Filing Deadlines** — with filing details it creates `[FILING] … (Due: date)` with reminders 30, 14, 7, 3 and 1 days before; with no details it lists upcoming and overdue filings. The list still shows an empty "Please review" card; confirming it only lists, nothing is created.
-- Read-only: regulatory overview by jurisdiction and status, and hold acknowledgment status with escalation flags.
+- Read-only: regulatory overview by jurisdiction and status, and hold acknowledgment status: who has acknowledged (by themselves, or recorded by a team member), who is still outstanding, and escalation flags.
 
 **Example:** a hold on a matter for three custodians creates a hold issue (status Issued, each custodian "Pending") and posts "[SENTINEL] Litigation hold issued: 3 custodians" on the matter. Hold status then reports "Acknowledgment Progress: 0 / 3 Custodians … Escalations (Past 48h Threshold): 0". A filing due in three months appears in the filing list with its days remaining.
 
-**Setup:** Legal Team membership.
+**Setup:** Legal Team membership, except for custodians acknowledging their own hold.
 
-**Tips:** the hold comment and the GOV event give only the number of custodians, not their names.
+**Escalation and reminders:** a daily check posts one "HOLD ESCALATION" comment on a hold when custodians are still outstanding after the acknowledgment threshold (48 hours by default), naming them. After that it posts at most one "HOLD REMINDER" a week, and nothing once everyone has acknowledged. Filing reminders work the same way: each reminder, and the overdue notice, is posted once on the filing issue rather than every day.
+
+**Tips:** the hold comment and the GOV event give only the number of custodians, not their names. Name custodians by their exact display name or email when you issue a hold, so SENTINEL can recognise them when they acknowledge.
 
 ### LEDGER — outside counsel spend
 **Role:** records outside counsel invoices and reports spend.
 
 **Key actions:**
-- **Submit Invoice for Review** — firm, matter, amount, period, fee arrangement. Creates `[BILLING] … -- $2,400 (2026-11)`. If Outside Counsel & Billing lists approved firms, a firm on the list is saved with the list's spelling. A firm that isn't on the list is still accepted, and LEDGER asks you to confirm it.
+- **Submit Invoice for Review** — firm, matter, amount, period, fee arrangement. Creates `[BILLING] … -- $2,400 (2026-11)`. If Outside Counsel & Billing lists approved firms, a firm on the list is saved with the list's spelling. A firm that isn't on the list is still accepted, and LEDGER asks you to confirm it. An invoice counts as already recorded only when the firm, matter, period and amount all match one LEDGER has; then LEDGER adds a comment to that invoice instead of creating a second one, and tells you nothing else on it changed. A second invoice from the same firm for the same period with a different amount or matter is recorded as a new invoice.
 - Read-only: spend report, billing audit (flags invoices well above a firm's average) and department KPIs.
 
 **Example:** a $2,400 hourly invoice for a matter creates a billing issue and posts "[LEDGER] Invoice recorded: Test Counsel LLP $2,400 for 2026-11" on the matter. The billing audit then reports total spend and invoice count, with any anomalies.
@@ -172,7 +177,7 @@ Actions that change a matter, or create a hold, contract or invoice for one, pos
 ### BENCH — setup and health
 **Role:** answers setup questions and reports the app's health and cross-app status.
 
-**Key actions:** status (configuration health, onboarding, peer apps, GOV access), the cross-app event log, and peer registration, which appears on the Ecosystem tab.
+**Key actions:** status (configuration health, onboarding, peer apps, GOV access), the cross-app event log, and peer registration.
 
 **Example:** asked for status, BENCH reports whether onboarding is complete, whether it has write access to GOV with its registration issue and the events it has written, and the peer Kindo apps registered in GOV.
 
@@ -200,7 +205,7 @@ After steps 2–5, the matter carries one comment from each agent — ATTICUS, S
 3. Ask SENTINEL for the regulatory overview and the filing list; both include the new records.
 
 ### When something goes wrong
-- **The same request repeated within two minutes** returns the first record instead of creating a duplicate: "The matter you requested was already created as KLG-…".
+- **The same request sent twice within two minutes** (Rovo sometimes re-sends a confirmed request) creates only one record. The agent returns the record it already made and answers as it did the first time, for example "Created matter KLG-…".
 - **An issue outside KLG** is refused: "I am only authorized to read and update issues within the Legal project (KLG)." The other issue is left unchanged.
 - **Missing configuration** doesn't fail; the agent tells you what to set up (see CLAUSE and ATTICUS).
 
@@ -208,7 +213,7 @@ After steps 2–5, the matter carries one comment from each agent — ATTICUS, S
 
 Cross-app integration needs **Kindo Governance**, which creates and owns the GOV project. Without it, Kindo Legal works fully on its own, and BENCH says: "Install Kindo/Governance to enable cross-app integration."
 
-When Kindo Governance is installed, a `GOV` project exists and Kindo Legal registers itself there on install. Other Kindo apps register in the same project, and BENCH lists them.
+When Kindo Governance is installed, a `GOV` project exists and Kindo Legal registers itself there on install. Other Kindo apps register in the same project. Get Started, Configure → Ecosystem and BENCH list them from GOV as it is now, so an app installed later shows up there too.
 
 **What Kindo Legal sends.** Issuing a litigation hold posts a GOV issue titled `[EVENT] litigation_hold_issued — from kindo-legal`, labelled `ecosystem-event`, `event-litigation_hold_issued` and `source-kindo-legal`. It carries the hold and matter keys, scope, date range and the custodian count. Kindo Legal also sends `contract_executed` and `regulatory_filing_submitted` when a contract or filing issue reaches a signed or filed status.
 
@@ -253,20 +258,20 @@ Use the agent switcher at the top of the Rovo chat panel and search "ATTICUS (Ki
 **The Dashboard shows zeros.**
 It only shows records the agents created. Create a matter through ATTICUS and click **Refresh**.
 
-**"No matching counsel was found in your panel…"**
-No approved firms are set up for that matter type and jurisdiction. Add firms on Outside Counsel & Billing.
+**"No firm on the panel lists …"**
+No approved firm's practice areas match that matter type. Add firms, or their practice areas, on Outside Counsel & Billing.
 
 **"Delegation of authority rules are not currently configured" / "no standard NDA terms configured".**
 Contract Standards is empty. Fill it in; the Get Started check "Contract standards set" turns green.
 
-**"The matter you requested was already created as KLG-…"**
-You sent an identical request shortly after the first. That's the duplicate guard working; use the existing issue.
+**"This request matches open matter KLG-…, so no new matter was created."**
+An open matter already matches your request, so ATTICUS added a comment to it instead of creating another. Nothing else on that matter changed. Update it with ATTICUS, or ask for a separate matter with a different description. CLAUSE, SENTINEL and LEDGER answer the same way for a matching contract review, regulatory alert or invoice.
 
 **"I am only authorized to read and update issues within the Legal project (KLG)."**
 The agents only touch issues in the Legal project. Use the issue's own app or Jira for issues elsewhere.
 
 **The Ecosystem tab says "Standalone mode" but other Kindo apps are installed.**
-The tab only lists apps registered through BENCH. Ask BENCH for status to see every peer registered in GOV.
+The tab lists the Kindo apps registered in the GOV project, which needs Kindo Governance. Check that Kindo Governance is installed, then reopen the tab, or ask BENCH for status to see what is registered in GOV.
 
 **A matter shows Closed in ATTICUS but To Do in Jira.**
 Expected: matter status is tracked by the app, not by the Jira workflow.

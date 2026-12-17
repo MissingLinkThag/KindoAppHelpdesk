@@ -108,6 +108,15 @@
       return '<div class="sx-video sx-video--none"><span class="sx-video__icon">' + ICON.play + '</span>' +
         '<div><strong>Demo video coming soon</strong><span>For now, walk through the <a href="../' + a.dir + '/">setup page</a> with the customer.</span></div></div>';
     }
+    if (a.video.file) { // a Help Center video in assets/videos/, played with a plain <video> like the setup pages
+      var src = '../assets/videos/' + encodeURIComponent(a.video.file);
+      return '<div class="sx-video-wrap"><figure class="app-video">' +
+        '<video controls muted playsinline preload="metadata" poster="' + src + '.jpg" width="1920" height="1080">' +
+        '<source src="' + src + '.mp4" type="video/mp4">' +
+        '<p>Your browser can\'t play this video. <a href="' + src + '.mp4">Download the video (MP4)</a>.</p></video>' +
+        '<figcaption>' + esc(a.video.title) + '</figcaption></figure>' +
+        '<a class="sx-more" href="../' + a.dir + '/">More on the setup page</a></div>';
+    }
     return '<div class="sx-video-wrap"><button type="button" class="sx-video" data-video="' + esc(a.video.id) + '" data-title="' + esc(a.video.title) + '">' +
       '<span class="sx-video__icon">' + ICON.play + '</span>' +
       '<span><strong>Play demo: ' + esc(a.video.title) + '</strong><span>Short guided walkthrough in the product</span></span></button>' +

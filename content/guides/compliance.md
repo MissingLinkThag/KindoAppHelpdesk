@@ -39,9 +39,9 @@ Go to **Jira settings → Apps → Kindo/Compliance → Get Started**. The page 
 | **Compliance project created** | — | Done on install. It shows "Project: KCC". |
 | **Activate a framework** | "None active" | Configure → **Frameworks** → **Activate** on the standard you need. |
 | **Add your team** | "No team yet" | Configure → **Your Team** → add at least one person. |
-| **Connect your projects** | "Tell us which Jira projects to scan" | Configure → **Your Projects** → **Monitor** the projects that hold compliance work. |
+| **Connect your projects** | "No projects chosen yet" | Configure → **Your Projects** → **Monitor** the projects that hold compliance work, then **Save**. The step is complete once at least one Jira project is chosen, and it names the projects being monitored. |
 
-The footer lists other Kindo apps found on the site, for example "Other Kindo apps: Kindo Governance".
+The footer lists the other Kindo apps currently registered in Kindo/Governance's GOV project, for example "Other Kindo apps: Kindo Governance". The list is read from GOV each time the page loads, so an app installed or removed later shows up here without any setup.
 
 While the database setup is still running, or if it stopped on an error, a **Finishing setup** message shows how far it got. Setup retries by itself in the background and once a day. **Retry setup** starts it again now; reload the page after a minute or two to see the result.
 
@@ -53,7 +53,7 @@ Configure has three tabs, **Your Team**, **Frameworks** and **Your Projects**, p
 
 This is the compliance team directory. It is used to assign control owners, not to control access. Until you add people the tab says "No team members yet. Add your compliance team so control owners can be assigned. The app works without it."
 
-To add someone, fill in **Email or Account ID**, optionally **Display Name**, and a **Role**:
+To add someone, enter their email address, optionally a **Display Name**, and a **Role**. Kindo/Compliance adds the Jira user whose email matches exactly; if no one matches, it says so and adds nobody. Choose the role:
 
 - Chief Compliance Officer
 - Compliance Analyst (the default)
@@ -62,7 +62,7 @@ To add someone, fill in **Email or Account ID**, optionally **Display Name**, an
 
 Then click **Save**. **Reset to Defaults** clears your changes.
 
-New KCC issues are assigned to the KCC project lead.
+A corrective action's issue is assigned to the owner you name. Other new KCC issues are assigned to the KCC project lead.
 
 ### Frameworks
 
@@ -73,7 +73,11 @@ Four frameworks come with the app:
 | HIPAA Security Rule | 45 CFR Parts 160, 162, 164 | 18 |
 | ISO 27001:2022 | 2022 | 93 |
 | PCI-DSS v4.0 | 4.0 | 48 |
-| SOC 2 Type II | 2017 (TSP Section 100) | 64 |
+| SOC 2 Type II | 2017 (TSP Section 100) | 60 + 4 Kindo supplementary |
+
+**Kindo supplementary controls.** SOC 2 also has four controls Kindo added that are not part of the AICPA Trust Services Criteria: KS-ENC (encryption in transit and at rest), KS-VULN (vulnerability management), KS-PENTEST (penetration testing) and KS-INSURANCE (insurance coverage). The agents show them with the label **Kindo supplementary**, and they never count toward compliance: readiness, gap counts, coverage, risk scores and audit scope all leave them out. The **Include Kindo supplementary controls** button on the SOC 2 row is **On** by default; turn it **Off** to hide them from lists and agent replies. Their evidence is kept.
+
+You can name a built-in framework the way people usually write it: "SOC 2", "ISO 27001" and "PCI DSS" are understood as the built-in SOC 2 Type II, ISO 27001:2022 and PCI-DSS v4.0.
 
 As the banner says, seeded is not the same as active. A built-in framework shows **Seeded** until you click **Activate**, then **Active** with a **Deactivate** button. The agents only work with active frameworks. For example, asking GAUGE about an inactive framework returns `NOT_FOUND: No active framework matches 'HIPAA'.`
 
@@ -89,7 +93,7 @@ The tab shows when the last scan ran and how many projects and spaces it found. 
 
 ### Advanced Configuration
 
-**Control Ownership.** Assign an owner to a control or group of controls with **Control Code or Group** and **Owner Name or Account ID**. It starts as "No control owners assigned yet."
+**Control Ownership.** Assign an owner to a control or group of controls: enter the **Control Code or Group** and the owner's name. It starts as "No control owners assigned yet."
 
 **Evidence & Testing.** These are the defaults:
 
@@ -114,15 +118,21 @@ The tab shows when the last scan ran and how many projects and spaces it found. 
 | Finding Severity SLA: Observation | 180 days |
 | RELIC Prep Automation Lead Time | 30 days |
 
-**Connected Apps.** **Governance Integration** is **On** unless an admin turns it off. When it is off, Kindo Compliance sends no events to GOV and ignores events from other Kindo apps; click the button, then save the section. **Registered Peer Apps** lists the other Kindo apps on the site, with their status and when each was last seen (for example "Kindo Governance — Active"). **Cross-App Evidence Sources** reads "No evidence sources configured. Connect peer apps first." until you set one up.
+RELIC uses these settings:
+
+- **Audit Types.** RELIC accepts the audit types listed here, in any letter case. Asking for a type that isn't listed returns an error that names the types you can use.
+- **Finding Severity SLA.** When you create a corrective action without a target date, its due date is the finding's created date plus the SLA days for the finding's severity. The corrective action's issue gets that date as its Jira due date.
+- **RELIC Prep Automation Lead Time.** When an audit's planned start is this many days away or fewer, the daily check posts an audit-prep reminder on the audit's issue, once per audit: when the audit starts, the number of open findings and how much evidence expires before the audit.
+
+**Connected Apps.** **Governance Integration** is **On** for new installations; an existing installation keeps the setting it had. It only acts when Kindo/Governance's GOV project exists. When it is off, Kindo Compliance sends no events to GOV and ignores events from other Kindo apps; click the button, then save the section. **Registered Peer Apps** lists the other Kindo apps installed and registered in the GOV project, read from GOV each time you open the page (for example "Kindo Governance — Active"). **Cross-App Evidence Sources** reads "No evidence sources configured. Connect peer apps first." until you set one up.
 
 ## 4. Dashboard
 
 Open **Jira settings → Apps → Kindo/Compliance**. Use **Refresh** to reload the figures and **Configure** to go to the settings.
 
 - **Active Standards**: the number of active frameworks ("No standards activated" when there are none).
-- **Requirements**: the controls in your active frameworks and how many have evidence, for example "0% Covered — 0 covered, 64 gaps" with only SOC 2 Type II active.
-- **Proof Collected**: how much of the evidence on file is still in date, with a status (for example "100% On Track"). It says "No standards configured" while no framework is active, and "No evidence collected" when a framework is active but nothing has been collected. It measures freshness, not coverage: one valid record shows 100% even while **Requirements** shows 0% covered, so use **Requirements** to judge coverage.
+- **Requirements**: the controls in your active frameworks (Kindo supplementary controls aren't counted). The percentage is the share marked **Effective**, and the line under it reads "<n> effective · <n> with current evidence · <n> gaps": effective controls are the ones marked implemented, "with current evidence" counts controls that have in-date evidence, and gaps are controls not implemented. Evidence alone doesn't make a control effective. With only SOC 2 Type II active and nothing done yet it shows "0% Effective" and "0 effective · 0 with current evidence · 60 gaps".
+- **Proof Collected**: how much of the evidence on file is still in date, with a status (for example "100% On Track"). It says "No standards configured" while no framework is active, and "No evidence collected" when a framework is active but nothing has been collected. It measures freshness, not coverage: one valid record shows 100% even while **Requirements** shows 0% Effective, so use **Requirements** to judge progress. The card's subtitle reads "Share of evidence that is current".
 - **Issues Found**: findings from active audits ("No active audits" when there are none).
 - **How Ready Are You?**: readiness for each active framework. Until you activate one, it says to go to Configure.
 - **What Needs Attention**:
@@ -135,7 +145,7 @@ Open **Jira settings → Apps → Kindo/Compliance**. Use **Refresh** to reload 
 
 To talk to an agent, open **Ask Rovo** in Jira, open the agent menu at the top of the chat panel and search for the agent's name, for example "CANON (Kindo Compliance)". If you have several Kindo apps, each has its own KNOT; pick **KNOT (Kindo Compliance)**. Typing an @mention in the message box does not switch agents.
 
-Actions that change data show a **Please review** card first. The card's title is the action's name. Check the values on the card and click **Confirm** once. Rovo sometimes shows the same card two or three times; see Troubleshooting.
+Actions that change data show a **Please review** card first. The card's title is the action's name. Check the values on the card and click **Confirm** once. Rovo sometimes shows the same card two or three times; see Troubleshooting. If Rovo sends the same request twice, the agent doesn't make a second record: it returns the record it already made and answers as it did the first time. If the first request is still running, the agent says it is working on the record and that it will appear in Jira in a moment.
 
 Agent profiles in Rovo do not list actions. Actions that only read data show no card, so they are described below by what they do.
 
@@ -153,7 +163,7 @@ Agent profiles in Rovo do not list actions. Actions that only read data show no 
 Control counts in every agent cover active frameworks only.
 
 **Examples**
-- With SOC 2 active, a gap analysis lists all 64 controls and how many are covered.
+- With SOC 2 active, a gap analysis lists its 60 controls and how many are covered. It lists the 4 Kindo supplementary controls apart, under "Supplementary (not counted)", unless they are turned off in Configure.
 - When every high and critical gap already has an open gap issue, gap analysis reports them as open with 0 to create, and creates nothing.
 - Asking to move control CC8.1 to in progress returns `not_implemented → in_progress`.
 
@@ -164,7 +174,8 @@ Control counts in every agent cover active frameworks only.
 **Suggested prompts:** "Check evidence expiry status", "Collect evidence for a control", "Show control testing status"
 
 **Key actions**
-- Collect evidence for a control.
+- Collect evidence for a control, or for several at once: name them together (for example "CC6.1 and CC6.8") and VIGIL records the evidence once on each of them. They share one expiry date, and superseding the evidence supersedes it on all of them.
+- Evidence is also copied to the equivalent controls in your other **active** frameworks, through the built-in crosswalks; VIGIL names the control it was satisfied through. Inactive frameworks get no copies. A framework you activate later picks up the evidence already on its equivalent controls.
 - **Record Control Test**.
 - Check a control's evidence.
 - **Supersede Evidence** with a newer record.
@@ -182,7 +193,7 @@ Control counts in every agent cover active frameworks only.
 **Suggested prompts:** "Are we ready for the audit?", "Create a corrective action", "Create an audit engagement"
 
 **Key actions** (card titles)
-- **Create audit engagement**
+- **Create audit engagement**. The audit type must be one of the types on Configure → Advanced → **Audit Configuration**. Each audit gets its own issue in the Compliance project, and the issue's summary shows the audit type, the frameworks and the planned dates.
 - **Create audit finding**
 - **Create Corrective Action**
 - **Update Corrective Action Status**
@@ -214,8 +225,8 @@ RELIC can also, without a card:
 - Compliance dashboard (coverage for each active framework).
 - Risk score for a framework. You can name the framework by its display name.
 
-**Example:** with SOC 2 Type II active and none of its 64 controls implemented, the risk score is **88, critical**. The factors listed are:
-- unimplemented controls by severity (21 medium, 32 high, 11 critical);
+**Example:** with SOC 2 Type II active and none of its 60 counted controls implemented or covered by evidence, the risk score is **critical**. The factors listed are:
+- unimplemented controls by severity (20 medium, 31 high, 9 critical);
 - uncovered controls.
 
 A higher score means more risk. If a framework can't be scored, GAUGE reports it as not assessed rather than giving a score.
@@ -228,7 +239,7 @@ GAUGE reports and never states that you are compliant.
 
 **Key actions**
 - Show the current configuration, including active frameworks.
-- Platform health, including the KCC project and any connected Kindo apps on the GOV project.
+- Platform health, including the KCC project and the other Kindo apps registered on the GOV project right now.
 
 **Tip:** the Configure page is the quickest place to change settings.
 
@@ -237,9 +248,9 @@ GAUGE reports and never states that you are compliant.
 ### Happy path: audit to closed corrective action
 
 1. Activate the framework in Configure → Frameworks.
-2. RELIC: **Create audit engagement**. This creates a KCC issue and the audit starts in planning.
+2. RELIC: **Create audit engagement**. This creates a new KCC issue for this audit, with its planned dates in the summary, and the audit starts in planning.
 3. RELIC: **Create audit finding**. This creates a KCC issue with a finding code in the form F-XXXX-001. The audit moves to in progress.
-4. RELIC: **Create Corrective Action** with an owner and target date. This creates a KCC issue. The finding moves to in remediation and the corrective action starts as not_started.
+4. RELIC: **Create Corrective Action** with an owner and, optionally, a target date. Without a target date, the due date comes from the finding severity's SLA in Configure → Advanced → **Audit Configuration**. This creates a KCC issue assigned to the owner, with the due date set. The finding moves to in remediation and the corrective action starts as not_started.
 5. RELIC: **Update Corrective Action Status** to in_progress, then to complete.
 6. RELIC: **Verify Corrective Action** with result effective. The corrective action becomes verified and its issue moves to Done. The finding closes and its issue moves to Done.
 7. When the audit's last finding closes, RELIC says all findings are closed and adds a comment to the audit issue. The audit stays open until the auditor closes it.
@@ -261,6 +272,12 @@ The app ignores a backward or sideways move:
 
 In those cases the Jira column and the app status no longer match, so move the issue back. Restart rework through RELIC, not by dragging.
 
+### Daily checks
+
+Once a day Kindo Compliance checks for expiring or expired evidence, overdue control tests, overdue policy reviews and overdue corrective actions. Each condition raises one `[Attention]` issue in the Compliance project and keeps it while the condition holds; when something new turns up, it adds a comment to that issue instead of opening another. If someone closes an alert while the condition still holds, the alert comes back after 7 days, or sooner if something new turns up.
+
+The daily check also posts the audit-prep reminder on upcoming audits (see Configure → Advanced → **Audit Configuration**).
+
 ### What happens when something goes wrong
 
 - **Verifying too early.** Verifying a corrective action that isn't complete is refused: `CA status is 'not_started'. Only a 'complete' corrective action can be verified.`
@@ -274,7 +291,7 @@ In those cases the Jira column and the app status no longer match, so move the i
 
 Cross-app integration needs **Kindo Governance**, which creates and owns the GOV project. Without it, Kindo Compliance works fully on its own, and KNOT says: "Install Kindo/Governance to enable cross-app integration."
 
-When a **GOV** project exists (it is created by Kindo Governance), Kindo Compliance registers itself there and shares events as GOV issues labelled `ecosystem-event`. Configure → Advanced → **Connected Apps** shows the peer apps it has found. Turning **Governance Integration** off there stops both sending and receiving events. Without GOV, the app works on its own.
+When a **GOV** project exists (it is created by Kindo Governance), Kindo Compliance registers itself there and shares events as GOV issues labelled `ecosystem-event`. Configure → Advanced → **Connected Apps**, Get Started and KNOT list the other Kindo apps as they are registered in GOV now. **Governance Integration** is on for new installations (an existing installation keeps its setting) and only acts when Kindo/Governance's GOV project exists. Turning it off in **Connected Apps** stops both sending and receiving events. Without GOV, the app works on its own.
 
 **Events sent**
 
@@ -345,9 +362,9 @@ Anyone with a Kindo Compliance license can still use the agents in Rovo chat. A 
 **Get Started still shows a step as not done after you changed Configure.**
 - Fix: click **Refresh Checks**.
 
-**Proof Collected shows 100% while Requirements shows 0% covered.**
+**Proof Collected shows 100% while Requirements shows 0% Effective.**
 - Cause: Proof Collected measures whether the evidence you have is in date, not how many controls it covers.
-- Fix: use **Requirements** (covered vs gaps) for coverage.
+- Fix: use **Requirements** (effective, with current evidence, gaps) to judge progress.
 
 **An admin page still looks the same after an app update.**
 - Cause: a Jira tab that was already open can keep showing the page from before the update, even when you navigate to it again.

@@ -48,7 +48,7 @@ When all seven pass, the page reads "All checks passed — Your governance platf
 
 Every row also suggests a question to ask WALDO, such as "Ask WALDO to prioritize which components to classify first".
 
-**Seeing which Kindo apps are connected:** "Peer apps connected" counts as complete whatever number it shows. Each connected Kindo app registers itself in GOV as an "App Registration" issue, so look there (or ask WALDO to discover peer apps) for the current list. The same applies to the **Registered Peer Apps** list on Configure → Ecosystem.
+**Seeing which Kindo apps are connected:** "Peer apps connected" counts as complete whatever number it shows, because Kindo/Governance also works on its own. Each Kindo app registers itself in GOV as an "App Registration" issue, and the count is read from those issues as they are now, so an app installed or removed since Kindo/Governance was installed is counted correctly. The **Registered Peer Apps** list on Configure → Ecosystem and WALDO's peer app discovery read the same issues. Peer apps are read only from the GOV project Kindo/Governance created.
 
 ### Starter policies
 
@@ -62,8 +62,8 @@ Open **Configure App** from Get Started, or the Configure page for Kindo/Governa
 
 This is the list of people who review governance decisions and approve risk classifications. Team members can create and change governance records through the agents. When you save, emails are matched to Atlassian accounts.
 
-- **Fields:** Email or Atlassian Account ID, Display Name, and Role. The roles are **Admin**, **Reviewer** and **Auditor**; the default is Reviewer.
-- **Default:** the person who installed the app, listed as "App installer", with the Admin role.
+- **Fields:** the person's email, Display Name, and Role. The roles are **Admin**, **Reviewer** and **Auditor**; the default is Reviewer.
+- **Default:** the person who installed the app, shown by name, with the Admin role.
 - **What to change:** add the people who own AI and application risk. Without a team, "all governance actions default to site admins — nobody is specifically accountable."
 
 ### Risk Tiers
@@ -90,6 +90,8 @@ This tab sets the trust score thresholds, the decay rate and the violation sever
 | Red | below the Yellow threshold |
 | Decay Rate (points per day without a positive signal) | 2 |
 | Alert Threshold (score below which a notification is sent) | 40 |
+| Drift Threshold (points, 1–100) | 15 |
+| Drift Window (days, 1–90) | 7 |
 | Violation weights: Critical / High / Medium / Low | 35 / 20 / 10 / 5 |
 
 The stored trust score is the component's score of record, and trust events adjust it:
@@ -99,6 +101,8 @@ The stored trust score is the component's score of record, and trust events adju
 - A neutral event leaves the score unchanged.
 
 The score always stays between 0 and 100. EMBER can also show a five-factor model of the score as advice; that model never replaces the stored score.
+
+The **Drift** settings apply to Kindo agents and agents you register with CENSUS. EMBER flags an agent when its trust score drops by more than the Drift Threshold within the Drift Window, and clears the flag when the score recovers. With the defaults, an agent is flagged when its score falls more than 15 points in 7 days. See the Dashboard's **Trust drift** section (section 4).
 
 ### Framework
 
@@ -115,25 +119,33 @@ This tab shows the active framework, "Generalized KGF", version 1.0, status Appl
 
 | Setting | Default |
 |---|---|
-| Auto-Scan Interval | Weekly |
+| Auto-Scan Interval (Daily, Weekly or Manual Only) | Weekly |
 | Include Patterns (project key patterns, comma-separated) | `*` |
 | Exclude Patterns | empty |
 | Shadow AI Detection (marks apps found by the scan that aren't Kindo apps) | on |
-| Sensitivity | Medium |
+| Sensitivity (Low, Medium or High) | Medium |
 
-**Last Scan** shows the result of the most recent scan, for example "Found 28 projects, 27 apps". **Scan Now** runs a scan immediately.
+Every scan follows these settings, whether it runs on install, on schedule, from **Scan Now** or when you ask WALDO to rescan:
+
+- **Auto-Scan Interval:** a scan runs automatically once the last scan is older than the interval. With Manual Only, scans run only when you ask for one.
+- **Include and Exclude Patterns:** only projects whose keys match an include pattern and no exclude pattern are scanned. The GOV project and the other Kindo apps' projects are always kept.
+- **Shadow AI Detection and Sensitivity:** with detection on, the scan marks installed apps that aren't Kindo apps as Shadow AI. **High** marks every such app; **Medium** marks those whose name or description uses common AI terms; **Low** uses a shorter list of AI terms. With detection off, no app is marked. Kindo apps are never marked.
+
+**Last Scan** shows when the most recent scan ran and its result, for example "Found 28 projects, 27 apps", and the date of the next automatic scan. **Scan Now** runs a scan immediately. If a scan has just run or is still running (within about two minutes), Scan Now doesn't start another one; you get the result of that scan.
 
 ### Ecosystem
 
-This tab shows "GOV Project: GOV", a **Registered Peer Apps** list, and three **Cross-App Data Sharing** toggles, all on by default:
+This tab shows "GOV Project: GOV", a **Registered Peer Apps** list (see "Seeing which Kindo apps are connected" in section 2), and three **Cross-App Data Sharing** toggles:
 
-- Share risk tier changes with peers (risk_tier_changed)
+- Share the component catalog and risk tier changes with peers (component_catalog_updated, risk_tier_changed)
 - Share policy approvals and retirements (policy_approved_retired)
 - Share security incidents from trust events (security_incident)
 
+All three are on for a new install. Upgrading keeps the settings you already have. Events are posted only to the GOV project that Kindo/Governance created; if that project doesn't exist, nothing is posted.
+
 Saving shows "Saved — Ecosystem settings saved successfully."
 
-With a toggle off, the change is still recorded as a comment on the component's GOV issue, but no event is posted. The agents cannot see or change these toggles; use this tab.
+With a toggle off, the change is still recorded as a comment on the component's GOV issue, but no event is posted. The agents cannot change these toggles; use this tab.
 
 ## 4. Dashboard
 
@@ -151,23 +163,52 @@ Open the Kindo/Governance app page under Jira admin settings. The panels load wh
 
 New and discovered components start at a trust score of 100 and show as Green. With the default weights, a critical trust event brings a component to 65, which shows as Yellow.
 
+**Overdue review alerts.** A daily check opens a "[Review Overdue]" issue in GOV for each governed component whose review date has passed, and a "[Policy Review Overdue]" issue for each active policy past its review date. Each alert is raised once and stays open while the review is overdue; it is not repeated every day. If someone closes an alert while the review is still overdue, a new alert is raised 7 days later.
+
+### Agent score history and trust drift
+
+Kindo/Governance records one trust score per agent per day, for Kindo agents (the Kindo apps found by the scan) and the agents you register with CENSUS. Each agent's tier is the one on its component record.
+
+The **Trust drift** section lists the open drift flags: each agent's name, its score before the drop and its lowest score since, its GOV issue and when it was flagged. An agent is flagged when its trust score drops by more than the Drift Threshold within the Drift Window (defaults: more than 15 points in 7 days; set in Configure → Trust Scoring). The check runs daily; **Check drift now** runs it straight away.
+
+When an agent is flagged, EMBER opens one "[DRIFT]" issue in GOV for it, assigned to the agent's owner when it has one, listing the trust events that moved the score. If the score keeps falling by another full threshold, EMBER adds a comment. When the score is back within the threshold of where it started, EMBER comments that the flag is cleared. A later drop on the same agent is commented on the same issue.
+
+### Board report
+
+The **Board report** section builds a report for Kindo agents and agents you register. Choose a period (**This quarter**, **Last 30 days**, **Last 90 days** or **Last 12 months**) and click **Generate report**. It shows:
+
+- **Agents by tier:** the number of agents in T1–T4 and unclassified.
+- **Trust scores and trend:** the average score now and at the start of the period, how many agents are falling or rising, and each agent's score and change. The trend uses the daily score records, so it fills in as days pass.
+- **Drift flags:** open flags, and how many were raised and cleared in the period.
+- **Policy coverage:** active, draft and overdue-for-review policies, and any tier without an active policy.
+- **Open findings:** open findings received from Kindo/Compliance, when it is installed.
+
+Print the page, or copy the **Text version** below the report into your board pack. When you ask VISTA for a board report, it includes the same agent posture.
+
 ## 5. Agents
 
 Open **Ask Rovo** and use the agent switcher at the top of the chat panel. Search for the agent's name, for example "CENSUS"; an @mention in the chat does not switch agents. Before any action that changes a record, a **Please review** card appears showing the inputs; nothing is written until you confirm it. Read-only actions run without a card and are described below by what they do.
+
+- **Names, not IDs:** agent replies, GOV issue text and the admin pages show people by name.
+- **Repeated requests:** if Rovo sends the same create request twice, for example when an action takes a while, the agent returns the record it already made instead of a second copy, and replies as it did the first time.
+- **Settings:** when you ask CENSUS, EMBER or WALDO about a setting, such as the risk tiers, review frequencies or trust thresholds, the agent reads the current configuration first and answers from it.
 
 ### CENSUS — component registry
 
 - **Write actions:** **Register governed component** and **Update component** (tier, owner, other details).
 - **Read actions:** get a component, list the registry, list reviews due.
 - **Example:** ask CENSUS to register "Invoice Bot 2.4.0". It creates a GOV issue "[Governed Component] Invoice Bot 2.4.0" with an advisory tier of T1 and a trust score of 100. Move it to T2 with a reason, and the change is a comment on that issue, for example: "Risk tier set to T2 (was T3) by CENSUS. Reason: …". The issue's tier label changes to `t2`, and a risk_tier_changed event is posted.
-- **Owner:** the component's owner is the assignee of its GOV issue. Give the owner as a name, email or Atlassian account. When the owner changes, CENSUS reassigns the issue and adds a comment about the change.
+- **Owner:** the component's owner is the assignee of its GOV issue. Give the owner as a name or email. When the owner changes, CENSUS reassigns the issue and adds a comment about the change.
+- **Status:** the component's GOV issue follows the component's status: an active component's issue stays in To Do, under review moves it to In Progress, and decommissioned moves it to Done.
+- **AI agents:** when you register a component of type agent, CENSUS asks for its tools, knowledge scope, web search and creator. Give the creator as a person's name, or "me". If no one or more than one person matches, CENSUS asks you who you mean. The GOV issue shows the creator by name.
 - **Tip:** give a reason with every tier change. It is written into the comment and into the event that peer apps receive.
 
 ### EMBER — trust scoring
 
 - **Write action:** **Log trust event**.
-- **Read actions:** get a trust score, check drift, list trust signals.
+- **Read actions:** get a trust score, check drift (including the trust-score drift and open drift flags for Kindo agents and agents you register; see section 4), list trust signals.
 - **Scoring:** the stored trust score is the score of record. Each logged event adjusts it by the severity weights set in Configure → Trust Scoring (see section 3).
+- **Audit trail:** each logged event is commented on the component's GOV issue, for example "Trust event logged by EMBER: policy violation, high, negative. … Trust score 100 → 80 (trusted). Logged by <name>." For a critical event, the incident comment below takes its place.
 - **Example:** log a critical policy_violation against a component with a score of 100. With the default weights the score goes to 65, which is provisional (Yellow). EMBER opens an "[INCIDENT] Critical trust event escalated — <component>" issue, comments on the component's issue "Critical trust event escalated to incident …", links the two issues with Relates, and posts a security_incident event.
 - **Tip:** EMBER accepts only its own set of event types. For example, policy_violation is accepted and security_violation is not. Ask EMBER which types it accepts.
 
@@ -175,7 +216,7 @@ Open **Ask Rovo** and use the agent switcher at the top of the chat panel. Searc
 
 - **Write actions:** **Create governance policy**, **Update governance policy**, **Approve governance policy**, **Set data classification** and **Create access rule**.
 - **Read actions:** classify data from a description, list policies, check access, list exceptions.
-- **Policy lifecycle:** draft → active → retired. A new policy is always a draft. It becomes active only through Approve governance policy.
+- **Policy lifecycle:** draft → active → retired. A new policy is always a draft. It becomes active only through Approve governance policy. The policy's GOV issue follows its status: a draft stays in To Do, an active policy moves to In Progress, and a retired policy moves to Done.
 - **Who approves:** only the signed-in user can approve, and only if they are on the governance team (Configure → Team) with the Admin or Reviewer role. The agents never approve a policy for anyone.
 - **Example:** a new policy is created as a draft and no event is posted. Approving it with notes adds a comment ("Policy approved by DECREE — now active. status: "draft" → "active" Approval notes: …") and posts a policy_approved_retired event. Retiring a policy posts the same event.
 - **More examples:** classifying "customer invoice amounts and billing emails" returns **confidential**, and setting that classification on a component adds a comment to its issue. An access check against an access rule returns, for example, "requires_approval" with the matching rule.
@@ -183,7 +224,7 @@ Open **Ask Rovo** and use the agent switcher at the top of the chat panel. Searc
 
 ### VISTA — reporting
 
-VISTA is read-only. It produces a governance dashboard summary, a risk posture report, a board report, trends, and a comparison across tiers. Its figures match the other agents, for example the average trust across your governed components.
+VISTA is read-only. It produces a governance dashboard summary, a risk posture report, a board report, trends, and a comparison across tiers. The board report takes a period (this quarter, or a number of days) and includes the agent posture described under Board report in section 4. Its figures match the other agents, for example the average trust across your governed components.
 
 ### WALDO — setup advisor
 
@@ -205,7 +246,7 @@ WALDO is read-only. It checks your permissions (for example "governance_team" wi
 ### Secondary path: a trust incident
 
 1. **EMBER — Log trust event** with severity critical.
-2. The score drops, the component turns Yellow or Red, and an "[INCIDENT]" issue is opened and linked to the component's issue.
+2. The score drops, the component turns Yellow or Red, and an "[INCIDENT]" issue is opened and linked to the component's issue, which gets a comment naming the incident.
 3. Investigate in the incident issue.
 
 ### When something goes wrong
@@ -274,9 +315,9 @@ Keep **atlassian-addons-project-access** in the scheme. Jira gives app accounts,
 |---|---|---|
 | Dashboard Trust Posture shows every component Yellow after an upgrade | Trust levels have not been refreshed for the new version yet | Ask WALDO to run a health check, then reload the Dashboard. The daily maintenance pass also fixes it. |
 | "Policies become active only through approval. Use Approve governance policy (decree-approve-policy)." | You asked DECREE to change a policy's status to active | Ask DECREE to approve the policy |
-| An event comment reads "Processed by Kindo Governance (none). Event has no accountId; ownership cannot be checked." | The sending app did not include the person's Atlassian account (for example, an employee without one) | No action needed; the event was received but there was no account to match |
+| An event comment from Kindo Governance says ownership cannot be checked | The event didn't name a person Governance could match, for example a new hire who isn't a Jira user yet | No action needed; the event was received but there was no one to match |
 | An [EVENT] issue in GOV has no "Processed by Kindo Governance" comment | Governance does not receive that event type, or the event was posted before Governance could process it | Check the received-events list in section 7 |
-| "Peer apps connected: 0 peers connected" though other Kindo apps are installed | That count doesn't include apps registered in GOV | Check the "App Registration" issues in GOV, or ask WALDO to discover peer apps |
+| "Peer apps connected: 0 peers connected" though other Kindo apps are installed | The other apps have no active "App Registration" issue in the GOV project Kindo/Governance created | Check the "App Registration" issues in GOV, then click **Refresh Checks** a few minutes later, or ask WALDO to discover peer apps |
 | "Recent WALDO Actions: No recent WALDO actions." after using WALDO | The panel lists actions that change GOV; WALDO is read-only | Nothing to do |
 | Dashboard doesn't show work an agent just did | Panels load only when the page opens | Click Refresh or reload |
 | EMBER refuses an event type | The type is not one EMBER accepts | Use one of EMBER's event types, such as policy_violation |
