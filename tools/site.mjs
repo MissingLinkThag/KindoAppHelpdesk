@@ -5,6 +5,7 @@ export const SITE = {
   name: 'Kindo Apps Help Center',
   short: 'Kindo Apps',
   support: 'support@kindo.ai',
+  portal: 'https://kindoapphelp.atlassian.net/servicedesk/customer/portals',
   security: 'security@kindo.ai',
   privacy: 'https://www.kindo.ai/legal/privacy-policy',
   vendor: 'https://www.kindo.ai',
@@ -55,7 +56,7 @@ export const NAV = [
   { id: 'apps', label: 'Apps', href: 'index.html#apps' },
   { id: 'ecosystem', label: 'Ecosystem', href: 'index.html#ecosystem' },
   { id: 'security', label: 'Security', href: 'security/index.html' },
-  { id: 'support', label: 'Support', href: 'index.html#support' },
+  { id: 'support', label: 'Support', href: 'support/index.html' },
 ];
 
 const P = {
@@ -160,7 +161,9 @@ export function footerChrome(root) {
         <li><a href="${SITE.privacy}" rel="noopener">Privacy policy</a></li>
       </ul></div>
       <div><h4>Support</h4><ul>
-        <li><a href="mailto:${SITE.support}">${SITE.support}</a></li>
+        <li><a href="${root}support/index.html">Get support</a></li>
+        <li><a href="${root}community/index.html">Community</a></li>
+        <li><a href="${root}status/index.html">Service status</a></li>
         <li><a href="mailto:${SITE.security}">${SITE.security}</a></li>
         <li><a href="${SITE.vendor}" rel="noopener">kindo.ai</a></li>
       </ul></div>

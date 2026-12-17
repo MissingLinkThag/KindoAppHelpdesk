@@ -133,7 +133,7 @@ const home = shell(`${SITE.name}`, 'Setup guides, user guides and security docum
       <div class="section-head"><div><span class="placard">Support</span><h2>Need a hand?</h2>
         <p>Start with your app's user guide — each one ends with a troubleshooting section. If you're still stuck, we're a message away.</p></div></div>
       <div class="card-grid">
-        <a class="card" href="mailto:${SITE.support}"><span class="mono-label mono-label--amber">${icon('mail', 'inline-ico')} Email support</span><h3>${SITE.support}</h3><p>Tell us the app, the agent, what you asked and the reply you got.</p></a>
+        <a class="card" href="support/index.html"><span class="mono-label mono-label--amber">${icon('mail', 'inline-ico')} Get support</span><h3>Raise a ticket or email us</h3><p>Tell us the app, the agent, what you asked and the reply you got.</p></a>
         <a class="card" href="change-setup/guide.html#troubleshooting"><span class="mono-label mono-label--amber">Troubleshooting</span><h3>Common fixes</h3><p>Every guide ends with the errors people hit most and how to clear them.</p></a>
         <a class="card" href="security/vulnerability-disclosure-policy.html"><span class="mono-label mono-label--amber">Security</span><h3>Report a vulnerability</h3><p>Found a security issue? Our disclosure policy explains how to report it and what happens next.</p></a>
       </div>
@@ -164,7 +164,7 @@ const home = shell(`${SITE.name}`, 'Setup guides, user guides and security docum
         <div class="card"><span class="mono-label">Contact</span>
           <ul class="trust-list">
             <li><span>Security reports</span><a href="mailto:${SITE.security}">${SITE.security}</a></li>
-            <li><span>Support</span><a href="mailto:${SITE.support}">${SITE.support}</a></li>
+            <li><span>Support</span><a href="support/index.html">Get support</a></li>
             <li><span>Vendor</span><a href="${SITE.vendor}" rel="noopener">kindo.ai</a></li>
           </ul></div>
       </div>
@@ -205,4 +205,92 @@ const sec = shell(`Security & Trust — ${SITE.name}`, 'Security and trust docum
   </div></section>
 </main>`);
 writeFileSync(new URL('../security/index.html', import.meta.url), sec);
-console.log('home + security index written');
+
+// ------------------------------------------------------------------
+// Support, Community and Service status pages
+// ------------------------------------------------------------------
+const ext = (href, text) => `<a href="${href}" rel="noopener">${text}</a>`;
+const LINKS = {
+  community: 'https://community.atlassian.com/',
+  rovoQA: 'https://community.atlassian.com/forums/categories/rovo-atlassian-intelligence-questions-board',
+  forge: 'https://community.developer.atlassian.com/c/forge/45',
+  devStatus: 'https://developer.status.atlassian.com/',
+  jiraStatus: 'https://jira-software.status.atlassian.com/',
+};
+const intro = (crumb, placard, h1, p) => `  <div class="page-intro"><div class="container">
+    <ul class="breadcrumbs"><li><a href="../index.html">Help Center</a></li><li>${crumb}</li></ul>
+    <span class="placard">${placard}</span>
+    <h1>${h1}</h1>
+    <p>${p}</p>
+  </div></div>`;
+const guideCards = APPS.map((a) => `<div class="card"><img class="app-logo app-logo--sm" src="../assets/logos/${a.id}.png" alt="" width="36" height="36" loading="lazy" style="margin-bottom:12px"><h3>${a.name}</h3><p><a href="../${a.dir}/">Setup guide</a> &middot; <a href="../${a.dir}/guide.html">User guide</a></p></div>`).join('\n      ');
+const write = (file, html) => writeFileSync(new URL(`../${file}`, import.meta.url), html);
+
+write('support/index.html', shell(`Get support — ${SITE.name}`, 'How to get help with the Kindo apps for Jira and Rovo: raise a ticket in the Kindo Support portal or email us.', 'nav:support', `<main id="main">
+${intro('Get support', 'Support', 'Get support', "Start with your app's guide: each one ends with a troubleshooting section. If you're still stuck, raise a ticket or email us.")}
+  <section class="band band--tight"><div class="container">
+    <div class="card-grid" style="margin-bottom:48px">
+      <div class="card card--accent"><span class="mono-label mono-label--amber">Raise a ticket</span><h3>Kindo Support portal</h3><p>Opens the Kindo Support portal. You don't need to log in.</p><p><a class="button button--amber button--small" href="${SITE.portal}" rel="noopener">Raise a ticket ${icon('arrow')}</a></p></div>
+      <div class="card card--accent"><span class="mono-label mono-label--amber">${icon('mail', 'inline-ico')} Or email</span><h3><a href="mailto:${SITE.support}">${SITE.support}</a></h3><p>Email works just as well as a ticket.</p></div>
+      <div class="card card--accent"><span class="mono-label mono-label--amber">Security issues</span><h3><a href="mailto:${SITE.security}">${SITE.security}</a></h3><p>Please don't post security issues publicly. Our <a href="../security/vulnerability-disclosure-policy.html">disclosure policy</a> explains what happens next.</p></div>
+    </div>
+    <h2>What to include</h2>
+    <ul>
+      <li>The app name and version. You'll find both in Jira under <strong>Apps &gt; Manage apps</strong>.</li>
+      <li>Your Atlassian site address, for example <code>your-company.atlassian.net</code>.</li>
+      <li>What you did and what happened: the agent, what you asked and the reply you got.</li>
+      <li>A screenshot, if you can.</li>
+    </ul>
+    <p><strong>Never send passwords or API tokens</strong>, in a ticket or an email.</p>
+    <h2 style="margin-top:48px">Setup and user guides</h2>
+    <div class="card-grid" style="margin-bottom:48px">
+      ${guideCards}
+    </div>
+    <div class="help-box">
+      <p><strong>Something not working for everyone?</strong> Check the <a href="../status/index.html">service status</a>, or ask other Atlassian users in the <a href="../community/index.html">community</a>.</p>
+    </div>
+  </div></section>
+</main>`));
+
+write('community/index.html', shell(`Community — ${SITE.name}`, 'Where to ask questions and share how you use the Kindo apps for Jira and Rovo.', 'nav:support', `<main id="main">
+${intro('Community', 'Community', 'Community', 'Ask questions and share how you use the Kindo apps with other Atlassian users.')}
+  <section class="band band--tight"><div class="container">
+    <div class="card-grid" style="margin-bottom:48px">
+      <a class="card card--accent" href="${LINKS.community}" rel="noopener"><span class="mono-label mono-label--amber">Atlassian Community</span><h3>Ask and share</h3><p>Questions and tips about Jira, Rovo and the apps you use with them.</p></a>
+      <a class="card card--accent" href="${LINKS.rovoQA}" rel="noopener"><span class="mono-label mono-label--amber">Rovo</span><h3>Rovo questions</h3><p>Questions and answers about Rovo chat and agents, on the Atlassian Community.</p></a>
+      <a class="card card--accent" href="${LINKS.forge}" rel="noopener"><span class="mono-label mono-label--amber">Forge</span><h3>Forge developer forum</h3><p>The Atlassian Developer Community's forum for Forge, the platform the Kindo apps run on.</p></a>
+    </div>
+    <div class="help-box">
+      <p><strong>A question about your own site?</strong> Don't post site details in a public forum. <a href="../support/index.html">Raise a ticket or email us</a> instead.</p>
+      <a class="button button--outline button--small" href="${SITE.portal}" rel="noopener">Raise a ticket</a>
+    </div>
+    <h2 style="margin-top:48px">Guides</h2>
+    <p>Search all the guides from the <a href="../index.html">Help Center home page</a>, or open an app's guide:</p>
+    <div class="card-grid" style="margin-bottom:48px">
+      ${guideCards}
+    </div>
+  </div></section>
+</main>`));
+
+// Known issues: kept by hand. Add { date, text } entries; update STATUS_CHECKED whenever you review it.
+const KNOWN_ISSUES = [];
+const STATUS_CHECKED = '17 December 2026';
+const known = KNOWN_ISSUES.length
+  ? `<ul>${KNOWN_ISSUES.map((k) => `<li><strong>${k.date}:</strong> ${k.text}</li>`).join('')}</ul>`
+  : '<p>No known issues.</p>';
+write('status/index.html', shell(`Service status — ${SITE.name}`, 'Service status for the Kindo apps for Jira and Rovo, which run on Atlassian Forge.', 'nav:support', `<main id="main">
+${intro('Service status', 'Status', 'Service status', "The Kindo apps run on Atlassian's Forge platform (Runs on Atlassian), so their availability follows Atlassian's.")}
+  <section class="band band--tight"><div class="container">
+    <div class="card-grid" style="margin-bottom:48px">
+      <a class="card card--accent" href="${LINKS.devStatus}" rel="noopener"><span class="mono-label mono-label--amber">Forge</span><h3>Atlassian Developer status</h3><p>The status of Forge, which runs the Kindo apps and their Rovo agents.</p></a>
+      <a class="card card--accent" href="${LINKS.jiraStatus}" rel="noopener"><span class="mono-label mono-label--amber">Jira</span><h3>Jira status</h3><p>The status of Jira, where the Kindo apps keep their work.</p></a>
+    </div>
+    <h2>Known issues</h2>
+    ${known}
+    <p class="text-steel">Last checked ${STATUS_CHECKED}.</p>
+    <div class="help-box">
+      <p><strong>A problem only on your site?</strong> <a href="../support/index.html">Get support</a>.</p>
+    </div>
+  </div></section>
+</main>`));
+console.log('home, security index, support, community and status written');

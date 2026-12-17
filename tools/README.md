@@ -15,6 +15,7 @@ Run it from the repo root after changing anything below, then commit the generat
 | App names, status badges (Published / In Review), agents, blurbs | `APPS` in `tools/site.mjs` | run the build — home page, tab bars and footers all update |
 | Header, footer, app tab bar | `tools/site.mjs` | run the build |
 | Home page or security index | `tools/gen-home.mjs` | run the build |
+| Support, Community and Service status pages (incl. the "Known issues" list and its "Last checked" date) | `tools/gen-home.mjs` (`KNOWN_ISSUES`, `STATUS_CHECKED`); portal URL in `SITE` in `tools/site.mjs` | run the build |
 | Setup & Videos pages, security policies | the HTML file itself, between `<main>` tags | nothing — but run the build if you touched the chrome markers |
 | Colours, type, spacing, both themes | `styles/main.css` (tokens at the top) | nothing |
 | An app video | `assets/videos/` + `VIDEOS` in `tools/site.mjs` | run the build — see **App videos** below |
