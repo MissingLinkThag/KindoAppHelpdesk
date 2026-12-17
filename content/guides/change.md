@@ -24,7 +24,7 @@ Draft → Submitted → Impact Review → Pending Approval → Approved → Sche
 
 A change can also be **Rejected** (from Pending Approval) and then sent back to **Draft**. Steps cannot be skipped. Emergency changes are expedited but follow the same steps.
 
-**Important:** Kindo Change keeps its own lifecycle status; the Jira workflow status does not move. A Closed change still shows **To Do** in Jira. To see where a change really is, ask MARSHAL ("Get Change Details") or read the latest `[MARSHAL] Status changed` comment.
+**Important:** Kindo Change keeps its own lifecycle status, and the change's Jira issue follows it. Kindo Change moves the issue to a To Do status for Draft and Submitted, to an In Progress status from Impact Review to PIR, and to a Done status for Closed and Rejected. Moving the issue on a Jira board does not change the change's status. To see the exact step, ask MARSHAL ("Get Change Details") or read the latest `[MARSHAL] Status changed` comment.
 
 ---
 
@@ -58,6 +58,8 @@ Default: empty — "No team members / Add at least one team member to enable app
 
 Each member has a Display Name, Email, Role and a CAB Member tick box. Roles: **Change Manager**, **CAB Chair**, **CAB Member**, **Technical Lead**, **Requestor**.
 
+Add a person by their email address. Kindo Change adds only the Jira user whose email matches exactly; if no user, or more than one, matches, it says so and adds nobody.
+
 What to change: add your change manager, CAB chair and CAB members. Only CAB Chairs and CAB Members can record approval decisions, and only Change Managers and CAB Chairs may authorize an emergency change.
 
 ### Windows & Freezes
@@ -66,7 +68,7 @@ Defaults: three maintenance windows named "Default maintenance window" — Tuesd
 
 The tab also shows **Emergency Override Rules**: "Justification required: Yes" and "Authorized roles: Change Manager, CAB Chair".
 
-What to change: set windows to your real maintenance slots, and add freeze periods (for example a year-end freeze). Freezes are enforced: MARSHAL reports a window as not clear if it falls in a freeze, and refuses to schedule a change into one.
+What to change: set windows to your real maintenance slots, and add freeze periods (for example a year-end freeze). Freezes are enforced: MARSHAL reports a window as not clear if it falls in a freeze, refuses to schedule a change into one, and refuses to start a change (In Progress) while a freeze is active. An Emergency change can override a freeze when you give a justification. A freeze covers its whole end date.
 
 Tip: time fields come pre-filled. Clear the field before typing, and check the row before you save.
 
@@ -97,9 +99,16 @@ Defaults:
 
 ### PIR
 
-This tab is marked **Reference settings**. Kindo Change always requires a PIR before an Emergency change can be closed, and REWIND always anonymizes its analysis, whatever is set here.
+The tab's settings control how PIRs work. Its note, "How these settings are used", sums them up.
 
-Defaults: PIR triggers Emergency ON, Failed ON, Successful OFF; Anonymization ON; Metrics Retention 24 months. Use the tab to record your PIR policy.
+Defaults: PIR triggers **Emergency changes** ON, **Failed or rolled-back changes** ON, **Successful changes** OFF; Required Fields: Outcome (always required), Planned versus actual, Lessons learned; Anonymization ON; Metrics Retention Period 24 months.
+
+- **Triggers.** Closing a change needs a PIR when a trigger that is ON applies to it. MARSHAL refuses to close the change until REWIND has recorded one. A change counts as failed or rolled back when its status history says so, for example in the notes given when it was moved to Implemented.
+- **Required Fields.** REWIND refuses to record a PIR until every ticked field is filled, and names the ones missing. Outcome is always required.
+- **Anonymization.** With it ON, the PIR comment names people by their role on the change ("the requester", "the implementer", "an approver", "a team member") instead of by name, including the names Jira shows for them.
+- **Metrics Retention Period.** REWIND labels the change's issue with the month the PIR may be archived (for example `pir-retain-until-2028-12`) and the PIR comment shows "Retain until". Once that month has passed, a daily check adds one comment to the issue saying the PIR has passed its retention period. Kindo Change never deletes a PIR; archive or delete it per your own policy. With **Indefinite**, no label is added.
+
+Save the tab once, even if you keep the defaults, to put these settings into effect. Until the PIR settings are first saved, only Emergency changes need a PIR and only the outcome is required.
 
 ### Discovery
 
@@ -109,7 +118,7 @@ Confluence spaces are not scanned; that needs an additional Confluence scope.
 
 ### Ecosystem
 
-Shows which other Kindo apps are connected, any cross-app rules, and the Governance Integration switch (**Enabled** by default). Turn it off to stop Kindo Change publishing events to GOV. See section 7.
+Shows the other Kindo apps registered in the shared GOV project, read from GOV each time you open the tab, any cross-app rules, and the Governance Integration switch. The switch is **Enabled** for new installs; an existing install keeps the setting it had. Nothing is shared until Kindo Governance is installed. Turn it off to stop Kindo Change publishing events to GOV. See section 7.
 
 ### Configure and KNOT stay in sync
 
@@ -133,7 +142,7 @@ Open **Jira settings → Apps → Kindo Change** (the main admin page). Use **Re
 | Active Changes | Changes currently in progress, for example "3 In Progress" |
 | Emergency Count | Emergency changes this month |
 | Agent Status | MARSHAL, BLAST, QUORUM, REWIND and KNOT, each "Active" with when it last ran |
-| Recent Activity | Config edits and changes waiting on someone, for example "Awaiting approval — 28h remaining" |
+| Recent Activity | Config edits and changes waiting on someone, for example "Awaiting approval — 28h remaining". Once the Approval Matrix timeout for the change's type has passed, it says so, for example "Awaiting approval — Overdue by 5h" (or "Overdue by 3d") |
 | Freeze Windows | The next freeze, for example "Next freeze: 12/14/2026" — appears only when a freeze exists |
 
 Agent Status shows when each agent last ran an action ("2 min ago", "Just now"). An agent shows "Never" until it runs its first action after an upgrade.
@@ -145,6 +154,10 @@ Agent Status shows when each agent last ran an action ("2 min ago", "Just now").
 Open **Ask Rovo**, then pick the agent with the switcher at the top of the chat panel. Search for the agent's name, for example "MARSHAL (Kindo Change)". Typing an @mention in the message does not switch agents. If you have several Kindo apps, each has its own KNOT; pick **KNOT (Kindo Change)**.
 
 Actions that change something show a **Please review** card first. Read the card and click **Confirm selected** or **Cancel**. Cancel creates nothing. Read-only actions run straight away.
+
+If Rovo sends the same confirmed request twice, the agent does the work once: it returns the change, assessment or PIR it already made instead of a copy, and answers as it did the first time.
+
+Agent replies, issue comments and the admin pages show people by name.
 
 To see which action an agent ran, use **Debug response** under its reply; it lists the tools used by name.
 
@@ -166,20 +179,24 @@ Tips:
 
 - **A rollback plan is required to create a change.** Without one, MARSHAL replies "I need a rollback plan before I can proceed" and creates nothing. MARSHAL will not draft the rollback plan for you; it has to come from the person who owns the change.
 - Business justification is optional. Without one, the issue shows "Business Justification: Not provided".
+- **Starting a change** (moving it to In Progress) is refused while a change freeze is active: "Cannot start: a change freeze is active (…)". An Emergency change can override the freeze with a justification. Starting outside the change's scheduled window is allowed: MARSHAL tells you, and the status comment adds "Started outside the scheduled window (scheduled … to … UTC)."
+- **Closing a change** needs a PIR when one of the **Configure → PIR** triggers applies (by default, Emergency changes and failed or rolled-back changes). Create the PIR with REWIND first.
 - **Get Change Board** gives counts by status plus alerts: Upcoming Scheduled, Overdue Implementations, Active Freezes, Awaiting PIR.
 
 ### BLAST — impact analysis
 
 Actions: **Assess Change Impact**, **Get Change History**, **Map Dependencies**.
 
-BLAST recommends a risk level; it never decides. Service criticality comes from Kindo Governance's component catalog (tier T1 low, T2 medium, T3 high, T4 critical). A system Governance doesn't list is not scored, and the change gets the label `system-not-in-catalog`. When BLAST assesses a Submitted change, it moves the change to Impact Review, ready for QUORUM. The assessment is posted as a `[BLAST Impact Assessment]` comment with a factor table (Blast Radius, Reversibility, Service Criticality, Historical Failure Rate) and the line "Risk acceptance is a human decision."
+BLAST recommends a risk level; it never decides. Service criticality comes from Kindo Governance's component catalog (tier T1 low, T2 medium, T3 high, T4 critical). A system Governance doesn't list is not scored, and the change gets the label `system-not-in-catalog`. When BLAST assesses a Submitted change, it moves the change to Impact Review, ready for QUORUM. The assessment is posted as a `[BLAST Impact Assessment]` comment with a factor table (Blast Radius, Reversibility, Service Criticality, Historical Failure Rate), BLAST's risk recommendation and the line "Risk acceptance is ALWAYS a human decision."
 
-Example: "BLAST recommends a risk level of LOW (currently set to Medium)".
+Example: "Recommended risk level: Low (current: Medium). A person decides."
 
 Tips:
 
 - QUORUM will not route a change until BLAST has assessed it, and MARSHAL will not move a change to Impact Review by hand without an assessment.
 - To accept BLAST's recommended risk level, ask MARSHAL to change the risk level before the change is routed.
+- If the change has no affected systems and you name them when you ask BLAST, BLAST records them on the change; the comment says "Affected systems recorded on the change: …". If the change already lists different systems, BLAST shows both lists and asks which is right.
+- The assessment includes a Compliance findings line: the open Kindo Compliance findings on the affected systems, "No open Compliance findings for these systems", or "Kindo/Compliance not installed." It is advice only and never changes the risk score.
 - **Map Dependencies** needs services in the service registry. With none, it replies that the service "was not found in the service catalog".
 - **Get Change History** lists each change's scheduled window separately from the date it was raised. Its status can be out of date for older changes; for a change's current status, ask MARSHAL.
 - BLAST may propose an **Assess Change Impact** card even for questions that only need an answer. Cancel it if you don't want an assessment.
@@ -203,12 +220,15 @@ Tips:
 
 - **Get CAB Agenda** lists every change at Pending Approval or Approved, with its status.
 - **Emergency Authorization** needs emergency approvers on the Team tab (see Troubleshooting).
+- When routing, QUORUM passes on the Compliance findings line word for word. It is advice only: it never blocks routing or changes the quorum.
 
 ### REWIND — post-implementation review
 
 Actions: **Create Post-Implementation Review**, **Get Change Metrics**, **Get Change Trends**, **Get Lessons Learned**, **Analyze Failed Change**.
 
-REWIND creates the PIR for an implemented change and moves it to PIR. It does not close changes; close with MARSHAL. Its analysis never names or blames individuals.
+REWIND creates the PIR for an implemented change and moves it to PIR. If the change was already moved to PIR, REWIND records the PIR and leaves the status as it is. It does not close changes; close with MARSHAL. Its analysis never names or blames individuals.
+
+REWIND follows **Configure → PIR**: it asks for every required field before recording the PIR, names people by their role when Anonymization is on, and labels the issue with its retention month.
 
 Example: **Analyze Failed Change** works on successful changes too. It returns the outcome, whether BLAST's prediction was accurate (for example Predicted Risk Low, Accurate: true), and a timestamped timeline from Draft to Closed.
 
@@ -245,7 +265,7 @@ The rejection also posts a `change_rejected` event to GOV when Kindo Governance 
 
 ### Secondary path: a freeze
 
-With a freeze covering 15 December, MARSHAL reports a 15 December window as NOT CLEAR, naming the freeze, and refuses to schedule into it. Pick a window after the freeze and scheduling goes ahead.
+With a freeze covering 15 December, MARSHAL reports a 15 December window as NOT CLEAR, naming the freeze, and refuses to schedule into it. Pick a window after the freeze and scheduling goes ahead. A change that was scheduled before a freeze was added cannot be started while the freeze is active; start it after the freeze ends.
 
 ### When something goes wrong
 
@@ -266,9 +286,11 @@ When several Kindo apps are installed, they share a Jira project called **GOV**.
 - `change_rejected` — when a change is rejected. The GOV issue is titled "[EVENT] change_rejected — from kindo-change" and labelled `ecosystem-event`, `event-change_rejected`, `source-kindo-change`. It carries the change key, summary, who rejected it, the reason and the risk level.
 - `change_implemented` — when a change reaches Implemented.
 
-Kindo Change publishes these only while **Governance Integration** is on (**Configure → Ecosystem**; on by default).
+Kindo Change publishes these only while **Governance Integration** is on (**Configure → Ecosystem**; on for new installs, and an existing install keeps its setting) and Kindo Governance's GOV project exists.
 
-**Events Kindo Change receives:** `employee_departure` (from Kindo HR), `litigation_hold_issued` (from Kindo Legal), `risk_tier_changed` and `security_incident` (from Kindo Governance). Kindo Change subscribes to these through GOV.
+**Events Kindo Change receives:** `employee_departure` (from Kindo HR), `litigation_hold_issued` (from Kindo Legal), `risk_tier_changed` and `security_incident` (from Kindo Governance). Kindo Change subscribes to these through GOV. It also keeps the open findings Kindo Compliance shares, which BLAST and QUORUM report as advice (see section 5).
+
+KNOT and **Configure → Ecosystem** list the other Kindo apps from their registrations in GOV as they are when you ask.
 
 Kindo Change works fully on its own without GOV.
 
@@ -315,6 +337,18 @@ Anyone with a Kindo Change license can still use the agents in Rovo chat. A rest
 - Cause: the requested window overlaps a freeze on **Configure → Windows & Freezes**.
 - Fix: pick another window. Use **Check Implementation Window** first.
 
+**"Cannot start: a change freeze is active (…)."** (`LIFECYCLE_VIOLATION`)
+- Cause: a freeze on **Configure → Windows & Freezes** overlaps the time from now to the change's scheduled end. The change stays Scheduled.
+- Fix: start it after the freeze ends. For an Emergency change, ask MARSHAL for an emergency freeze override and give a justification.
+
+**"This change needs a Post-Implementation Review before closing (… changes, Configure > PIR)."** (`LIFECYCLE_VIOLATION`)
+- Cause: a PIR trigger on **Configure → PIR** applies to this change and no PIR has been recorded.
+- Fix: ask REWIND to **Create Post-Implementation Review**, then close with MARSHAL.
+
+**"This PIR needs … (required fields, Configure > PIR)."** (`MISSING_FIELD`)
+- Cause: a field ticked under Required Fields on **Configure → PIR** was not given. Nothing is recorded.
+- Fix: give REWIND the missing details and ask again.
+
 **"No emergency approvers configured. Configure emergency approvers in the change management settings."** (`NOT_FOUND`)
 - Cause: QUORUM's **Emergency Authorization** needs emergency approvers on the Team tab.
 - Fix: add a Change Manager or CAB Chair on **Configure → Team**. The change's status is unchanged.
@@ -335,9 +369,9 @@ Anyone with a Kindo Change license can still use the agents in Rovo chat. A rest
 - Cause: approval states are set by QUORUM, not MARSHAL.
 - Fix: use QUORUM.
 
-**The Jira issue still says "To Do".**
-- Cause: expected. Kindo Change tracks its own lifecycle; the Jira workflow is not moved.
-- Fix: ask MARSHAL, or read the comments.
+**The Jira issue's status doesn't match the change.**
+- Cause: Kindo Change's own status decides. It moves the issue to a To Do, In Progress or Done status to follow it, but moving the issue on a Jira board does not change the change's status.
+- Fix: move the change with MARSHAL, QUORUM or REWIND; the issue follows. To see the exact step, ask MARSHAL or read the comments.
 
 **An agent shows "Never" on the Dashboard.**
 - Cause: it hasn't run an action since the last upgrade.

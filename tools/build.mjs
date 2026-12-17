@@ -253,8 +253,8 @@ function guidePage(app, md) {
     <article class="guide-body">
 ${html}
       <div class="help-box">
-        <p><strong>Still stuck?</strong> Email us and include the agent, what you asked and the reply you got.</p>
-        <a class="button button--outline button--small" href="mailto:${SITE.support}?subject=${encodeURIComponent(app.name + ' help')}">${icon('mail')} ${SITE.support}</a>
+        <p><strong>Still stuck?</strong> Raise a ticket or email us. Include the agent, what you asked and the reply you got.</p>
+        <a class="button button--outline button--small" href="../support/index.html">${icon('mail')} Get support</a>
       </div>
       <nav class="guide-nextprev" aria-label="More for ${esc(app.name)}">
         <a href="./"><small>Previous</small>Setup &amp; Videos</a>
